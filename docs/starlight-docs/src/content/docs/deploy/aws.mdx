@@ -122,18 +122,20 @@ extensions:
 
 exporters:
   otlphttp/logs:
-    logs_endpoint: ${OSIS_ENDPOINT}/v1/logs
+    logs_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/logs
     auth: { authenticator: sigv4auth }
     compression: none
   otlphttp/traces:
-    traces_endpoint: ${OSIS_ENDPOINT}/v1/traces
+    traces_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/traces
     auth: { authenticator: sigv4auth }
     compression: none
   otlphttp/metrics:
-    metrics_endpoint: ${OSIS_ENDPOINT}/v1/metrics
+    metrics_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/metrics
     auth: { authenticator: sigv4auth }
     compression: none
 ```
+
+The pipeline accepts OTLP under its own name, `/<pipeline-name>/v1/<signal>`. `OSIS_ENDPOINT` is the pipeline's ingest URL and `PIPELINE_NAME` its name: the `--pipeline-name` you gave the CLI installer, or `obs-<stackName>-ingest` for the CDK, whose `OSISEndpoint` output is the URL.
 
 The IAM principal sending data needs `osis:Ingest` permission on the pipeline ARN.
 
