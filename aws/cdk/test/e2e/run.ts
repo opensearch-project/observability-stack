@@ -3,11 +3,12 @@
  * metric to its pipeline, checks that they arrive, then deletes the stack and checks nothing is left behind.
  *
  *   npx ts-node test/e2e/run.ts --variant <domain|optimized|serverless|serverless-easy> --templates <dir>
- *     [--name <stack display name>] [--keep]
+ *     [--name <stack display name>] [--run <id>] [--keep]
  *
  * <dir> holds the output of `npm run export-templates`. Needs the AWS CLI and credentials; the Region is AWS_REGION.
  * The template is uploaded to obs-stack-e2e-<account>-<region>, which the script creates if it doesn't exist.
- * The caller's role becomes the stack's AdminRoleArns, so the checks can read the data.
+ * The caller's role becomes the stack's AdminRoleArns, so the checks can read the data. Every stack is tagged
+ * obs-stack-e2e-run=<id>; cleanup.ts deletes them by that tag if this process dies first.
  */
 import { execFileSync } from 'child_process';
 import { randomBytes } from 'crypto';
@@ -30,6 +31,8 @@ const templates = path.resolve(arg('templates') ?? 'dist/templates');
 const newName = () => `e2e-${SHORT[variant]}-${randomBytes(3).toString('hex')}`;
 let name = arg('name') ?? newName();
 const keep = process.argv.includes('--keep');
+// Tags every stack of this run, so cleanup.ts --run can delete them if this process dies before its own teardown.
+const runTag = arg('run') ?? `local-${randomBytes(3).toString('hex')}`;
 const region = process.env.AWS_REGION;
 if (!region) throw new Error('Set AWS_REGION');
 let stackName = `ObsStack-${name}`;
@@ -108,6 +111,9 @@ async function main() {
     aws('s3api', 'put-public-access-block', '--bucket', bucket, '--public-access-block-configuration',
       'BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true');
   }
+  // Templates a killed run didn't remove expire after a day.
+  aws('s3api', 'put-bucket-lifecycle-configuration', '--bucket', bucket, '--lifecycle-configuration',
+    JSON.stringify({ Rules: [{ ID: 'expire-templates', Status: 'Enabled', Filter: {}, Expiration: { Days: 1 } }] }));
   if (await attempt(bucket, adminRoleArn, false)) {
     name = newName();
     stackName = `ObsStack-${name}`;
@@ -131,7 +137,7 @@ async function attempt(bucket: string, adminRoleArn: string, last: boolean): Pro
   try {
     aws('cloudformation', 'create-stack', '--stack-name', stackName, '--template-url', templateUrl,
       // No rollback on a failed create, so the pipeline's status reason can still be read; teardown deletes the stack.
-      '--capabilities', 'CAPABILITY_IAM', '--on-failure', 'DO_NOTHING', '--parameters', ...params, '--tags', 'Key=obs-stack-e2e,Value=true');
+      '--capabilities', 'CAPABILITY_IAM', '--on-failure', 'DO_NOTHING', '--parameters', ...params, '--tags', 'Key=obs-stack-e2e,Value=true', `Key=obs-stack-e2e-run,Value=${runTag}`);
     const started = Date.now();
     const status = await waitForStack('create', 75 * 60_000);
     const took = `${status} in ${Math.round((Date.now() - started) / 60_000)} min`;

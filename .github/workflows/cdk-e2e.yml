@@ -3,9 +3,13 @@ name: CDK End-to-End
 # Deploys each exported CloudFormation template in AWS, sends OTLP logs, spans and a metric, checks they arrive,
 # and deletes the stack (aws/cdk/test/e2e/run.ts).
 #
-# Runs in the account of the role in the E2E_ROLE_ARN repository variable, assumed with GitHub OIDC. Without it
-# the deploy jobs are skipped, so forks and repositories without an AWS account still pass. The role trusts only
-# this repository's main branch and the release-approval environment; pull requests never get AWS credentials.
+# AWS access: the jobs that deploy run in the cdk-e2e environment and assume the role in the E2E_ROLE_ARN
+# repository variable with GitHub OIDC; no AWS keys are stored. The role trusts only this repository's cdk-e2e
+# environment, which only main and v* tags can deploy to (aws/cdk/test/e2e/README.md). No pull_request trigger, so
+# pull requests, including from forks, never run these jobs. Without E2E_ROLE_ARN the deploy jobs are skipped.
+#
+# Cleanup: every stack is tagged with its run. A step that runs even when the job fails, times out or is cancelled
+# deletes the run's stacks, and each run first deletes test stacks older than 3 hours that an earlier run left.
 
 on:
   push:
@@ -55,9 +59,31 @@ jobs:
           name: templates
           path: ${{ runner.temp }}/templates
 
-  e2e:
-    needs: templates
+  sweep:
     if: vars.E2E_ROLE_ARN != ''
+    environment: cdk-e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        working-directory: aws/cdk
+        run: npm ci
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.E2E_ROLE_ARN }}
+          role-session-name: obs-stack-e2e-sweep
+          aws-region: ${{ vars.E2E_REGION || 'us-east-1' }}
+      - name: Delete test stacks older than 3 hours
+        working-directory: aws/cdk
+        run: npx ts-node test/e2e/cleanup.ts --older-than-hours 3
+
+  e2e:
+    needs: [templates, sweep]
+    if: vars.E2E_ROLE_ARN != ''
+    environment: cdk-e2e
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -84,4 +110,12 @@ jobs:
           aws-region: ${{ vars.E2E_REGION || 'us-east-1' }}
       - name: Deploy, check and delete the ${{ matrix.variant }} template
         working-directory: aws/cdk
-        run: npx ts-node test/e2e/run.ts --variant ${{ matrix.variant }} --templates "${RUNNER_TEMP}/templates"
+        run: npx ts-node test/e2e/run.ts --variant ${{ matrix.variant }} --templates "${RUNNER_TEMP}/templates" --run "$RUN"
+        env:
+          RUN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.variant }}
+      - name: Delete this run's stacks
+        if: always()
+        working-directory: aws/cdk
+        run: npx ts-node test/e2e/cleanup.ts --run "$RUN"
+        env:
+          RUN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.variant }}
