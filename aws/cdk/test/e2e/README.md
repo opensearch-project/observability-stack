@@ -29,7 +29,7 @@ AWS_REGION=us-east-1 npx ts-node test/e2e/run.ts --variant serverless --template
 - **No stored keys:** the jobs that deploy get short-lived credentials (at most 3 hours) for one role, through GitHub OIDC.
 - **Who can assume the role:** only jobs running in this repository's `cdk-e2e` environment. The role's trust policy requires the token's subject to be exactly `repo:opensearch-project/observability-stack:environment:cdk-e2e`; a token from any other repository, fork, branch or environment doesn't match.
 - **Who can run in the environment:** the environment's deployment rules allow only `main` and `v*` tags. A workflow changed on another branch can't enter it, and only maintainers can push to `main` or create tags. Required reviewers on the environment add a manual approval to every run.
-- **Pull requests:** the workflow has no `pull_request` trigger, so no pull request, from this repository or a fork, runs a deploy job or gets credentials. A fork's workflow can't read this repository's variables.
+- **Pull requests:** the workflow has no `pull_request` trigger, so no pull request, from this repository or a fork, runs a deploy job or gets credentials. A fork's workflow can't read this repository's secrets.
 - **What the role can do:** CloudFormation, OpenSearch Service, OpenSearch Serverless, OpenSearch Ingestion, Amazon Managed Service for Prometheus, Lambda, CloudWatch Logs, EC2 and SSM parameter reads; IAM only on `ObsStack-*` roles and instance profiles; S3 only on the `obs-stack-e2e-<account>-*` template bucket. Use an account that holds nothing else.
 - **What runs:** the stacks are created from templates the workflow exports from the same commit.
 
@@ -53,9 +53,9 @@ Every stack is tagged `obs-stack-e2e=true` and `obs-stack-e2e-run=<run>-<attempt
    ```
 
 2. In the repository settings, create the `cdk-e2e` environment. Under deployment branches and tags, allow only the `main` branch and the `v*` tag pattern. Optionally add required reviewers.
-3. Set the repository variables `E2E_ROLE_ARN` (the stack's `RoleArn` output) and `E2E_REGION`.
+3. In the `cdk-e2e` environment, add the secrets `E2E_ROLE_ARN` (the stack's `RoleArn` output) and `E2E_REGION`.
 
-Without `E2E_ROLE_ARN` the deploy jobs are skipped.
+Without the `E2E_ROLE_ARN` secret the deploy jobs are skipped.
 
 ## In a fork
 
@@ -63,4 +63,4 @@ Run `run.ts` locally with credentials for your own account (see above), or run t
 
 1. Deploy `ci-role.yaml` with `Repository=<you>/observability-stack`.
 2. Create the `cdk-e2e` environment in your fork, limited to the branches you run from.
-3. Set `E2E_ROLE_ARN` and `E2E_REGION` in your fork, then run the workflow from its Actions tab.
+3. Add the `E2E_ROLE_ARN` and `E2E_REGION` secrets to your fork's `cdk-e2e` environment, then run the workflow from its Actions tab.
