@@ -350,11 +350,17 @@ OpenSearch Ingestion accepts OTLP over HTTP (protobuf) only. SigV4 with gRPC is 
 
 `register()` also installs the global OpenTelemetry `LoggerProvider`. Attach a `LoggingHandler` to Python logging, and every log record is sent as an OTel log with the trace and span ids of the active span. Agent Traces then shows the logs next to the span that wrote them (**Related logs** in the trace flyout).
 
+`LoggingHandler` is in the `opentelemetry-instrumentation-logging` package (0.61b0 or later). OpenTelemetry Python 1.46 removed the copy in `opentelemetry.sdk._logs`.
+
+```bash
+pip install "opentelemetry-instrumentation-logging>=0.61b0"
+```
+
 ```python
 import logging
 
 from opentelemetry._logs import get_logger_provider
-from opentelemetry.sdk._logs import LoggingHandler
+from opentelemetry.instrumentation.logging.handler import LoggingHandler
 
 from opensearch_genai_observability_sdk_py import register
 

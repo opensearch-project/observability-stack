@@ -10,7 +10,8 @@ RUN pip install --no-cache-dir \
     opentelemetry-api \
     opentelemetry-sdk \
     opentelemetry-exporter-otlp-proto-grpc \
-    opentelemetry-instrumentation-asgi
+    opentelemetry-instrumentation-asgi \
+    opentelemetry-instrumentation-logging
 
 EXPOSE 8003
 CMD ["python", "main.py"]
