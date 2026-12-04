@@ -20,11 +20,13 @@ Applications, AI agents and infrastructure send OTLP from any OpenTelemetry SDK 
 | | Managed (AOS) | Serverless (AOSS) |
 |---|---|---|
 | **Scaling** | Fixed instance count | Auto-scales with OCU |
-| **Authentication** | IAM (SigV4) + FGAC; the deploying IAM role or user is the FGAC master user | IAM only |
+| **Authentication** | IAM (SigV4) + FGAC. CLI installer: the deploying IAM role or user is the FGAC master user. CDK: the roles in `-c adminRoleArns` are mapped to `all_access` | IAM only; the CDK adds the roles in `-c adminRoleArns` to the collection's data access policy |
 | **Index management** | Built-in index types | Explicit index templates |
 | **Best for** | Predictable workloads, fine-grained control | Variable workloads, zero cluster management |
 
 Both backends use the same OSIS ingestion pipeline and Prometheus workspace. The choice only affects the OpenSearch storage layer.
+
+The CDK also deploys a managed domain on the OpenSearch Optimized engine with `-c opensearchType=optimized`. It needs an OpenSearch Optimized instance type (default `om2.large.search`). Traces go to a custom `otel-v2-apm-span` index, with span events and links stored as JSON strings, since the engine rejects nested fields.
 
 ## Choose a deployment method
 
@@ -86,17 +88,25 @@ Infrastructure as code using AWS CDK. Deploys one CloudFormation stack, `ObsStac
 ```bash
 cd aws/cdk
 npm install
-cdk deploy -c stackName=mystack
+cdk deploy -c stackName=mystack -c adminRoleArns=arn:aws:iam::123456789012:role/Admin
 ```
 
 **Serverless:**
 ```bash
 cd aws/cdk
 npm install
-cdk deploy -c stackName=mystack --context opensearchType=serverless
+cdk deploy -c stackName=mystack -c adminRoleArns=arn:aws:iam::123456789012:role/Admin --context opensearchType=serverless
 ```
 
 **Without the demo workload:** add `--context enableDemo=false` to either command.
+
+**Opening Dashboards:** `-c adminRoleArns` takes the IAM role ARNs that can open OpenSearch UI and read the data, comma-separated. Without it, no role you sign in with can open Dashboards. Each role also needs `es:ESHttp*` on the domain or `aoss:APIAccessAll` on the collection in its own IAM policy.
+
+**Updating a stack:** each `-c` value is the default of a CloudFormation parameter, and `cdk deploy` keeps an existing stack's parameter values. To apply a changed `-c` value, add `--previous-parameters=false`:
+
+```bash
+cdk deploy -c stackName=mystack -c enableDemo=false --previous-parameters=false
+```
 
 See [aws/cdk/README.md](https://github.com/opensearch-project/observability-stack/tree/main/aws/cdk) for configuration, architecture details, and SigV4 telemetry setup.
 
@@ -112,18 +122,20 @@ extensions:
 
 exporters:
   otlphttp/logs:
-    logs_endpoint: ${OSIS_ENDPOINT}/v1/logs
+    logs_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/logs
     auth: { authenticator: sigv4auth }
     compression: none
   otlphttp/traces:
-    traces_endpoint: ${OSIS_ENDPOINT}/v1/traces
+    traces_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/traces
     auth: { authenticator: sigv4auth }
     compression: none
   otlphttp/metrics:
-    metrics_endpoint: ${OSIS_ENDPOINT}/v1/metrics
+    metrics_endpoint: ${OSIS_ENDPOINT}/${PIPELINE_NAME}/v1/metrics
     auth: { authenticator: sigv4auth }
     compression: none
 ```
+
+The pipeline accepts OTLP under its own name, `/<pipeline-name>/v1/<signal>`. `OSIS_ENDPOINT` is the pipeline's ingest URL and `PIPELINE_NAME` its name: the `--pipeline-name` you gave the CLI installer, or `obs-<stackName>-ingest` for the CDK, whose `OSISEndpoint` output is the URL.
 
 The IAM principal sending data needs `osis:Ingest` permission on the pipeline ARN.
 
