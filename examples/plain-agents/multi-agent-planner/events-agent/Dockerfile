@@ -11,7 +11,8 @@ RUN pip install --no-cache-dir \
     boto3 \
     "opensearch-genai-observability-sdk-py>=0.3.0" \
     opentelemetry-exporter-otlp-proto-grpc \
-    opentelemetry-instrumentation-asgi
+    opentelemetry-instrumentation-asgi \
+    opentelemetry-instrumentation-logging
 
 EXPOSE 8002
 CMD ["python", "main.py"]
