@@ -10,6 +10,8 @@ name: CDK End-to-End
 #
 # Cleanup: every stack is tagged with its run. A step that runs even when the job fails, times out or is cancelled
 # deletes the run's stacks, and each run first deletes test stacks older than 3 hours that an earlier run left.
+#
+# A failed nightly or main run opens an issue, or comments on the one already open.
 
 on:
   push:
@@ -119,3 +121,26 @@ jobs:
         run: npx ts-node test/e2e/cleanup.ts --run "$RUN"
         env:
           RUN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.variant }}
+
+  report-failure:
+    needs: [templates, sweep, e2e]
+    if: failure() && (github.event_name == 'schedule' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or comment on the open one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='CDK End-to-End is failing on main'
+          body="The ${GITHUB_EVENT_NAME} run at ${GITHUB_SHA::7} failed: ${RUN_URL}"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
