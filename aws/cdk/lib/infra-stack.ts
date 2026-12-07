@@ -1,7 +1,7 @@
 import * as cdk from 'aws-cdk-lib';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import { Construct } from 'constructs';
-import { denyCreateLogGroup } from './function-log-group';
+import { lambdaRole } from './function-log-group';
 import { OpenSearchConstruct } from './opensearch';
 import { OpenSearchServerlessConstruct } from './opensearch-serverless';
 import { PrometheusConstruct } from './prometheus';
@@ -57,20 +57,12 @@ export class InfraStack extends Construct {
 
     // Runs the UI init Lambda in ObservabilityStack. Defined here so the serverless data
     // access policy can list it; the Lambda imports it, so its permissions are attached here.
-    const uiInitRole = new iam.Role(this, 'UiInitRole', {
-      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
-      managedPolicies: [iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')],
-    });
-    uiInitRole.addToPolicy(denyCreateLogGroup());
+    const uiInitRole = lambdaRole(this, 'UiInitRole');
     this.uiInitRole = uiInitRole;
     this.uiInitRoleArn = uiInitRole.roleArn;
 
     if (this.opensearchType === 'serverless') {
-      this.retentionRole = new iam.Role(this, 'IndexRetentionRole', {
-        assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
-        managedPolicies: [iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')],
-      });
-      this.retentionRole.addToPolicy(denyCreateLogGroup());
+      this.retentionRole = lambdaRole(this, 'IndexRetentionRole');
       const collectionName = `obs-${props.displayName}`;
       const serverless = new OpenSearchServerlessConstruct(this, 'OpenSearchServerless', {
         collectionName,
