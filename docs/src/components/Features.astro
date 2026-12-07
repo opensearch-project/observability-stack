@@ -11,6 +11,8 @@ interface Feature {
   visualType: 'code' | 'mockup' | 'grid' | 'image';
   visualContent: any;
   imagePosition: 'left' | 'right';
+  // Optional link to the capability's platform page
+  link?: { href: string; label: string };
 }
 
 // SVG icon paths
@@ -26,6 +28,7 @@ const iconPaths = {
 const features: Feature[] = [
   {
     id: 'apm-tracing',
+    link: { href: '/apm/', label: 'Learn more about APM and distributed tracing' },
     icon: 'activity',
     title: 'APM & Distributed Tracing',
     description: 'End-to-end visibility across services with auto-generated service maps, latency breakdowns, and error tracking. OpenTelemetry-native with zero proprietary agents.',
@@ -40,11 +43,12 @@ const features: Feature[] = [
   },
   {
     id: 'metrics-dashboards',
+    link: { href: '/metrics/', label: 'Learn more about metrics and Prometheus' },
     icon: 'zap',
     title: 'Metrics & Dashboards',
     description: 'Prometheus-compatible metrics with PromQL support. Custom dashboards and RED metrics computed automatically from trace data. All signals in one platform.',
     bullets: [
-      'Prometheus remote-write and native PromQL support',
+      'PromQL on Prometheus, Cortex, or Amazon Managed Service for Prometheus',
       'RED metrics (Rate, Errors, Duration) auto-computed from traces',
       'Custom dashboards with real-time panels and alerting',
     ],
@@ -54,13 +58,14 @@ const features: Feature[] = [
   },
   {
     id: 'logs',
+    link: { href: '/log-analytics/', label: 'Learn more about log analytics' },
     icon: 'file-text',
     title: 'Log Analytics with PPL',
-    description: 'Full-text search meets a pipe-based query language. PPL lets you filter, transform, aggregate, and correlate logs with traces — all in one query. 50+ commands and 200+ built-in functions.',
+    description: 'Full-text search meets a pipe-based query language. PPL lets you filter, transform, aggregate, and correlate logs with traces — all in one query, with dozens of commands and 200+ built-in functions.',
     bullets: [
       'Complete query language — joins, subqueries, stats, and more',
       'ML-powered log pattern clustering with zero regex',
-      'Log-to-trace correlation via traceId in one click',
+      'See the logs behind any trace, matched on trace ID',
     ],
     visualType: 'image',
     visualContent: { src: '/images/discover-logs/discover-logs-interface.png', alt: 'Log Analytics Interface' },
@@ -68,6 +73,7 @@ const features: Feature[] = [
   },
   {
     id: 'ai-observability',
+    link: { href: '/agent-monitoring/', label: 'Learn more about agent monitoring' },
     icon: 'check-circle',
     title: 'AI Agent & LLM Observability',
     description: 'Trace AI agent workflows end-to-end. Visualize execution graphs, monitor token usage, track tool calls, and debug agent behavior with OpenTelemetry GenAI semantic conventions.',
@@ -210,6 +216,17 @@ const features: Feature[] = [
                     </li>
                   ))}
                 </ul>
+
+                {feature.link && (
+                  <a
+                    href={feature.link.href}
+                    class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-semibold transition-colors"
+                    data-analytics={`feature_learn_more_${feature.id}`}
+                  >
+                    {feature.link.label}
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </a>
+                )}
               </div>
 
               <!-- Visual Side -->

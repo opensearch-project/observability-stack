@@ -16,7 +16,7 @@ interface DeveloperTestimonialsProps {
   testimonials: Testimonial[];
 }
 
-const categories = ['All', 'Speed Wins', 'OTEL Love', 'Local Development', 'Standards-First', 'Framework Support'];
+const categories = ['All', 'Speed Wins', 'OTel Love', 'Local Development', 'Standards-First', 'Framework Support'];
 
 export default function DeveloperTestimonials({ testimonials }: DeveloperTestimonialsProps) {
   const [activeFilter, setActiveFilter] = useState<string>('All');

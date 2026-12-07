@@ -208,6 +208,8 @@ import { ClientRouter } from 'astro:transitions';
       // Re-run on View Transitions navigation
       document.addEventListener('astro:page-load', initAnimations);
     </script>
+    <!-- Page-specific head content (structured data, fonts) -->
+    <slot name="head" />
   </head>
   <body>
     <!-- Skip to main content link for keyboard navigation -->
@@ -222,8 +224,11 @@ import { ClientRouter } from 'astro:transitions';
   /* Skip to main content link - hidden until focused - OTEL Cyan */
   .skip-to-main {
     position: absolute;
-    top: -40px;
+    top: 0;
     left: 0;
+    /* Fully off-screen until focused (the 44px touch-target min-height made -40px peek out) */
+    transform: translateY(-110%);
+    transition: transform 0.15s ease;
     background: #00d4ff;
     color: #0a0e1a;
     padding: 8px 16px;
@@ -234,6 +239,6 @@ import { ClientRouter } from 'astro:transitions';
   }
 
   .skip-to-main:focus {
-    top: 0;
+    transform: translateY(0);
   }
 </style>

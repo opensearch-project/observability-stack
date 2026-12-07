@@ -1,0 +1,251 @@
+
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Find the log line that explains the incident</h1>
+        <p class="lede">Collect logs with OpenTelemetry, Fluent Bit, or Logstash. Query them with <strong>Piped Processing Language (PPL), which reads top to bottom</strong>. Spot patterns, turn logs into metrics and dashboards, and alert on any query.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://observability.playground.opensearch.org">Query logs live</a>
+          <a class="btn btn-ghost" href="https://observability.opensearch.org/docs/investigate/discover-logs/">Get started with log analytics</a>
+        </div>
+        <div class="install" aria-label="Quick start: install the Observability Stack">
+          <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+          <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+        </div>
+        <p class="install-note">Quick start. Runs on Docker Compose, with a <a href="https://observability.opensearch.org/docs/deploy/kubernetes/">Helm chart for Kubernetes</a>. Full stack in 8–15 minutes.</p>
+
+      </div>
+    </div>
+
+    <div class="screen-wrap"><div class="reel" id="reel-logs" data-frames="[{&quot;x&quot;: 700, &quot;y&quot;: 97, &quot;caption&quot;: &quot;Half a million log lines from the last 24 hours&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: 1446, &quot;y&quot;: 24, &quot;caption&quot;: &quot;Add a PPL filter: | where severityNumber &gt;= 17&quot;, &quot;hold&quot;: 2600}, {&quot;x&quot;: 352, &quot;y&quot;: 291, &quot;caption&quot;: &quot;495 errors, from weather-agent and accounting&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: 517, &quot;y&quot;: 291, &quot;caption&quot;: &quot;Patterns: four templates explain every error&quot;, &quot;hold&quot;: 3000}, {&quot;x&quot;: null, &quot;y&quot;: null, &quot;caption&quot;: &quot;Turn logs into charts: volume per service every 5 minutes, ready for a dashboard&quot;, &quot;hold&quot;: 3800}]"><div class="bar"><i></i><i></i><i></i><div class="url">observability.playground.opensearch.org/w/R8UrQL/app/explore/logs</div></div><div class="stage"><img src="/images/marketing/logs-logs-hero-1-loaded.jpg" alt="Half a million log lines from the last 24 hours" class="on"><img src="/images/marketing/logs-logs-hero-2-typed-filter.jpg" alt="Add a PPL filter: | where severityNumber &gt;= 17" loading="lazy"><img src="/images/marketing/logs-logs-hero-3-errors-narrowed.jpg" alt="495 errors, from weather-agent and accounting" loading="lazy"><img src="/images/marketing/logs-logs-hero-4-patterns.jpg" alt="Patterns: four templates explain every error" loading="lazy"><img src="/images/marketing/logs-logs-ppl-stats-volume-per-service-line.jpg" alt="Turn logs into charts: volume per service every 5 minutes, ready for a dashboard" loading="lazy"><svg class="rcur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20.4 L13.3 19.2 L10.3 12.7 L16.5 12.7 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="rcap" aria-live="polite"></div></div></div><div class="reel-controls" data-reel-for="reel-logs"><span><b>Discover › Logs</b> in the live playground</span><span class="reel-steps"><button aria-label="Show step 1"></button><button aria-label="Show step 2"></button><button aria-label="Show step 3"></button><button aria-label="Show step 4"></button><button aria-label="Show step 5"></button></span></div></div>
+
+    <div class="ruler">
+      <ol>
+        <li><b>OpenTelemetry-native</b>Plus Fluent Bit, Fluentd, and Logstash</li>
+        <li><b>Piped Processing Language</b>Filter, parse, aggregate, and join</li>
+        <li><b>Logs on every trace</b>Matched on trace and span ID</li>
+        <li><b>Apache 2.0</b>No per-GB license fees</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="wrap"><a href="#investigate">Investigate</a><a href="#logs-to-metrics">Logs to metrics</a><a href="#dashboards">Dashboards</a><a href="#alerts">Log alerts</a><a href="#ingest">Collect logs</a><a href="#flow">Data flow</a><a href="#faq">FAQ</a></div></nav>
+
+<section class="section" id="investigate">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Investigate logs your way</h2>
+      <p>Write Piped Processing Language (PPL) or click through the builder, group noise into patterns, and see where every millisecond of a query goes.</p>
+    </div>
+    <div class="showcase">
+      <div role="tablist" aria-label="Log investigation features">
+        <button role="tab" id="lt1" aria-controls="lp1" aria-selected="true"><span class="prog"></span><b>Code or Builder</b><span>Write PPL top to bottom, or build the same query from Where, Aggregation, and Group by fields. Switch any time.</span></button>
+        <button role="tab" id="lt2" aria-controls="lp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Patterns</b><span>Group millions of lines into templates with counts, so a new error stands out at a glance.</span></button>
+        <button role="tab" id="lt3" aria-controls="lp3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Explore logs</b><span>One card per log index with a histogram and sample lines. Start here when you don't know where to look.</span></button>
+        <button role="tab" id="lt4" aria-controls="lp4" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Inspect Query</b><span>See how long each phase of a query took, and where to make it faster.</span></button>
+      </div>
+      <div class="panels">
+        <figure role="tabpanel" id="lp1" aria-labelledby="lt1"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Logs › Builder</span></div><div class="viewport" style="--ar:1464/430"><img src="/images/marketing/logs-logs-builder-mode.jpg" alt="Discover › Logs › Builder" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Builder mode: a Where filter, a Count aggregation, and Group by service every hour.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-logs/">Learn more about Discover Logs</a></figure>
+        <figure role="tabpanel" id="lp2" aria-labelledby="lt2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Logs › Patterns</span></div><div class="viewport" style="--ar:1172/660"><img src="/images/marketing/logs-logs-patterns-tab.jpg" alt="Discover › Logs › Patterns" loading="lazy" style="width:129.010%;transform:translate(-22.487%,-0.000%)"></div></figure><figcaption>128 patterns from 15 minutes of logs, ranked by count.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ppl/commands/patterns/">Learn how to find log patterns</a></figure>
+        <figure role="tabpanel" id="lp3" aria-labelledby="lt3" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Explore logs</span></div><div class="viewport" style="--ar:1464/900"><img src="/images/marketing/logs-logs-explore-logs-overview.jpg" alt="Discover › Explore logs" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Every log index at a glance, with severity and sample lines.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/explore-logs/">Learn more about Explore logs</a></figure>
+        <figure role="tabpanel" id="lp4" aria-labelledby="lt4" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Logs › Inspect</span></div><div class="viewport" style="--ar:1464/560"><img src="/images/marketing/logs-logs-inspect-query.jpg" alt="Discover › Logs › Inspect" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>A query's phases and execution profile, in 530.9 ms.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ppl/inspect-query/">Learn more about Inspect Query</a></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="logs-to-metrics">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Turn logs into metrics with one more pipe</h2>
+      <p>Add <code>stats count() by span(time, 5m)</code> and a log search becomes a time series. Pick a chart, then add it to a dashboard.</p>
+    </div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Logs › Visualization</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/logs-logs-ppl-stats-volume-per-service-line.jpg" alt="Discover › Logs › Visualization" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure>
+    <p class="shot-note">Log volume per service, every five minutes, over three hours. <a class="docs-link" href="https://observability.opensearch.org/docs/ppl/commands/stats/">Learn more about stats in PPL</a></p>
+  </div>
+</section>
+
+<section class="section" id="dashboards">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2>Dashboards that follow your variables</h2>
+        <p>Build dashboards from PPL panels and drive them with variables. Pick a service or a severity, and every panel updates together.</p>
+        <ul class="points">
+          <li><b>Multi-select variables.</b> Compare a few services side by side.</li>
+          <li><b>Logs and metrics together.</b> PPL panels sit next to PromQL panels on the same dashboard.</li>
+        </ul>
+        <a class="docs-link" href="https://observability.opensearch.org/docs/dashboards/variables/">Learn how to use dashboard variables</a>
+      </div>
+      <div><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Dashboards › [Viz Demo] Dashboard variables</span></div><div class="viewport" style="--ar:1464/860"><img src="/images/marketing/logs-logs-dashboard-variables-changed.jpg" alt="Dashboards › [Viz Demo] Dashboard variables" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="alerts">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Alert on the query you just ran</h2>
+      <p>Choose Create alert rule from Discover and your PPL becomes a scheduled log alert rule. It fires into the same Alerts view as Prometheus rules, anomaly detectors, and forecasts.</p>
+    </div>
+    <div class="showcase">
+      <div role="tablist" aria-label="Log alerting">
+        <button role="tab" id="at1" aria-controls="ap1" aria-selected="true"><span class="prog"></span><b>Create a log alert rule</b><span>A PPL query, a look-back window, and a trigger condition. Notify Slack, email, or a webhook.</span></button>
+        <button role="tab" id="at2" aria-controls="ap2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>One Alerts view</b><span>Log alerts, metric alerts, and anomalies on one timeline, filtered by severity, state, and data source.</span></button>
+      </div>
+      <div class="panels">
+        <figure role="tabpanel" id="ap1" aria-labelledby="at1"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Logs › Create logs rule</span></div><div class="viewport" style="--ar:1132/982"><img src="/images/marketing/logs-logs-create-alert-rule-flyout.jpg" alt="Discover › Logs › Create logs rule" loading="lazy" style="width:133.569%;transform:translate(-25.132%,-0.000%)"></div></figure><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/create-rules/">Learn how to create log alert rules</a></figure>
+        <figure role="tabpanel" id="ap2" aria-labelledby="at2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Alerts</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-alerts-alerts-tab.jpg" alt="Alerts" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/">Learn more about unified alerts</a></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section codeband" id="ingest">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2>Bring logs from where they already are</h2>
+        <p>The default path is OpenTelemetry: the Collector sends logs through Data Prepper into <code>logs-otel-v1</code>, with trace and span IDs kept. Already running Fluent Bit, Fluentd, or Logstash? Point them at OpenSearch or Data Prepper and keep your pipeline.</p>
+        <p>On Kubernetes, a Collector DaemonSet reads container logs and adds pod and namespace metadata.</p>
+        <a class="docs-link" style="color:#9fd0ff" href="https://observability.opensearch.org/docs/send-data/">See all the ways to send logs</a>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="PPL examples">
+          <button role="tab" id="t-err" aria-controls="p-err" aria-selected="true">Errors by service</button>
+          <button role="tab" id="t-pat" aria-controls="p-pat" aria-selected="false" tabindex="-1">Find patterns</button>
+          <button role="tab" id="t-al" aria-controls="p-al" aria-selected="false" tabindex="-1">Alert trigger</button>
+        </div>
+        <div class="code" id="code-logs">
+          <button class="copy" data-copy-from="#code-logs">Copy</button>
+<pre role="tabpanel" id="p-err" aria-labelledby="t-err"><span class="tk-k">source</span> = logs-otel-v1*
+<span class="tk-p">|</span> <span class="tk-k">where</span> severityNumber >= <span class="tk-n">17</span>
+<span class="tk-p">|</span> <span class="tk-k">stats</span> <span class="tk-f">count</span>() <span class="tk-k">as</span> errors <span class="tk-k">by</span> `resource.attributes.service.name`
+<span class="tk-p">|</span> <span class="tk-k">sort</span> - errors</pre>
+<pre role="tabpanel" id="p-pat" aria-labelledby="t-pat" hidden><span class="tk-k">source</span> = logs-otel-v1*
+<span class="tk-p">|</span> <span class="tk-k">patterns</span> body method=brain mode=aggregation
+<span class="tk-p">|</span> <span class="tk-k">sort</span> - pattern_count
+<span class="tk-p">|</span> <span class="tk-k">head</span> <span class="tk-n">20</span></pre>
+<pre role="tabpanel" id="p-al" aria-labelledby="t-al" hidden><span class="tk-c">// Logs rule: runs every interval over the look-back window</span>
+<span class="tk-k">source</span>=logs-otel-v1*
+<span class="tk-p">|</span> <span class="tk-k">where</span> severityNumber >= <span class="tk-n">17</span>
+<span class="tk-p">|</span> <span class="tk-k">where</span> @timestamp > <span class="tk-f">DATE_SUB</span>(<span class="tk-f">NOW</span>(), <span class="tk-k">INTERVAL</span> <span class="tk-n">1</span> <span class="tk-k">HOUR</span>)
+<span class="tk-p">|</span> <span class="tk-k">stats</span> <span class="tk-f">count</span>() <span class="tk-k">as</span> error_count
+
+<span class="tk-c">// Trigger condition</span>
+<span class="tk-k">where</span> error_count > <span class="tk-n">100</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="capabilities" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you get</h2>
+      <p>Each capability links to its documentation.</p>
+    </div>
+    <dl class="caps">
+      <div><dt>Discover Logs</dt><dd>PPL queries with a log count histogram, field list, saved and recent queries.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/discover-logs/" aria-label="Learn more about Discover Logs">Learn more</a></div>
+      <div><dt>Query builder</dt><dd>Build filters, aggregations, and sorts by clicking, and switch to code any time.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/discover-logs/" aria-label="Learn more about Query builder">Learn more</a></div>
+      <div><dt>Piped Processing Language (PPL)</dt><dd>Piped commands for search, parsing, statistics, joins, and machine learning.</dd><a class="doc" href="https://observability.opensearch.org/docs/ppl/commands/" aria-label="Learn more about Piped Processing Language (PPL)">Learn more</a></div>
+      <div><dt>Patterns</dt><dd>Group similar log lines into templates and count them.</dd><a class="doc" href="https://observability.opensearch.org/docs/ppl/commands/patterns/" aria-label="Learn more about Patterns">Learn more</a></div>
+      <div><dt>Explore logs</dt><dd>A card per log source with severity, preview, and health.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/explore-logs/" aria-label="Learn more about Explore logs">Learn more</a></div>
+      <div><dt>Log alert rules and notifications</dt><dd>Scheduled PPL alerts to Slack, email, or webhooks.</dd><a class="doc" href="https://observability.opensearch.org/docs/alerting/" aria-label="Learn more about Log alert rules and notifications">Learn more</a></div>
+      <div><dt>Anomaly detection and forecasting</dt><dd>Random Cut Forest detectors and forecasts on log-derived features.</dd><a class="doc" href="https://observability.opensearch.org/docs/anomaly-detection/" aria-label="Learn more about Anomaly detection and forecasting">Learn more</a></div>
+      <div><dt>Trace-to-logs correlation</dt><dd>Every trace shows its related log lines, matched on trace and span ID.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/correlations/" aria-label="Learn more about Trace-to-logs correlation">Learn more</a></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How log data flows</h2>
+      <p>OpenTelemetry by default, with room for the shippers you already run.</p>
+    </div>
+    <div class="arch" data-focus="logs" data-wires="apps>col; agents>col; infra>col; ship>col; col>dp; col>prom~dp; dp>os; dp>prom; os>osd; prom>osd; os>ai; prom>ai" role="img" aria-label="Architecture: applications, AI agents, Kubernetes, and existing shippers send telemetry to the OpenTelemetry Collector. Data Prepper processes traces and logs into OpenSearch and writes RED metrics to Prometheus; the Collector also sends metrics to Prometheus. OpenSearch Dashboards and AI assistants query both stores.">
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="arch-grid">
+    <div class="arch-col"><h3>Your systems</h3><div class="stack">
+      <div class="node" data-n="apps" data-sig="traces logs metrics" tabindex="0" aria-describedby="tip-apps"><b>Applications</b><span class="tip" role="tooltip" id="tip-apps"><span class="tip-text">OpenTelemetry SDKs, auto-instrumentation, eBPF</span></span></div>
+      <div class="node" data-n="agents" data-sig="agent" tabindex="0" aria-describedby="tip-agents"><b>AI agents</b><span class="tip" role="tooltip" id="tip-agents"><span class="tip-text">GenAI SDKs for Python and TypeScript</span></span></div>
+      <div class="node" data-n="infra" data-sig="logs metrics" tabindex="0" aria-describedby="tip-infra"><b>Kubernetes and hosts</b><span class="tip" role="tooltip" id="tip-infra"><span class="tip-text">Container logs, node and pod metrics</span></span></div>
+      <div class="node" data-n="ship" data-sig="logs metrics" tabindex="0" aria-describedby="tip-ship"><b>Existing shippers</b><span class="tip" role="tooltip" id="tip-ship"><span class="tip-text">Fluent Bit, Fluentd, Logstash, Prometheus exporters</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Collect</h3><div class="stack">
+      <div class="node hub" data-n="col" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-col"><b>OpenTelemetry Collector</b><span class="tip" role="tooltip" id="tip-col"><span class="tip-text">OTLP over gRPC 4317 and HTTP 4318</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Process</h3><div class="stack">
+      <div class="node hub" data-n="dp" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-dp"><b>Data Prepper</b><span class="tip" role="tooltip" id="tip-dp"><span class="tip-text">Parses, enriches, and routes</span><div class="tags"><span>Service map</span><span>RED metrics</span><span>Eval results</span></span></div></div>
+    </div></div>
+    <div class="arch-col"><h3>Store</h3><div class="stack">
+      <div class="node store-os" data-n="os" data-sig="agent traces logs" tabindex="0" aria-describedby="tip-os"><b>OpenSearch</b><span class="tip" role="tooltip" id="tip-os"><span class="tip-text">Logs, traces, service map, evaluations</span></span></div>
+      <div class="node store-prom" data-n="prom" data-sig="agent traces metrics" tabindex="0" aria-describedby="tip-prom"><b>Prometheus</b><span class="tip" role="tooltip" id="tip-prom"><span class="tip-text">Metrics and RED metrics, or Cortex and Amazon Managed Service for Prometheus</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Explore and act</h3><div class="stack">
+      <div class="node ui" data-n="osd" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-osd"><b>OpenSearch Dashboards</b><span class="tip" role="tooltip" id="tip-osd"><span class="tip-text">One workspace for every signal</span><div class="tags"><span>Discover</span><span>Agent Traces</span><span>Services</span><span>Topology Map</span><span>Alerts</span><span>SLOs</span><span>Dashboards</span></span></div></div>
+      <div class="node" data-n="ai" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-ai"><b>AI assistants</b><span class="tip" role="tooltip" id="tip-ai"><span class="tip-text">OpenSearch MCP server and agent skills for Claude Code</span></span></div>
+    </div></div>
+  </div>
+  <div class="arch-legend"><span><i style="background:#3d9bff"></i>Log data path</span><span><i style="background:rgba(234,242,248,.3)"></i>Other telemetry paths</span><span><i style="background:#54b399"></i>OpenSearch</span><span><i style="background:#d6bf57"></i>Prometheus</span></div>
+</div>
+
+  </div>
+</section>
+
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div><div class="faq"><details class="faq-item"><summary>What is log analytics in the OpenSearch Observability Stack?</summary><p>Log analytics stores logs in OpenSearch with full-text search and lets you query them with Piped Processing Language (PPL), in code or with a no-code query builder. It adds pattern detection, log-based visualizations and dashboards, log alert rules, and the logs for any trace.</p></details><details class="faq-item"><summary>What is Piped Processing Language (PPL)?</summary><p>PPL is a query language where each command filters, transforms, or aggregates the output of the previous one, separated by pipes. It includes commands for search, parsing (parse, grok, rex, spath), statistics (stats, timechart, eventstats), joins and lookups, and pattern detection.</p></details><details class="faq-item"><summary>Can I keep using Fluent Bit, Fluentd, or Logstash?</summary><p>Yes. The default path is the OpenTelemetry Collector through Data Prepper, and existing Fluent Bit, Fluentd, and Logstash pipelines can send to OpenSearch or Data Prepper directly.</p></details><details class="faq-item"><summary>Can I alert on logs?</summary><p>Yes. Any PPL query can become a scheduled log alert rule with a look-back window and a trigger condition, and it notifies Slack, email, or a webhook. Log alerts appear in the same Alerts view as Prometheus alerts and anomaly detectors.</p></details><details class="faq-item"><summary>Is the OpenSearch Observability Stack free?</summary><p>Yes. It is a complete, open-source observability platform with no license fees, no per-host pricing, and no per-GB charges. Every component is licensed under Apache 2.0: OpenSearch, OpenSearch Dashboards, Data Prepper, the OpenTelemetry Collector, and Prometheus. You pay only for the infrastructure you run it on.</p></details><details class="faq-item"><summary>Does it lock me into a vendor?</summary><p>No. The stack is OpenTelemetry-first: you instrument with standard OpenTelemetry SDKs and the OpenTelemetry Collector, and send data over OTLP, so the same telemetry works with any OTLP-compatible backend. Your data stays in OpenSearch indices and a Prometheus-compatible store that you run and control.</p></details><details class="faq-item"><summary>How do I try it?</summary><p>Open the live playground at observability.playground.opensearch.org with no install, or run the install script to start the full stack on Docker Compose in 8 to 15 minutes. A Helm chart is available for Kubernetes, and a guide covers AWS managed services.</p></details></div></div></section>
+
+<section class="section" aria-labelledby="signals-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="signals-h">One stack for every signal</h2>
+      <p>Agents, services, logs, and metrics share one interface, one time range, and the same trace IDs. Start anywhere and follow the request.</p>
+    </div>
+    <nav class="signals" aria-label="Observability capabilities">
+      <a href="/agent-monitoring/" data-page="agent">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="28" y="1" width="16" height="8" rx="2" fill="#54B399"/><rect x="4" y="19" width="16" height="8" rx="2" fill="#D36086"/><rect x="28" y="19" width="16" height="8" rx="2" fill="#B9A888"/><rect x="52" y="19" width="16" height="8" rx="2" fill="#54B399"/><path d="M36 9v5M12 14h48M12 14v5M36 14v5M60 14v5" stroke="#9aa7b4" fill="none"/></svg>
+        <b>Agent Monitoring</b><span>Trace LLM calls, tools, and tokens, then evaluate agent quality.</span>
+      </a>
+      <a href="/apm/" data-page="apm">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="2" width="66" height="5" rx="1.5" fill="#9170B8"/><rect x="10" y="11" width="44" height="5" rx="1.5" fill="#D36086"/><rect x="18" y="20" width="22" height="5" rx="1.5" fill="#6092C0"/><rect x="44" y="20" width="10" height="5" rx="1.5" fill="#54B399"/></svg>
+        <b>APM and Distributed Tracing</b><span>Services, the application map, and every span behind a slow request.</span>
+      </a>
+      <a href="/log-analytics/" data-page="logs" aria-current="page">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="3" width="10" height="4" rx="1" fill="#BD271E"/><rect x="16" y="3" width="54" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="12" width="10" height="4" rx="1" fill="#D6BF57"/><rect x="16" y="12" width="40" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="21" width="10" height="4" rx="1" fill="#6092C0"/><rect x="16" y="21" width="48" height="4" rx="1" fill="#c3ccd6"/></svg>
+        <b>Log Analytics</b><span>Search and shape logs with PPL, find patterns, build dashboards.</span>
+      </a>
+      <a href="/metrics/" data-page="metrics">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 22 L12 18 L20 20 L30 9 L38 13 L48 5 L58 11 L70 7" stroke="#54B399" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M2 26 L14 24 L24 25 L34 21 L46 23 L58 19 L70 21" stroke="#6092C0" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>
+        <b>Metrics and Prometheus</b><span>Query your Prometheus with PromQL, next to logs and traces.</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+
+<section class="closing">
+  <div class="wrap">
+    <div>
+      <h2>Query real logs in the next 15 minutes</h2>
+      <p>The install script starts the full stack with sample services already writing logs. Built for development and evaluation; see the deploy guides for production setups.</p>
+      <div class="install" style="margin-top:24px">
+        <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+        <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a href="https://observability.playground.opensearch.org">Open the live playground <span>No install</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/ppl/examples/">PPL examples <span>Recipes</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/send-data/infrastructure/kubernetes/">Collect Kubernetes logs <span>Guide</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/deploy/">Deploy on Kubernetes or AWS <span>Deploy guides</span></a></li>
+    </ul>
+  </div>
+</section>
+

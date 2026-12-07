@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://opensearch-agentops.com/sitemap-index.xml
+Sitemap: https://observability.opensearch.org/sitemap-index.xml

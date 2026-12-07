@@ -1,0 +1,26 @@
+<div class="arch" data-focus="__FOCUS__" data-wires="apps>col; agents>col; infra>col; ship>col; col>dp; col>prom~dp; dp>os; dp>prom; os>osd; prom>osd; os>ai; prom>ai" role="img" aria-label="Architecture: applications, AI agents, Kubernetes, and existing shippers send telemetry to the OpenTelemetry Collector. Data Prepper processes traces and logs into OpenSearch and writes RED metrics to Prometheus; the Collector also sends metrics to Prometheus. OpenSearch Dashboards and AI assistants query both stores.">
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="arch-grid">
+    <div class="arch-col"><h3>Your systems</h3><div class="stack">
+      <div class="node" data-n="apps" data-sig="traces logs metrics" tabindex="0" aria-describedby="tip-apps"><b>Applications</b><span class="tip" role="tooltip" id="tip-apps"><span class="tip-text">OpenTelemetry SDKs, auto-instrumentation, eBPF</span></span></div>
+      <div class="node" data-n="agents" data-sig="agent" tabindex="0" aria-describedby="tip-agents"><b>AI agents</b><span class="tip" role="tooltip" id="tip-agents"><span class="tip-text">GenAI SDKs for Python and TypeScript</span></span></div>
+      <div class="node" data-n="infra" data-sig="logs metrics" tabindex="0" aria-describedby="tip-infra"><b>Kubernetes and hosts</b><span class="tip" role="tooltip" id="tip-infra"><span class="tip-text">Container logs, node and pod metrics</span></span></div>
+      <div class="node" data-n="ship" data-sig="logs metrics" tabindex="0" aria-describedby="tip-ship"><b>Existing shippers</b><span class="tip" role="tooltip" id="tip-ship"><span class="tip-text">Fluent Bit, Fluentd, Logstash, Prometheus exporters</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Collect</h3><div class="stack">
+      <div class="node hub" data-n="col" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-col"><b>OpenTelemetry Collector</b><span class="tip" role="tooltip" id="tip-col"><span class="tip-text">OTLP over gRPC 4317 and HTTP 4318</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Process</h3><div class="stack">
+      <div class="node hub" data-n="dp" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-dp"><b>Data Prepper</b><span class="tip" role="tooltip" id="tip-dp"><span class="tip-text">Parses, enriches, and routes</span><div class="tags"><span>Service map</span><span>RED metrics</span><span>Eval results</span></span></div></div>
+    </div></div>
+    <div class="arch-col"><h3>Store</h3><div class="stack">
+      <div class="node store-os" data-n="os" data-sig="agent traces logs" tabindex="0" aria-describedby="tip-os"><b>OpenSearch</b><span class="tip" role="tooltip" id="tip-os"><span class="tip-text">Logs, traces, service map, evaluations</span></span></div>
+      <div class="node store-prom" data-n="prom" data-sig="agent traces metrics" tabindex="0" aria-describedby="tip-prom"><b>Prometheus</b><span class="tip" role="tooltip" id="tip-prom"><span class="tip-text">Metrics and RED metrics, or Cortex and Amazon Managed Service for Prometheus</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Explore and act</h3><div class="stack">
+      <div class="node ui" data-n="osd" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-osd"><b>OpenSearch Dashboards</b><span class="tip" role="tooltip" id="tip-osd"><span class="tip-text">One workspace for every signal</span><div class="tags"><span>Discover</span><span>Agent Traces</span><span>Services</span><span>Topology Map</span><span>Alerts</span><span>SLOs</span><span>Dashboards</span></span></div></div>
+      <div class="node" data-n="ai" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-ai"><b>AI assistants</b><span class="tip" role="tooltip" id="tip-ai"><span class="tip-text">OpenSearch MCP server and agent skills for Claude Code</span></span></div>
+    </div></div>
+  </div>
+  <div class="arch-legend"><span><i style="background:#3d9bff"></i>__LEGEND__</span><span><i style="background:rgba(234,242,248,.3)"></i>Other telemetry paths</span><span><i style="background:#54b399"></i>OpenSearch</span><span><i style="background:#d6bf57"></i>Prometheus</span></div>
+</div>

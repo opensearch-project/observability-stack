@@ -25,7 +25,7 @@ const tabs: Tab[] = [
     filename: 'example.py',
     code: `from opensearch_genai_sdk_py import register, agent, tool
 
-# One-line setup — configures OTEL pipeline automatically
+# One-line setup — configures OTel pipeline automatically
 register(service_name="my-app")
 
 @tool(name="get_weather")
@@ -37,12 +37,12 @@ def assistant(query: str) -> str:
     data = get_weather("Paris")
     return f"{data['condition']}, {data['temp']}C"
 
-# Automatic OTEL traces, metrics, and logs
+# Automatic OTel traces, metrics, and logs
 result = assistant("What's the weather?")`,
     benefits: [
       'Zero configuration required',
       'Automatic instrumentation of popular frameworks',
-      'Instant OTEL traces and metrics',
+      'Instant OTel traces and metrics',
       'Works with existing code',
       'Production-ready in 5 minutes',
     ],
@@ -51,8 +51,8 @@ result = assistant("What's the weather?")`,
     id: 'standard',
     label: 'Standard',
     timing: '15 min',
-    title: 'Manual OTEL Instrumentation',
-    description: 'Full control over your observability. Use standard OTEL APIs directly.',
+    title: 'Manual OTel Instrumentation',
+    description: 'Full control over your observability. Use standard OTel APIs directly.',
     language: 'python',
     filename: 'example.py',
     code: `from opentelemetry import trace
@@ -60,13 +60,13 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 
-# Configure OTEL with Observability Stack
+# Configure OTel with Observability Stack
 provider = TracerProvider()
 exporter = OTLPSpanExporter(endpoint="http://localhost:4317")
 provider.add_span_processor(BatchSpanProcessor(exporter))
 trace.set_tracer_provider(provider)
 
-# Use standard OTEL APIs
+# Use standard OTel APIs
 tracer = trace.get_tracer(__name__)
 
 with tracer.start_as_current_span("agent_task"):
@@ -75,26 +75,26 @@ with tracer.start_as_current_span("agent_task"):
     span.set_attribute("gen_ai.request.model", "gpt-4")
     span.set_attribute("gen_ai.usage.output_tokens", 150)`,
     benefits: [
-      'Standard OTEL APIs - no vendor lock-in',
+      'Standard OTel APIs - no vendor lock-in',
       'Full control over spans and attributes',
       'Custom instrumentation for your use case',
-      'Works with any OTEL-compatible backend',
-      'Easy migration to/from other OTEL tools',
+      'Works with any OTel-compatible backend',
+      'Easy migration to/from other OTel tools',
     ],
   },
   {
     id: 'custom',
-    label: 'Custom OTEL',
+    label: 'Custom OTel',
     timing: 'Flexible',
-    title: 'Bring Your Own OTEL Setup',
-    description: 'Already using OTEL? Just point your exporter to Observability Stack. Keep your existing setup.',
+    title: 'Bring Your Own OTel Setup',
+    description: 'Already using OTel? Just point your exporter to Observability Stack. Keep your existing setup.',
     language: 'python',
     filename: 'example.py',
     code: `from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 
 # Add Observability Stack as an additional exporter
-# Keep your existing OTEL configuration
+# Keep your existing OTel configuration
 exporter = OTLPSpanExporter(
     endpoint="http://localhost:4317"
 )
@@ -104,13 +104,13 @@ trace_provider.add_span_processor(
     BatchSpanProcessor(exporter)
 )
 
-# Your existing OTEL instrumentation continues to work
+# Your existing OTel instrumentation continues to work
 # Traces now flow to both your existing backend AND Observability Stack`,
     benefits: [
-      'Keep your existing OTEL setup',
+      'Keep your existing OTel setup',
       'Multi-backend support (send to multiple destinations)',
       'No code changes required',
-      'Works with any OTEL collector',
+      'Works with any OTel collector',
       'Gradual migration path',
     ],
   },

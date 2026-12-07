@@ -6,6 +6,15 @@
 
 - [OpenSearch Observability Stack](https://observability.opensearch.org/docs/): Open-source, OpenTelemetry-native observability for services and AI agents.
 
+## Platform
+
+The OpenSearch Observability Stack is a complete observability platform for services and AI agents. It is OpenTelemetry-first, every component is licensed under Apache 2.0, it has no license fees, and it has no vendor lock-in.
+
+- [Agent Monitoring](https://observability.opensearch.org/agent-monitoring/): Free, open-source AI agent and LLM observability on OpenTelemetry GenAI conventions: agent traces, token usage by model, anomaly detection on token spend, evaluations, dashboards, and investigation through the OpenSearch MCP server
+- [APM and Distributed Tracing](https://observability.opensearch.org/apm/): Free, open-source, OpenTelemetry-native APM: service catalog with RED metrics, Topology Map, distributed traces with correlated logs, and SLOs with burn-rate alerts
+- [Log Analytics](https://observability.opensearch.org/log-analytics/): Free, open-source log analytics with Piped Processing Language (PPL) and a no-code builder: patterns, logs to metrics, dashboards with variables, and log alert rules
+- [Metrics and Prometheus](https://observability.opensearch.org/metrics/): Query Prometheus, Cortex, or Amazon Managed Service for Prometheus with PromQL next to logs and traces: unified alerts, SLOs, and dashboards
+
 ## Agent Evals
 
 - [Agent Evals](https://observability.opensearch.org/docs/agent-evals/): Measure the quality of your AI agents — score traces, run experiments against datasets, and bring in external eval frameworks

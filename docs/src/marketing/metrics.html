@@ -1,0 +1,213 @@
+
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>PromQL you already know, next to your logs and traces</h1>
+        <p class="lede">Connect <strong>Prometheus, Cortex, or Amazon Managed Service for Prometheus</strong> as a data source and query it with PromQL in OpenSearch Dashboards. Alert on it, set SLOs on it, and pivot into the logs and traces in OpenSearch over the same time range.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://observability.playground.opensearch.org">Query metrics live</a>
+          <a class="btn btn-ghost" href="https://observability.opensearch.org/docs/investigate/discover-metrics/">Get started with metrics</a>
+        </div>
+        <div class="install" aria-label="Quick start: install the Observability Stack">
+          <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+          <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+        </div>
+        <p class="install-note">Quick start. Runs on Docker Compose, with a <a href="https://observability.opensearch.org/docs/deploy/kubernetes/">Helm chart for Kubernetes</a>. Full stack in 8–15 minutes.</p>
+
+      </div>
+    </div>
+
+    <div class="screen-wrap"><div class="reel" id="reel-metrics" data-frames="[{&quot;x&quot;: 635, &quot;y&quot;: 110, &quot;caption&quot;: &quot;Every Prometheus metric as a chart: 2,391 of them&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: 556, &quot;y&quot;: 174, &quot;caption&quot;: &quot;Search http_server: 19 metrics&quot;, &quot;hold&quot;: 2600}, {&quot;x&quot;: 1434, &quot;y&quot;: 110, &quot;caption&quot;: &quot;Pick the duration histogram and request count&quot;, &quot;hold&quot;: 2400}, {&quot;x&quot;: 640, &quot;y&quot;: 850, &quot;caption&quot;: &quot;Query mode writes the PromQL for you&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: null, &quot;y&quot;: null, &quot;caption&quot;: &quot;p95 latency 187 ms at 1.18 requests per second&quot;, &quot;hold&quot;: 3400}]"><div class="bar"><i></i><i></i><i></i><div class="url">observability.playground.opensearch.org/w/R8UrQL/app/explore/metrics</div></div><div class="stage"><img src="/images/marketing/metrics-metrics-hero-1-explore-grid.jpg" alt="Every Prometheus metric as a chart: 2,391 of them" class="on"><img src="/images/marketing/metrics-metrics-hero-2-search-http-server.jpg" alt="Search http_server: 19 metrics" loading="lazy"><img src="/images/marketing/metrics-metrics-hero-3-cards-selected.jpg" alt="Pick the duration histogram and request count" loading="lazy"><img src="/images/marketing/metrics-metrics-hero-4-query-mode.jpg" alt="Query mode writes the PromQL for you" loading="lazy"><img src="/images/marketing/metrics-metrics-hero-5-chart-tooltip.jpg" alt="p95 latency 187 ms at 1.18 requests per second" loading="lazy"><svg class="rcur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20.4 L13.3 19.2 L10.3 12.7 L16.5 12.7 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="rcap" aria-live="polite"></div></div></div><div class="reel-controls" data-reel-for="reel-metrics"><span><b>Discover › Metrics</b> in the live playground</span><span class="reel-steps"><button aria-label="Show step 1"></button><button aria-label="Show step 2"></button><button aria-label="Show step 3"></button><button aria-label="Show step 4"></button><button aria-label="Show step 5"></button></span></div></div>
+
+    <div class="ruler">
+      <ol>
+        <li><b>PromQL, unchanged</b>Runs on your Prometheus-compatible backend</li>
+        <li><b>RED metrics from traces</b>Rate, errors, and duration per service</li>
+        <li><b>One alerts view</b>Prometheus and OpenSearch rules together</li>
+        <li><b>Apache 2.0</b>No per-host or per-metric license fees</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="wrap"><a href="#explore">Explore and query</a><a href="#alerts">Unified alerts</a><a href="#slos">SLOs</a><a href="#dashboards">Dashboards</a><a href="#ingest">Send metrics</a><a href="#flow">Data flow</a><a href="#faq">FAQ</a></div></nav>
+
+<section class="section" id="explore">
+  <div class="wrap">
+    <div class="section-head"><h2>Find the metric, then ask the question</h2><p>Browse every metric from your Prometheus data source, narrow it down, and switch to PromQL when you’re ready.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Explore and query metrics"><button role="tab" id="mxt0" aria-controls="mxp0" aria-selected="true"><span class="prog"></span><b>Explore mode</b><span>Every metric as a chart card with its type. Search by name to narrow thousands of metrics in a keystroke.</span></button><button role="tab" id="mxt1" aria-controls="mxp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Label filters</b><span>Filter with Prometheus operators like = and =~ to see one service, environment, or model.</span></button><button role="tab" id="mxt2" aria-controls="mxp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>PromQL Query mode</b><span>Write PromQL or use the builder, run several queries together, and use interval macros that follow the time picker.</span></button></div><div class="panels"><figure role="tabpanel" id="mxp0" aria-labelledby="mxt0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Metrics › Explore</span></div><div class="viewport" style="--ar:1464/760"><img src="/images/marketing/metrics-metrics-hero-2-search-http-server.jpg" alt="Discover › Metrics › Explore" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>A search for http_server narrows 2,391 metrics to 19.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-metrics/">Learn more about exploring metrics</a></figure><figure role="tabpanel" id="mxp1" aria-labelledby="mxt1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Metrics › Explore</span></div><div class="viewport" style="--ar:1464/760"><img src="/images/marketing/metrics-metrics-explore-label-filter.jpg" alt="Discover › Metrics › Explore" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>The same metrics, filtered to service_name="weather-agent".</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-metrics/">Learn more about label filters</a></figure><figure role="tabpanel" id="mxp2" aria-labelledby="mxt2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Metrics › Query</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-query-p95-latency-by-service.jpg" alt="Discover › Metrics › Query" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>p95 latency by service with histogram_quantile.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-metrics/#query-mode">Learn more about Query mode</a></figure></div></div>
+  </div>
+</section>
+
+<section class="section" id="alerts">
+  <div class="wrap">
+    <div class="section-head"><h2>One alerts queue for every signal</h2><p>Your Prometheus alerting rules and OpenSearch monitors land in the same view, with your Alertmanager routing intact.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Unified alerts"><button role="tab" id="mat0" aria-controls="map0" aria-selected="true"><span class="prog"></span><b>One alerts timeline</b><span>Prometheus rules, OpenSearch monitors, and anomaly detectors in one queue, filtered by severity, state, and data source.</span></button><button role="tab" id="mat1" aria-controls="map1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Rules</b><span>Every metric, log, anomaly, and forecast rule in one list, with status, severity, and health.</span></button><button role="tab" id="mat2" aria-controls="map2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Routing</b><span>Your Alertmanager route tree and receivers, shown as they are, so you know who gets paged.</span></button><button role="tab" id="mat3" aria-controls="map3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Create a metric alert rule</b><span>Turn the PromQL you’re looking at into an alert rule, with a preview before you save.</span></button></div><div class="panels"><figure role="tabpanel" id="map0" aria-labelledby="mat0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Alerts</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-alerts-alerts-tab.jpg" alt="Alerts" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>237 alerts over 14 days, grouped by severity.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/explore-alerts/">Learn more about the Alerts view</a></figure><figure role="tabpanel" id="map1" aria-labelledby="mat1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Alerts › Rules</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-alerts-rules-tab.jpg" alt="Alerts › Rules" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>21 rules across PromQL, PPL, anomaly detection, and forecasting.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/explore-rules/">Learn more about rules</a></figure><figure role="tabpanel" id="map2" aria-labelledby="mat2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Alerts › Routing</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-alerts-routing-tab.jpg" alt="Alerts › Routing" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>The route tree and its receivers, read from Alertmanager.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/routing/">Learn more about routing</a></figure><figure role="tabpanel" id="map3" aria-labelledby="mat3" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Metrics › Create metrics rule</span></div><div class="viewport" style="--ar:1132/982"><img src="/images/marketing/metrics-metrics-create-alert-rule-flyout.jpg" alt="Discover › Metrics › Create metrics rule" loading="lazy" style="width:133.569%;transform:translate(-25.132%,-0.000%)"></div></figure><figcaption>The Create metrics rule form.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/create-rules/">Learn how to create metric alert rules</a></figure></div></div>
+  </div>
+</section>
+
+<section class="section" id="slos">
+  <div class="wrap">
+    <div class="section-head"><h2>SLOs that rank services by remaining error budget</h2><p>Start from a template, review the generated recording rules, and get paged on the burn rate, not on every blip.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="SLOs"><button role="tab" id="mst0" aria-controls="msp0" aria-selected="true"><span class="prog"></span><b>SLO catalog</b><span>Health across all your objectives, with the services closest to breaching first.</span></button><button role="tab" id="mst1" aria-controls="msp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Error budget and burn rates</b><span>Attainment, budget remaining, and four burn-rate alert tiers, compiled to Prometheus rules.</span></button></div><div class="panels"><figure role="tabpanel" id="msp0" aria-labelledby="mst0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Application performance › SLOs</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-slos-list.jpg" alt="Application performance › SLOs" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>7 SLOs: 4 breached, 3 healthy.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/slo/">Learn more about SLOs</a></figure><figure role="tabpanel" id="msp1" aria-labelledby="mst1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>SLOs › mcp-server latency</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-slo-detail.jpg" alt="SLOs › mcp-server latency" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>97.57% attainment against a 95% target, with 51% of the budget left.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/slo/detail/">Learn more about SLO details</a></figure></div></div>
+  </div>
+</section>
+
+<section class="section" id="dashboards">
+  <div class="wrap">
+    <div class="section-head"><h2>Dashboards with PromQL and PPL panels together</h2><p>Request rates and latencies from Prometheus sit next to log panels from OpenSearch, and the same variables drive them all.</p></div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Dashboards › Astronomy service telemetry</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/metrics-metrics-dashboard-astronomy-service-telemetry.jpg" alt="Dashboards › Astronomy service telemetry" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure>
+    <p class="shot-note">Service name and SDK language variables filter every panel. <a class="docs-link" href="https://observability.opensearch.org/docs/dashboards/variables/">Learn how to use PromQL variables</a></p>
+  </div>
+</section>
+
+<section class="section codeband" id="ingest">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2>Send metrics with OpenTelemetry, keep Prometheus as the store</h2>
+        <p>The Collector sends OTLP metrics straight to Prometheus, and resource attributes like <code>service.name</code> become labels such as <code>service_name</code>. Already scraping with Prometheus? Connect it as a data source and you're done.</p>
+        <p>Data Prepper also derives request, fault, and latency metrics from traces and writes them to Prometheus.</p>
+        <a class="docs-link" style="color:#9fd0ff" href="https://observability.opensearch.org/docs/send-data/infrastructure/prometheus/">See how to connect Prometheus</a>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Code examples">
+          <button role="tab" id="t-otlp" aria-controls="p-otlp" aria-selected="true">Collector to Prometheus</button>
+          <button role="tab" id="t-rule" aria-controls="p-rule" aria-selected="false" tabindex="-1">Alert rule</button>
+          <button role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">GenAI metrics</button>
+        </div>
+        <div class="code" id="code-metrics">
+          <button class="copy" data-copy-from="#code-metrics">Copy</button>
+<pre role="tabpanel" id="p-otlp" aria-labelledby="t-otlp"><span class="tk-k">exporters</span>:
+  <span class="tk-k">otlphttp/prometheus</span>:
+    <span class="tk-k">endpoint</span>: <span class="tk-s">http://prometheus:9090/api/v1/otlp</span>
+
+<span class="tk-k">service</span>:
+  <span class="tk-k">pipelines</span>:
+    <span class="tk-k">metrics</span>:
+      <span class="tk-k">receivers</span>: [otlp]
+      <span class="tk-k">exporters</span>: [otlphttp/prometheus]</pre>
+<pre role="tabpanel" id="p-rule" aria-labelledby="t-rule" hidden><span class="tk-c"># Metric rule: fire when a service's fault rate passes 5%</span>
+<span class="tk-f">sum by</span> (service) (<span class="tk-f">rate</span>(fault[<span class="tk-n">5m</span>])) > <span class="tk-n">0.05</span>
+
+<span class="tk-c"># Or on raw request volume</span>
+<span class="tk-f">rate</span>(http_requests_total{job=<span class="tk-s">"api"</span>}[<span class="tk-n">5m</span>]) > <span class="tk-n">100</span></pre>
+<pre role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden><span class="tk-c"># LLM call rate for one model, from OpenTelemetry GenAI metrics</span>
+<span class="tk-f">rate</span>(gen_ai_client_operation_duration_count{gen_ai_request_model=<span class="tk-s">"gpt-4"</span>}[<span class="tk-n">5m</span>])
+
+<span class="tk-c"># Memory for production services</span>
+process_resident_memory_bytes{deployment_environment_name=<span class="tk-s">"production"</span>}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="capabilities" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you get</h2>
+      <p>Each capability links to its documentation.</p>
+    </div>
+    <dl class="caps">
+      <div><dt>Discover Metrics</dt><dd>Explore mode to browse metrics, Query mode to write PromQL.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/discover-metrics/" aria-label="Learn more about Discover Metrics">Learn more</a></div>
+      <div><dt>Prometheus data sources</dt><dd>Prometheus URI with no auth, basic auth, or SigV4 for Amazon Managed Service for Prometheus.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/discover-metrics/" aria-label="Learn more about Prometheus data sources">Learn more</a></div>
+      <div><dt>Metric alert rules</dt><dd>PromQL alerting rules with a builder, preview, and for-duration.</dd><a class="doc" href="https://observability.opensearch.org/docs/alerting/unified-alerts/create-rules/" aria-label="Learn more about Metric alert rules">Learn more</a></div>
+      <div><dt>Unified Alerts and Routing</dt><dd>Prometheus and OpenSearch alerts in one view, with your Alertmanager routes shown read-only.</dd><a class="doc" href="https://observability.opensearch.org/docs/alerting/unified-alerts/" aria-label="Learn more about Unified Alerts and Routing">Learn more</a></div>
+      <div><dt>SLOs</dt><dd>Templates that compile to recording rules and multi-burn-rate alerts.</dd><a class="doc" href="https://observability.opensearch.org/docs/slo/" aria-label="Learn more about SLOs">Learn more</a></div>
+      <div><dt>Dashboard variables</dt><dd>PromQL-backed drop-downs for label names, values, metrics, and query results.</dd><a class="doc" href="https://observability.opensearch.org/docs/dashboards/variables/" aria-label="Learn more about Dashboard variables">Learn more</a></div>
+      <div><dt>13 visualization types</dt><dd>Line, area, bar, gauge, heatmap, histogram, Sankey, state timeline, and more.</dd><a class="doc" href="https://observability.opensearch.org/docs/dashboards/visualize/" aria-label="Learn more about 13 visualization types">Learn more</a></div>
+      <div><dt>RED metrics from traces</dt><dd>Request, fault, and latency metrics derived by Data Prepper and written to Prometheus.</dd><a class="doc" href="https://observability.opensearch.org/docs/apm/configuring-telemetry-ingestion/" aria-label="Learn more about RED metrics from traces">Learn more</a></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How metrics flow</h2>
+      <p>Metrics live in Prometheus. Logs and traces live in OpenSearch. Dashboards reads both, so one investigation covers all three.</p>
+    </div>
+    <div class="arch" data-focus="metrics" data-wires="apps>col; agents>col; infra>col; ship>col; col>dp; col>prom~dp; dp>os; dp>prom; os>osd; prom>osd; os>ai; prom>ai" role="img" aria-label="Architecture: applications, AI agents, Kubernetes, and existing shippers send telemetry to the OpenTelemetry Collector. Data Prepper processes traces and logs into OpenSearch and writes RED metrics to Prometheus; the Collector also sends metrics to Prometheus. OpenSearch Dashboards and AI assistants query both stores.">
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="arch-grid">
+    <div class="arch-col"><h3>Your systems</h3><div class="stack">
+      <div class="node" data-n="apps" data-sig="traces logs metrics" tabindex="0" aria-describedby="tip-apps"><b>Applications</b><span class="tip" role="tooltip" id="tip-apps"><span class="tip-text">OpenTelemetry SDKs, auto-instrumentation, eBPF</span></span></div>
+      <div class="node" data-n="agents" data-sig="agent" tabindex="0" aria-describedby="tip-agents"><b>AI agents</b><span class="tip" role="tooltip" id="tip-agents"><span class="tip-text">GenAI SDKs for Python and TypeScript</span></span></div>
+      <div class="node" data-n="infra" data-sig="logs metrics" tabindex="0" aria-describedby="tip-infra"><b>Kubernetes and hosts</b><span class="tip" role="tooltip" id="tip-infra"><span class="tip-text">Container logs, node and pod metrics</span></span></div>
+      <div class="node" data-n="ship" data-sig="logs metrics" tabindex="0" aria-describedby="tip-ship"><b>Existing shippers</b><span class="tip" role="tooltip" id="tip-ship"><span class="tip-text">Fluent Bit, Fluentd, Logstash, Prometheus exporters</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Collect</h3><div class="stack">
+      <div class="node hub" data-n="col" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-col"><b>OpenTelemetry Collector</b><span class="tip" role="tooltip" id="tip-col"><span class="tip-text">OTLP over gRPC 4317 and HTTP 4318</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Process</h3><div class="stack">
+      <div class="node hub" data-n="dp" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-dp"><b>Data Prepper</b><span class="tip" role="tooltip" id="tip-dp"><span class="tip-text">Parses, enriches, and routes</span><div class="tags"><span>Service map</span><span>RED metrics</span><span>Eval results</span></span></div></div>
+    </div></div>
+    <div class="arch-col"><h3>Store</h3><div class="stack">
+      <div class="node store-os" data-n="os" data-sig="agent traces logs" tabindex="0" aria-describedby="tip-os"><b>OpenSearch</b><span class="tip" role="tooltip" id="tip-os"><span class="tip-text">Logs, traces, service map, evaluations</span></span></div>
+      <div class="node store-prom" data-n="prom" data-sig="agent traces metrics" tabindex="0" aria-describedby="tip-prom"><b>Prometheus</b><span class="tip" role="tooltip" id="tip-prom"><span class="tip-text">Metrics and RED metrics, or Cortex and Amazon Managed Service for Prometheus</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Explore and act</h3><div class="stack">
+      <div class="node ui" data-n="osd" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-osd"><b>OpenSearch Dashboards</b><span class="tip" role="tooltip" id="tip-osd"><span class="tip-text">One workspace for every signal</span><div class="tags"><span>Discover</span><span>Agent Traces</span><span>Services</span><span>Topology Map</span><span>Alerts</span><span>SLOs</span><span>Dashboards</span></span></div></div>
+      <div class="node" data-n="ai" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-ai"><b>AI assistants</b><span class="tip" role="tooltip" id="tip-ai"><span class="tip-text">OpenSearch MCP server and agent skills for Claude Code</span></span></div>
+    </div></div>
+  </div>
+  <div class="arch-legend"><span><i style="background:#3d9bff"></i>Metrics data path</span><span><i style="background:rgba(234,242,248,.3)"></i>Other telemetry paths</span><span><i style="background:#54b399"></i>OpenSearch</span><span><i style="background:#d6bf57"></i>Prometheus</span></div>
+</div>
+
+  </div>
+</section>
+
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div><div class="faq"><details class="faq-item"><summary>Does OpenSearch store my metrics?</summary><p>No. Metrics stay in a Prometheus-compatible backend, such as Prometheus, Cortex, or Amazon Managed Service for Prometheus. OpenSearch Dashboards connects to it as a data source and runs PromQL there, next to the logs and traces stored in OpenSearch.</p></details><details class="faq-item"><summary>Do I need to migrate from Prometheus or Grafana?</summary><p>No. Your Prometheus, recording rules, and Alertmanager routing keep working, and existing Grafana dashboards keep working too, because the metrics backend doesn&#x27;t change.</p></details><details class="faq-item"><summary>Can I send OpenTelemetry metrics?</summary><p>Yes. The OpenTelemetry Collector sends OTLP metrics straight to Prometheus, and resource attributes such as service.name become labels such as service_name.</p></details><details class="faq-item"><summary>Can I alert on metrics and set SLOs?</summary><p>Yes. PromQL alert rules appear in the unified Alerts view with OpenSearch monitors, and SLO templates compile to Prometheus recording rules with multi-window burn-rate alerts.</p></details><details class="faq-item"><summary>Is the OpenSearch Observability Stack free?</summary><p>Yes. It is a complete, open-source observability platform with no license fees, no per-host pricing, and no per-GB charges. Every component is licensed under Apache 2.0: OpenSearch, OpenSearch Dashboards, Data Prepper, the OpenTelemetry Collector, and Prometheus. You pay only for the infrastructure you run it on.</p></details><details class="faq-item"><summary>Does it lock me into a vendor?</summary><p>No. The stack is OpenTelemetry-first: you instrument with standard OpenTelemetry SDKs and the OpenTelemetry Collector, and send data over OTLP, so the same telemetry works with any OTLP-compatible backend. Your data stays in OpenSearch indices and a Prometheus-compatible store that you run and control.</p></details><details class="faq-item"><summary>How do I try it?</summary><p>Open the live playground at observability.playground.opensearch.org with no install, or run the install script to start the full stack on Docker Compose in 8 to 15 minutes. A Helm chart is available for Kubernetes, and a guide covers AWS managed services.</p></details></div></div></section>
+
+<section class="section" aria-labelledby="signals-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="signals-h">One stack for every signal</h2>
+      <p>Agents, services, logs, and metrics share one interface, one time range, and the same trace IDs. Start anywhere and follow the request.</p>
+    </div>
+    <nav class="signals" aria-label="Observability capabilities">
+      <a href="/agent-monitoring/" data-page="agent">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="28" y="1" width="16" height="8" rx="2" fill="#54B399"/><rect x="4" y="19" width="16" height="8" rx="2" fill="#D36086"/><rect x="28" y="19" width="16" height="8" rx="2" fill="#B9A888"/><rect x="52" y="19" width="16" height="8" rx="2" fill="#54B399"/><path d="M36 9v5M12 14h48M12 14v5M36 14v5M60 14v5" stroke="#9aa7b4" fill="none"/></svg>
+        <b>Agent Monitoring</b><span>Trace LLM calls, tools, and tokens, then evaluate agent quality.</span>
+      </a>
+      <a href="/apm/" data-page="apm">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="2" width="66" height="5" rx="1.5" fill="#9170B8"/><rect x="10" y="11" width="44" height="5" rx="1.5" fill="#D36086"/><rect x="18" y="20" width="22" height="5" rx="1.5" fill="#6092C0"/><rect x="44" y="20" width="10" height="5" rx="1.5" fill="#54B399"/></svg>
+        <b>APM and Distributed Tracing</b><span>Services, the application map, and every span behind a slow request.</span>
+      </a>
+      <a href="/log-analytics/" data-page="logs">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="3" width="10" height="4" rx="1" fill="#BD271E"/><rect x="16" y="3" width="54" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="12" width="10" height="4" rx="1" fill="#D6BF57"/><rect x="16" y="12" width="40" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="21" width="10" height="4" rx="1" fill="#6092C0"/><rect x="16" y="21" width="48" height="4" rx="1" fill="#c3ccd6"/></svg>
+        <b>Log Analytics</b><span>Search and shape logs with PPL, find patterns, build dashboards.</span>
+      </a>
+      <a href="/metrics/" data-page="metrics" aria-current="page">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 22 L12 18 L20 20 L30 9 L38 13 L48 5 L58 11 L70 7" stroke="#54B399" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M2 26 L14 24 L24 25 L34 21 L46 23 L58 19 L70 21" stroke="#6092C0" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>
+        <b>Metrics and Prometheus</b><span>Query your Prometheus with PromQL, next to logs and traces.</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+
+<section class="closing">
+  <div class="wrap">
+    <div>
+      <h2>Connect your Prometheus, or start with ours</h2>
+      <p>The install script runs the full stack with a Prometheus-compatible backend already collecting metrics. Built for development and evaluation; see the deploy guides for production setups.</p>
+      <div class="install" style="margin-top:24px">
+        <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+        <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a href="https://observability.playground.opensearch.org">Open the live playground <span>No install</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/investigate/discover-metrics/#configuring-a-prometheus-data-source">Connect a Prometheus data source <span>Guide</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/slo/create/">Create your first SLO <span>Guide</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/deploy/aws/">Use Amazon Managed Service for Prometheus <span>AWS guide</span></a></li>
+    </ul>
+  </div>
+</section>
+

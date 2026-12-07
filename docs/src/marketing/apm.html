@@ -1,0 +1,263 @@
+
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>From a slow service to the span that caused it</h1>
+        <p class="lede">OpenTelemetry-native APM in OpenSearch. See <strong>every service's latency, throughput, and failures</strong>, the map of how they call each other, and the trace waterfall behind any request, with its logs one tab away.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://observability.playground.opensearch.org">Explore services live</a>
+          <a class="btn btn-ghost" href="https://observability.opensearch.org/docs/apm/">Get started with Application Monitoring</a>
+        </div>
+        <div class="install" aria-label="Quick start: install the Observability Stack">
+          <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+          <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+        </div>
+        <p class="install-note">Quick start. Runs on Docker Compose, with a <a href="https://observability.opensearch.org/docs/deploy/kubernetes/">Helm chart for Kubernetes</a>. Full stack in 8–15 minutes.</p>
+
+      </div>
+    </div>
+
+    <div class="screen-wrap"><div class="reel" id="reel-apm" data-frames="[{&quot;x&quot;: 475, &quot;y&quot;: 923, &quot;caption&quot;: &quot;checkout has the highest fault rate&quot;, &quot;hold&quot;: 2900}, {&quot;x&quot;: 1363, &quot;y&quot;: 286, &quot;caption&quot;: &quot;Its error spans: failing product-catalog GetProduct calls&quot;, &quot;hold&quot;: 3000}, {&quot;x&quot;: 400, &quot;y&quot;: 94, &quot;caption&quot;: &quot;The trace: product-catalog returned a 500&quot;, &quot;hold&quot;: 3000}, {&quot;x&quot;: null, &quot;y&quot;: null, &quot;caption&quot;: &quot;Related logs for the same trace&quot;, &quot;hold&quot;: 3400}]"><div class="bar"><i></i><i></i><i></i><div class="url">observability.playground.opensearch.org/w/R8UrQL/app/observability-apm-services</div></div><div class="stage"><img src="/images/marketing/apm-shop-hero-1-services.jpg" alt="checkout has the highest fault rate" class="on"><img src="/images/marketing/apm-shop-hero-2-correlated-spans.jpg" alt="Its error spans: failing product-catalog GetProduct calls" loading="lazy"><img src="/images/marketing/apm-section-trace-detail-timeline.jpg" alt="The trace: product-catalog returned a 500" loading="lazy"><img src="/images/marketing/apm-section-trace-related-logs.jpg" alt="Related logs for the same trace" loading="lazy"><svg class="rcur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20.4 L13.3 19.2 L10.3 12.7 L16.5 12.7 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="rcap" aria-live="polite"></div></div></div><div class="reel-controls" data-reel-for="reel-apm"><span><b>Application performance › Services</b> in the live playground</span><span class="reel-steps"><button aria-label="Show step 1"></button><button aria-label="Show step 2"></button><button aria-label="Show step 3"></button><button aria-label="Show step 4"></button></span></div></div>
+
+    <div class="ruler">
+      <ol>
+        <li><b>OpenTelemetry-native</b>OTLP in, no proprietary agents</li>
+        <li><b>RED metrics from traces</b>Rate, errors, and duration per service</li>
+        <li><b>Traces linked to logs</b>Correlated on trace and span ID</li>
+        <li><b>SLOs built in</b>Recording rules and burn-rate alerts</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="wrap"><a href="#services">Services</a><a href="#topology">Topology Map</a><a href="#correlations">Correlations</a><a href="#traces">Traces</a><a href="#slos">SLOs</a><a href="#dashboards">Dashboards</a><a href="#instrument">Instrument</a><a href="#mcp">Investigate with AI</a><a href="#flow">Data flow</a><a href="#faq">FAQ</a></div></nav>
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head"><h2>Every service, ranked by what’s hurting</h2><p>RED metrics for every instrumented service, derived from your traces. The worst offenders come first, with SLO health beside them.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Services"><button role="tab" id="pst0" aria-controls="psp0" aria-selected="true"><span class="prog"></span><b>Top faults and dependencies</b><span>The services and dependency paths with the highest fault rates, at the top of the page.</span></button><button role="tab" id="pst1" aria-controls="psp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Catalog with SLO health</b><span>Latency, throughput, and failure rate sparklines for every service, its type, and its SLO status.</span></button><button role="tab" id="pst2" aria-controls="psp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Service overview</b><span>Throughput, fault rate, error rate, availability, and P99 latency for one service, with its top dependencies.</span></button><button role="tab" id="pst3" aria-controls="psp3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Operations</b><span>Every operation with P99 latency, request count, error rate, and availability.</span></button><button role="tab" id="pst4" aria-controls="psp4" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Dependencies</b><span>Downstream services, databases, and external APIs, each with its own RED metrics.</span></button></div><div class="panels"><figure role="tabpanel" id="psp0" aria-labelledby="pst0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Application performance › Services</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-services-overview.jpg" alt="Application performance › Services" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>checkout leads the fault rate, and its calls to product-catalog are the top failing path.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/apm/services/">Explore the service catalog</a></figure><figure role="tabpanel" id="psp1" aria-labelledby="pst1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Application performance › Services</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-services-catalog.jpg" alt="Application performance › Services" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Services, databases, and external APIs like api.openai.com in one catalog.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/apm/services/">Explore the service catalog</a></figure><figure role="tabpanel" id="psp2" aria-labelledby="pst2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Services › checkout</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-shop-service-overview.jpg" alt="Services › checkout" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>checkout: 7.38% fault rate, with product-catalog as its top failing dependency.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/apm/services/#service-detail-view">Learn more about service details</a></figure><figure role="tabpanel" id="psp3" aria-labelledby="pst3" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Services › checkout › Operations</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-shop-service-operations.jpg" alt="Services › checkout › Operations" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>checkout’s operations with latency, requests, error rate, and availability.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/apm/services/#service-detail-view">Learn more about operations</a></figure><figure role="tabpanel" id="psp4" aria-labelledby="pst4" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Services › checkout › Dependencies</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-shop-service-dependencies.jpg" alt="Services › checkout › Dependencies" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>product-catalog at 91.7% availability, next to cart, shipping, currency, email, and payment.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/apm/services/#service-detail-view">Learn more about dependencies</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="topology">
+  <div class="wrap">
+    <div class="section-head"><h2>See how your services actually connect</h2><p>The Topology Map is built from your traces, so it shows the calls that really happen, including databases, queues, and external APIs.</p></div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Application performance › Topology Map</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-topology-expanded.jpg" alt="Application performance › Topology Map" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure>
+    <p class="shot-note">Every service and dependency in the application, colored by health. Focus any service to see only its direct connections. <a class="docs-link" href="https://observability.opensearch.org/docs/apm/service-map/">Learn more about OpenSearch Application Monitoring</a></p>
+  </div>
+</section>
+<section class="section" id="correlations">
+  <div class="wrap">
+    <div class="section-head"><h2>From a service to its spans and logs in two clicks</h2><p>Open a service’s correlations to see the spans behind its errors and the logs that explain them, then jump into the full trace.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Correlations"><button role="tab" id="pct0" aria-controls="pcp0" aria-selected="true"><span class="prog"></span><b>Correlated spans</b><span>The spans behind a service’s errors, filtered by status, with HTTP codes and operations.</span></button><button role="tab" id="pct1" aria-controls="pcp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Correlated logs</b><span>The logs behind a service’s traces, matched on trace and span ID.</span></button></div><div class="panels"><figure role="tabpanel" id="pcp0" aria-labelledby="pct0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Services › checkout › Correlated spans</span></div><div class="viewport" style="--ar:1134/982"><img src="/images/marketing/apm-shop-hero-2-correlated-spans.jpg" alt="Services › checkout › Correlated spans" loading="lazy" style="width:133.333%;transform:translate(-25.000%,-0.000%)"></div></figure><figcaption>checkout’s error spans: failing ProductCatalogService/GetProduct calls.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/correlations/">Learn how correlations work</a></figure><figure role="tabpanel" id="pcp1" aria-labelledby="pct1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Trace details › Related logs</span></div><div class="viewport" style="--ar:1512/982"><img src="/images/marketing/apm-section-trace-related-logs.jpg" alt="Trace details › Related logs" loading="lazy" style="width:100.000%;transform:translate(0.000%,0.000%)"></div></figure><figcaption>The envoy access log with the 500, next to the service’s own log line.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/correlations/">Learn how to link traces and logs</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="traces">
+  <div class="wrap">
+    <div class="section-head"><h2>From a slow request to the span that caused it</h2><p>Search spans with PPL, open any trace as a waterfall, and read the logs written during it on the Related logs tab.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Traces"><button role="tab" id="prt0" aria-controls="prp0" aria-selected="true"><span class="prog"></span><b>Discover Traces</b><span>Request, error, and latency charts over a searchable span table.</span></button><button role="tab" id="prt1" aria-controls="prp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Trace timeline</b><span>A waterfall of every span in the request, with details for the one you select.</span></button><button role="tab" id="prt2" aria-controls="prp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Related logs</b><span>Every log line written during the trace, matched on trace and span ID.</span></button></div><div class="panels"><figure role="tabpanel" id="prp0" aria-labelledby="prt0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Traces</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-discover-traces.jpg" alt="Discover › Traces" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Spans from the shop’s services, with request and error counts.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-traces/">Learn more about Discover Traces</a></figure><figure role="tabpanel" id="prp1" aria-labelledby="prt1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Traces › Trace details</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-trace-detail-timeline.jpg" alt="Discover › Traces › Trace details" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>user_browse_product through frontend-proxy, frontend, and the product catalog.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/discover-traces/">Learn more about trace details</a></figure><figure role="tabpanel" id="prp2" aria-labelledby="prt2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Trace details › Related logs</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-trace-related-logs.jpg" alt="Trace details › Related logs" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>The envoy access log with a 500, next to the service’s own log.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/correlations/">Learn how to link traces and logs</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="slos">
+  <div class="wrap">
+    <div class="section-head"><h2>Set objectives, and get paged on the burn rate</h2><p>SLOs compile to Prometheus recording rules with multi-window burn-rate alerts, so a fast burn pages you and a slow one opens a ticket.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="SLOs"><button role="tab" id="plt0" aria-controls="plp0" aria-selected="true"><span class="prog"></span><b>SLO catalog</b><span>Every objective with its health, the services closest to breaching first.</span></button><button role="tab" id="plt1" aria-controls="plp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Error budget</b><span>Attainment against target and how much budget is left, at a glance.</span></button><button role="tab" id="plt2" aria-controls="plp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Burn rates</b><span>Four alert tiers, each with short and long windows, charted over time.</span></button></div><div class="panels"><figure role="tabpanel" id="plp0" aria-labelledby="plt0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Application performance › SLOs</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-slos-list.jpg" alt="Application performance › SLOs" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>7 SLOs: 4 breached, 3 healthy, 19 alerts firing.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/slo/">Learn more about SLOs</a></figure><figure role="tabpanel" id="plp1" aria-labelledby="plt1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>SLOs › weather-agent availability</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-slo-detail-error-budget.jpg" alt="SLOs › weather-agent availability" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>weather-agent at 95.31% against a 99% target: budget exhausted.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/slo/detail/">Learn more about SLO details</a></figure><figure role="tabpanel" id="plp2" aria-labelledby="plt2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>SLOs › weather-agent availability</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-slo-detail-burn-rate.jpg" alt="SLOs › weather-agent availability" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Burn rate by tier against the 14.4x, 6x, 3x, and 1x thresholds.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/slo/detail/">Learn more about burn-rate alerts</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="dashboards">
+  <div class="wrap">
+    <div class="section-head"><h2>Custom dashboards across traces, metrics, and logs</h2><p>Put request rates, runtime metrics, and log volume for every service on one page, and filter it all with variables.</p></div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Dashboards › Astronomy shop - service telemetry</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/apm-section-dashboard-service-telemetry.jpg" alt="Dashboards › Astronomy shop - service telemetry" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure>
+    <p class="shot-note">Request rate by service, instrumentation SDKs, log volume by severity, and CPU, memory, and thread metrics, filtered by the Service name and SDK Language variables. <a class="docs-link" href="https://observability.opensearch.org/docs/dashboards/">Learn more about dashboards</a></p>
+  </div>
+</section>
+<section class="section codeband" id="instrument">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2>Standard OpenTelemetry, start to finish</h2>
+        <p>Point any OpenTelemetry SDK or the Collector at the stack. Auto-instrumentation covers Python, Node.js, Java, .NET, and Ruby. Go uses middleware, and eBPF instrumentation traces services you can't modify.</p>
+        <p>Moving from another tool? There are guides for Datadog, Jaeger, and Splunk HEC.</p>
+        <a class="docs-link" style="color:#9fd0ff" href="https://observability.opensearch.org/docs/send-data/opentelemetry/">See how to send OpenTelemetry data</a>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Code examples">
+          <button role="tab" id="t-auto" aria-controls="p-auto" aria-selected="true">Auto-instrument</button>
+          <button role="tab" id="t-col" aria-controls="p-col" aria-selected="false" tabindex="-1">Collector</button>
+          <button role="tab" id="t-q" aria-controls="p-q" aria-selected="false" tabindex="-1">Query error spans</button>
+        </div>
+        <div class="code" id="code-apm">
+          <button class="copy" data-copy-from="#code-apm">Copy</button>
+<pre role="tabpanel" id="p-auto" aria-labelledby="t-auto"><span class="tk-c"># No code changes: patches requests, Flask, Django, FastAPI, SQLAlchemy, redis, and more</span>
+pip install opentelemetry-distro opentelemetry-instrumentation
+
+opentelemetry-instrument \
+  --service_name my-service \
+  --exporter_otlp_endpoint localhost:<span class="tk-n">4317</span> \
+  --exporter_otlp_insecure <span class="tk-k">true</span> \
+  python app.py</pre>
+<pre role="tabpanel" id="p-col" aria-labelledby="t-col" hidden><span class="tk-k">receivers</span>:
+  <span class="tk-k">otlp</span>:
+    <span class="tk-k">protocols</span>:
+      <span class="tk-k">grpc</span>: { <span class="tk-k">endpoint</span>: <span class="tk-s">0.0.0.0:4317</span> }
+      <span class="tk-k">http</span>: { <span class="tk-k">endpoint</span>: <span class="tk-s">0.0.0.0:4318</span> }
+
+<span class="tk-k">exporters</span>:
+  <span class="tk-k">otlp/opensearch</span>:            <span class="tk-c"># traces and logs, through Data Prepper</span>
+    <span class="tk-k">endpoint</span>: <span class="tk-s">data-prepper:21890</span>
+  <span class="tk-k">otlphttp/prometheus</span>:        <span class="tk-c"># metrics</span>
+    <span class="tk-k">endpoint</span>: <span class="tk-s">http://prometheus:9090/api/v1/otlp</span></pre>
+<pre role="tabpanel" id="p-q" aria-labelledby="t-q" hidden><span class="tk-k">source</span>=otel-v1-apm-span-*
+<span class="tk-p">|</span> <span class="tk-k">where</span> serviceName = <span class="tk-s">'checkout'</span> <span class="tk-k">AND</span> `status.code` = <span class="tk-n">2</span>
+<span class="tk-p">|</span> <span class="tk-k">fields</span> traceId, spanId, name, `events.attributes.exception.type`,
+         `events.attributes.exception.message`, startTime
+<span class="tk-p">|</span> <span class="tk-k">sort</span> - startTime <span class="tk-p">|</span> <span class="tk-k">head</span> <span class="tk-n">20</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="mcp">
+  <div class="wrap">
+    <div class="row flip">
+      <figure class="figure">
+        <div class="term" role="img" aria-label="A coding agent answers an incident question by running PromQL and PPL against the stack">
+          <div class="term-bar"><i></i><i></i><i></i><span>claude — ~/shop</span></div>
+          <div class="term-body"><span class="t-user">&gt; What's the current error rate for checkout, and which operations are failing?</span>
+
+<span class="t-dim">● Metrics skill · PromQL</span>
+<span class="t-code">  sum(rate(http_server_duration_seconds_count{
+    http_response_status_code=~"5..", service_name="checkout"}[5m]))
+  / clamp_min(sum(rate(http_server_duration_seconds_count{
+    service_name="checkout"}[5m])), 1) * 100</span>
+
+<span class="t-dim">● Traces skill · PPL through the OpenSearch MCP server</span>
+<span class="t-code">  source=otel-v1-apm-span-*
+  | where serviceName = 'checkout' AND `status.code` = 2
+  | fields traceId, spanId, name, `events.attributes.exception.message`
+  | sort - startTime | head 20</span>
+
+<span class="t-ans">The error spans cluster on one operation. Next I'll pull the correlated logs for those trace IDs.</span>
+          </div>
+        </div>
+        <figcaption><b>Claude Code with the observability plugin</b>: the queries come from the documented showcase.</figcaption>
+      </figure>
+      <div class="row-copy">
+        <h2>Investigate with PPL and your coding agent</h2>
+        <p>Every view on this page is a PPL or PromQL query underneath. The OpenSearch MCP server and the observability agent skills let Claude Code and other assistants run the same queries from a question in plain language.</p>
+        <ul class="points">
+          <li><b>Eight skills.</b> Traces, Logs, Metrics, Correlation, APM RED, SLO/SLI, PPL Reference, and Stack Health.</li>
+          <li><b>Queries you can read.</b> The assistant shows each query it runs, so you can check it and reuse it.</li>
+        </ul>
+        <a class="docs-link" href="https://observability.opensearch.org/docs/claude-code/">Set up agent skills for Claude Code</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="capabilities" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you get</h2>
+      <p>Each capability links to its documentation.</p>
+    </div>
+    <dl class="caps">
+      <div><dt>Services</dt><dd>A catalog with P99 latency, throughput, failure ratio, and the top services and dependency paths by fault rate.</dd><a class="doc" href="https://observability.opensearch.org/docs/apm/services/" aria-label="Learn more about Services">Learn more</a></div>
+      <div><dt>Topology Map</dt><dd>Topology built from traces, filtered by fault and error rate, grouped by any attribute.</dd><a class="doc" href="https://observability.opensearch.org/docs/apm/service-map/" aria-label="Learn more about Topology Map">Learn more</a></div>
+      <div><dt>Discover Traces</dt><dd>Search spans with PPL, then open a trace as a timeline, span list, or trace map.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/discover-traces/" aria-label="Learn more about Discover Traces">Learn more</a></div>
+      <div><dt>Correlations</dt><dd>Link a trace dataset to up to five log datasets on trace ID, span ID, service, and time.</dd><a class="doc" href="https://observability.opensearch.org/docs/investigate/correlations/" aria-label="Learn more about Correlations">Learn more</a></div>
+      <div><dt>External dependencies</dt><dd>Databases, queues, and external APIs inferred from client and producer spans.</dd><a class="doc" href="https://observability.opensearch.org/docs/apm/services/" aria-label="Learn more about External dependencies">Learn more</a></div>
+      <div><dt>SLOs</dt><dd>Templates that compile to Prometheus recording rules and burn-rate alerts.</dd><a class="doc" href="https://observability.opensearch.org/docs/slo/" aria-label="Learn more about SLOs">Learn more</a></div>
+      <div><dt>Application Monitoring setup</dt><dd>A guided wizard that picks your trace, service, and RED metrics sources.</dd><a class="doc" href="https://observability.opensearch.org/docs/apm/configuring-apm/" aria-label="Learn more about Application Monitoring setup">Learn more</a></div>
+      <div><dt>eBPF instrumentation</dt><dd>Traces and the map for services you can't add an SDK to. Needs Linux 5.8+.</dd><a class="doc" href="https://observability.opensearch.org/docs/send-data/opentelemetry/ebpf-instrumentation/" aria-label="Learn more about eBPF instrumentation">Learn more</a></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How trace data flows</h2>
+      <p>Spans and topology land in OpenSearch. RED metrics land in Prometheus. Dashboards reads both.</p>
+    </div>
+    <div class="arch" data-focus="traces" data-wires="apps>col; agents>col; infra>col; ship>col; col>dp; col>prom~dp; dp>os; dp>prom; os>osd; prom>osd; os>ai; prom>ai" role="img" aria-label="Architecture: applications, AI agents, Kubernetes, and existing shippers send telemetry to the OpenTelemetry Collector. Data Prepper processes traces and logs into OpenSearch and writes RED metrics to Prometheus; the Collector also sends metrics to Prometheus. OpenSearch Dashboards and AI assistants query both stores.">
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="arch-grid">
+    <div class="arch-col"><h3>Your systems</h3><div class="stack">
+      <div class="node" data-n="apps" data-sig="traces logs metrics" tabindex="0" aria-describedby="tip-apps"><b>Applications</b><span class="tip" role="tooltip" id="tip-apps"><span class="tip-text">OpenTelemetry SDKs, auto-instrumentation, eBPF</span></span></div>
+      <div class="node" data-n="agents" data-sig="agent" tabindex="0" aria-describedby="tip-agents"><b>AI agents</b><span class="tip" role="tooltip" id="tip-agents"><span class="tip-text">GenAI SDKs for Python and TypeScript</span></span></div>
+      <div class="node" data-n="infra" data-sig="logs metrics" tabindex="0" aria-describedby="tip-infra"><b>Kubernetes and hosts</b><span class="tip" role="tooltip" id="tip-infra"><span class="tip-text">Container logs, node and pod metrics</span></span></div>
+      <div class="node" data-n="ship" data-sig="logs metrics" tabindex="0" aria-describedby="tip-ship"><b>Existing shippers</b><span class="tip" role="tooltip" id="tip-ship"><span class="tip-text">Fluent Bit, Fluentd, Logstash, Prometheus exporters</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Collect</h3><div class="stack">
+      <div class="node hub" data-n="col" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-col"><b>OpenTelemetry Collector</b><span class="tip" role="tooltip" id="tip-col"><span class="tip-text">OTLP over gRPC 4317 and HTTP 4318</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Process</h3><div class="stack">
+      <div class="node hub" data-n="dp" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-dp"><b>Data Prepper</b><span class="tip" role="tooltip" id="tip-dp"><span class="tip-text">Parses, enriches, and routes</span><div class="tags"><span>Service map</span><span>RED metrics</span><span>Eval results</span></span></div></div>
+    </div></div>
+    <div class="arch-col"><h3>Store</h3><div class="stack">
+      <div class="node store-os" data-n="os" data-sig="agent traces logs" tabindex="0" aria-describedby="tip-os"><b>OpenSearch</b><span class="tip" role="tooltip" id="tip-os"><span class="tip-text">Logs, traces, service map, evaluations</span></span></div>
+      <div class="node store-prom" data-n="prom" data-sig="agent traces metrics" tabindex="0" aria-describedby="tip-prom"><b>Prometheus</b><span class="tip" role="tooltip" id="tip-prom"><span class="tip-text">Metrics and RED metrics, or Cortex and Amazon Managed Service for Prometheus</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Explore and act</h3><div class="stack">
+      <div class="node ui" data-n="osd" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-osd"><b>OpenSearch Dashboards</b><span class="tip" role="tooltip" id="tip-osd"><span class="tip-text">One workspace for every signal</span><div class="tags"><span>Discover</span><span>Agent Traces</span><span>Services</span><span>Topology Map</span><span>Alerts</span><span>SLOs</span><span>Dashboards</span></span></div></div>
+      <div class="node" data-n="ai" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-ai"><b>AI assistants</b><span class="tip" role="tooltip" id="tip-ai"><span class="tip-text">OpenSearch MCP server and agent skills for Claude Code</span></span></div>
+    </div></div>
+  </div>
+  <div class="arch-legend"><span><i style="background:#3d9bff"></i>Traces, service map, and RED metrics</span><span><i style="background:rgba(234,242,248,.3)"></i>Other telemetry paths</span><span><i style="background:#54b399"></i>OpenSearch</span><span><i style="background:#d6bf57"></i>Prometheus</span></div>
+</div>
+
+  </div>
+</section>
+
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div><div class="faq"><details class="faq-item"><summary>What is APM in the OpenSearch Observability Stack?</summary><p>Application performance monitoring (APM) in the stack is built on OpenTelemetry traces. It provides a service catalog with RED metrics (rate, errors, duration), a Topology Map of service dependencies including databases, queues, and external APIs, a trace timeline for every request, correlated logs, and SLOs with burn-rate alerts.</p></details><details class="faq-item"><summary>How do I instrument my services?</summary><p>Use any OpenTelemetry SDK or the OpenTelemetry Collector. Auto-instrumentation covers Python, Node.js, Java, .NET, and Ruby, Go uses middleware, and eBPF instrumentation traces services you can&#x27;t modify. Data is sent over OTLP on ports 4317 and 4318.</p></details><details class="faq-item"><summary>Where are RED metrics stored?</summary><p>Data Prepper derives request, fault, and latency metrics from incoming traces and writes them to Prometheus. Spans and the service map are stored in OpenSearch. OpenSearch Dashboards reads both.</p></details><details class="faq-item"><summary>Can I see the logs for a trace?</summary><p>Yes. After you link a trace dataset to your log datasets with a correlation, every trace shows its Related logs, matched on trace ID and span ID, and each service shows its Correlated logs.</p></details><details class="faq-item"><summary>Is the OpenSearch Observability Stack free?</summary><p>Yes. It is a complete, open-source observability platform with no license fees, no per-host pricing, and no per-GB charges. Every component is licensed under Apache 2.0: OpenSearch, OpenSearch Dashboards, Data Prepper, the OpenTelemetry Collector, and Prometheus. You pay only for the infrastructure you run it on.</p></details><details class="faq-item"><summary>Does it lock me into a vendor?</summary><p>No. The stack is OpenTelemetry-first: you instrument with standard OpenTelemetry SDKs and the OpenTelemetry Collector, and send data over OTLP, so the same telemetry works with any OTLP-compatible backend. Your data stays in OpenSearch indices and a Prometheus-compatible store that you run and control.</p></details><details class="faq-item"><summary>How do I try it?</summary><p>Open the live playground at observability.playground.opensearch.org with no install, or run the install script to start the full stack on Docker Compose in 8 to 15 minutes. A Helm chart is available for Kubernetes, and a guide covers AWS managed services.</p></details></div></div></section>
+
+<section class="section" aria-labelledby="signals-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="signals-h">One stack for every signal</h2>
+      <p>Agents, services, logs, and metrics share one interface, one time range, and the same trace IDs. Start anywhere and follow the request.</p>
+    </div>
+    <nav class="signals" aria-label="Observability capabilities">
+      <a href="/agent-monitoring/" data-page="agent">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="28" y="1" width="16" height="8" rx="2" fill="#54B399"/><rect x="4" y="19" width="16" height="8" rx="2" fill="#D36086"/><rect x="28" y="19" width="16" height="8" rx="2" fill="#B9A888"/><rect x="52" y="19" width="16" height="8" rx="2" fill="#54B399"/><path d="M36 9v5M12 14h48M12 14v5M36 14v5M60 14v5" stroke="#9aa7b4" fill="none"/></svg>
+        <b>Agent Monitoring</b><span>Trace LLM calls, tools, and tokens, then evaluate agent quality.</span>
+      </a>
+      <a href="/apm/" data-page="apm" aria-current="page">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="2" width="66" height="5" rx="1.5" fill="#9170B8"/><rect x="10" y="11" width="44" height="5" rx="1.5" fill="#D36086"/><rect x="18" y="20" width="22" height="5" rx="1.5" fill="#6092C0"/><rect x="44" y="20" width="10" height="5" rx="1.5" fill="#54B399"/></svg>
+        <b>APM and Distributed Tracing</b><span>Services, the application map, and every span behind a slow request.</span>
+      </a>
+      <a href="/log-analytics/" data-page="logs">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="3" width="10" height="4" rx="1" fill="#BD271E"/><rect x="16" y="3" width="54" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="12" width="10" height="4" rx="1" fill="#D6BF57"/><rect x="16" y="12" width="40" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="21" width="10" height="4" rx="1" fill="#6092C0"/><rect x="16" y="21" width="48" height="4" rx="1" fill="#c3ccd6"/></svg>
+        <b>Log Analytics</b><span>Search and shape logs with PPL, find patterns, build dashboards.</span>
+      </a>
+      <a href="/metrics/" data-page="metrics">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 22 L12 18 L20 20 L30 9 L38 13 L48 5 L58 11 L70 7" stroke="#54B399" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M2 26 L14 24 L24 25 L34 21 L46 23 L58 19 L70 21" stroke="#6092C0" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>
+        <b>Metrics and Prometheus</b><span>Query your Prometheus with PromQL, next to logs and traces.</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+
+<section class="closing">
+  <div class="wrap">
+    <div>
+      <h2>Trace your own services in about 15 minutes</h2>
+      <p>The install script starts the full stack with sample services already sending traces. Add the OpenTelemetry Demo for a full multi-service shop. Built for development and evaluation; see the deploy guides for production setups.</p>
+      <div class="install" style="margin-top:24px">
+        <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+        <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a href="https://observability.playground.opensearch.org">Open the live playground <span>No install</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/get-started/quickstart/first-traces/">Send your first traces <span>Quickstart</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/apm/configuring-apm/">Set up Application Monitoring <span>Guide</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/deploy/">Deploy on Kubernetes or AWS <span>Deploy guides</span></a></li>
+    </ul>
+  </div>
+</section>
+

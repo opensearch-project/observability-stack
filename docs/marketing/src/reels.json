@@ -1,0 +1,158 @@
+{
+ "logs": {
+  "url": "observability.playground.opensearch.org/w/R8UrQL/app/explore/logs",
+  "label": "Discover \u203a Logs",
+  "frames": [
+   {
+    "file": "logs/logs-hero-1-loaded",
+    "caption": "Half a million log lines from the last 24 hours",
+    "hold": 2800,
+    "x": 700,
+    "y": 97
+   },
+   {
+    "file": "logs/logs-hero-2-typed-filter",
+    "caption": "Add a PPL filter: | where severityNumber >= 17",
+    "hold": 2600,
+    "x": 1446,
+    "y": 24
+   },
+   {
+    "file": "logs/logs-hero-3-errors-narrowed",
+    "caption": "495 errors, from weather-agent and accounting",
+    "hold": 2800,
+    "x": 352,
+    "y": 291
+   },
+   {
+    "file": "logs/logs-hero-4-patterns",
+    "caption": "Patterns: four templates explain every error",
+    "hold": 3000,
+    "x": 517,
+    "y": 291
+   },
+   {
+    "file": "logs/logs-ppl-stats-volume-per-service-line",
+    "caption": "Turn logs into charts: volume per service every 5 minutes, ready for a dashboard",
+    "hold": 3800
+   }
+  ]
+ },
+ "metrics": {
+  "url": "observability.playground.opensearch.org/w/R8UrQL/app/explore/metrics",
+  "label": "Discover \u203a Metrics",
+  "frames": [
+   {
+    "file": "metrics/metrics-hero-1-explore-grid",
+    "caption": "Every Prometheus metric as a chart: 2,391 of them",
+    "hold": 2800,
+    "x": 635,
+    "y": 110
+   },
+   {
+    "file": "metrics/metrics-hero-2-search-http-server",
+    "caption": "Search http_server: 19 metrics",
+    "hold": 2600,
+    "x": 556,
+    "y": 174
+   },
+   {
+    "file": "metrics/metrics-hero-3-cards-selected",
+    "caption": "Pick the duration histogram and request count",
+    "hold": 2400,
+    "x": 1434,
+    "y": 110
+   },
+   {
+    "file": "metrics/metrics-hero-4-query-mode",
+    "caption": "Query mode writes the PromQL for you",
+    "hold": 2800,
+    "x": 640,
+    "y": 850
+   },
+   {
+    "file": "metrics/metrics-hero-5-chart-tooltip",
+    "caption": "p95 latency 187 ms at 1.18 requests per second",
+    "hold": 3400
+   }
+  ]
+ },
+ "agent": {
+  "url": "observability.playground.opensearch.org/w/R8UrQL/app/agentTraces/traces",
+  "label": "Agent monitoring \u203a Traces",
+  "frames": [
+   {
+    "file": "agent/hero-1-agent-traces-list",
+    "caption": "Every agent run, with tokens, latency, and errors",
+    "hold": 2800,
+    "x": 379,
+    "y": 618
+   },
+   {
+    "file": "agent/hero-2-trace-tree",
+    "caption": "Plan a trip to Paris: 70 spans, and the weather branch failed",
+    "hold": 3000,
+    "x": 514,
+    "y": 137
+   },
+   {
+    "file": "agent/hero-3-trace-map",
+    "caption": "Trace Map: follow the run from planner to tool call",
+    "hold": 2700,
+    "x": 695,
+    "y": 710
+   },
+   {
+    "file": "agent/hero-4-trace-map-node-details",
+    "caption": "Weather Assistant: the failing agent span",
+    "hold": 2700,
+    "x": 1050,
+    "y": 541
+   },
+   {
+    "file": "agent/hero-5-node-genai-attributes",
+    "caption": "GenAI attributes: provider, model, and token usage",
+    "hold": 2800,
+    "x": 1489,
+    "y": 20
+   },
+   {
+    "file": "agent/section-tokens-by-model",
+    "caption": "Chart your agent traces: tokens by model with one PPL query, ready for a dashboard",
+    "hold": 3800
+   }
+  ]
+ },
+ "apm": {
+  "url": "observability.playground.opensearch.org/w/R8UrQL/app/observability-apm-services",
+  "label": "Application performance \u203a Services",
+  "frames": [
+   {
+    "file": "apm/shop-hero-1-services",
+    "caption": "checkout has the highest fault rate",
+    "hold": 2900,
+    "x": 475,
+    "y": 923
+   },
+   {
+    "file": "apm/shop-hero-2-correlated-spans",
+    "caption": "Its error spans: failing product-catalog GetProduct calls",
+    "hold": 3000,
+    "x": 1363,
+    "y": 286
+   },
+   {
+    "file": "apm/section-trace-detail-timeline",
+    "caption": "The trace: product-catalog returned a 500",
+    "hold": 3000,
+    "x": 400,
+    "y": 94
+   },
+   {
+    "file": "apm/section-trace-related-logs",
+    "caption": "Related logs for the same trace",
+    "hold": 3400
+   }
+  ]
+ }
+}

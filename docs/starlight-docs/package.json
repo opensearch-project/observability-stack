@@ -10,6 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.1",
     "@astrojs/starlight": "^0.41.7",
     "astro": "^7.1.5",
     "astro-mermaid": "^1.4.0",
