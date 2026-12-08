@@ -1,0 +1,63 @@
+---
+// Platform pages: one card per capability, linking to its full page
+const pages = [
+  {
+    href: '/agent-monitoring/',
+    title: 'Agent Monitoring',
+    description: 'Trace every LLM call, tool call, and token. Detect runaway token spend and evaluate agent quality.',
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    analytics: 'platform_card_agent_monitoring',
+  },
+  {
+    href: '/apm/',
+    title: 'APM and Distributed Tracing',
+    description: 'Services with RED metrics, the Topology Map, trace timelines with correlated logs, and SLOs.',
+    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+    analytics: 'platform_card_apm',
+  },
+  {
+    href: '/log-analytics/',
+    title: 'Log Analytics',
+    description: 'Query logs with PPL or a no-code builder, find patterns, build dashboards, and alert on any query.',
+    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+    analytics: 'platform_card_log_analytics',
+  },
+  {
+    href: '/metrics/',
+    title: 'Metrics and Prometheus',
+    description: 'PromQL on your Prometheus next to logs and traces, with unified alerts, SLOs, and dashboards.',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+    analytics: 'platform_card_metrics',
+  },
+];
+---
+
+<section id="platform" class="py-16 bg-slate-950" aria-labelledby="platform-heading">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="platform-heading" class="text-2xl md:text-3xl font-bold text-white mb-2 text-center">Explore the platform</h2>
+      <p class="text-slate-400 text-center mb-10">One open-source stack for agents, services, logs, and metrics.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {pages.map((p) => (
+          <a
+            href={p.href}
+            class="platform-card group flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-6 hover:border-indigo-500 hover:bg-slate-900/80 transition-colors"
+            data-analytics={p.analytics}
+          >
+            <span class="w-11 h-11 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={p.icon} />
+              </svg>
+            </span>
+            <span class="text-lg font-semibold text-white mb-2">{p.title}</span>
+            <span class="text-sm text-slate-400 leading-relaxed mb-5">{p.description}</span>
+            <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-400 group-hover:text-indigo-300">
+              Explore
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

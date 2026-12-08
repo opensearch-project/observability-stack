@@ -140,34 +140,6 @@ describe('OTEL Redesign - Responsive Layout Tests', () => {
     });
   });
 
-  describe('DeveloperTestimonials Section - Grid Adjustments (3→2→1 columns)', () => {
-    it('should render testimonials component with responsive container', () => {
-      const testimonialsContent = readFileSync(
-        join(process.cwd(), 'src/components/DeveloperTestimonials.astro'),
-        'utf-8'
-      );
-
-      // Check for responsive container
-      expect(testimonialsContent).toContain('container');
-      expect(testimonialsContent).toContain('mx-auto');
-      expect(testimonialsContent).toContain('px-6');
-      
-      // Validates: Requirements 12.1, 12.4
-    });
-
-    it('should use responsive text sizes for section header', () => {
-      const testimonialsContent = readFileSync(
-        join(process.cwd(), 'src/components/DeveloperTestimonials.astro'),
-        'utf-8'
-      );
-
-      // Check for responsive heading sizes
-      expect(testimonialsContent).toMatch(/text-3xl.*md:text-4xl/s);
-      
-      // Validates: Requirements 12.4
-    });
-  });
-
   describe('Hero Section - Responsive Layout', () => {
     it('should use responsive text sizes for main headline', () => {
       const heroContent = readFileSync(
@@ -270,7 +242,6 @@ describe('OTEL Redesign - Responsive Layout Tests', () => {
         'IntegrationPaths.astro',
         'WhyOTEL.astro',
         'Features.astro',
-        'DeveloperTestimonials.astro',
         'Footer.astro',
       ];
 
@@ -302,7 +273,6 @@ describe('OTEL Redesign - Responsive Layout Tests', () => {
         'QuickWin.astro',
         'WhyOTEL.astro',
         'Features.astro',
-        'DeveloperTestimonials.astro',
         'Footer.astro',
       ];
 
@@ -331,7 +301,6 @@ describe('OTEL Redesign - Responsive Layout Tests', () => {
       const components = [
         'WhyOTEL.astro',
         'Features.astro',
-        'DeveloperTestimonials.astro',
         'Footer.astro',
       ];
 
@@ -357,7 +326,6 @@ describe('OTEL Redesign - Responsive Layout Tests', () => {
         'IntegrationPaths.astro',
         'WhyOTEL.astro',
         'Features.astro',
-        'DeveloperTestimonials.astro',
       ];
 
       components.forEach((component) => {

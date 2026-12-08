@@ -1,0 +1,52 @@
+{
+ "_common": [
+  {"q": "Is the OpenSearch Observability Stack free?",
+   "a": "Yes. It is a complete, open-source observability platform with no license fees, no per-host pricing, and no per-GB charges. Every component is licensed under Apache 2.0: OpenSearch, OpenSearch Dashboards, Data Prepper, the OpenTelemetry Collector, and Prometheus. You pay only for the infrastructure you run it on."},
+  {"q": "Does it lock me into a vendor?",
+   "a": "No. The stack is OpenTelemetry-first: you instrument with standard OpenTelemetry SDKs and the OpenTelemetry Collector, and send data over OTLP, so the same telemetry works with any OTLP-compatible backend. Your data stays in OpenSearch indices and a Prometheus-compatible store that you run and control."},
+  {"q": "How do I try it?",
+   "a": "Open the live playground at observability.playground.opensearch.org with no install, or run the install script to start the full stack on Docker Compose in 8 to 15 minutes. A Helm chart is available for Kubernetes, and a guide covers AWS managed services."}
+ ],
+ "agent": [
+  {"q": "What is agent monitoring in the OpenSearch Observability Stack?",
+   "a": "Agent monitoring traces AI agents and LLM applications with OpenTelemetry GenAI semantic conventions. Agent Traces shows every run as a trace tree, a Trace Map, and a timeline, with each LLM call, tool call, prompt, completion, and token count. Alerts, anomaly detectors, dashboards, and evaluations work on the same data."},
+  {"q": "Which agent frameworks and model providers are supported?",
+   "a": "The Python GenAI observability SDK has extras for OpenAI, Anthropic, Amazon Bedrock, Google, LangChain, and LlamaIndex, and guides cover Strands Agents, LangGraph, CrewAI, and the OpenAI Agents SDK. A TypeScript SDK is also available. Any instrumentation that emits OpenTelemetry GenAI spans works."},
+  {"q": "Can I track token usage and cost by model?",
+   "a": "Yes. Token counts are recorded on every LLM span, so one PPL query sums input and output tokens by model across all agent runs. OpenTelemetry GenAI metrics also land in Prometheus for PromQL queries, alerts, and anomaly detection on token spend."},
+  {"q": "Can I evaluate agent quality?",
+   "a": "Yes. The SDK scores live runs with score() and runs offline regression suites with evaluate(). Results are stored as OpenTelemetry events in OpenSearch, joined to the spans they judged, so you can chart them on dashboards, gate pull requests in CI, and alert when a score drops."},
+  {"q": "Can a coding agent like Claude Code investigate my telemetry?",
+   "a": "Yes. OpenSearch includes an MCP server (OpenSearch 2.19 and later), and the observability plugin adds eight agent skills for traces, logs, metrics, correlation, RED metrics, SLOs, PPL, and stack health, so an assistant can answer questions in plain language with PPL and PromQL queries."}
+ ],
+ "apm": [
+  {"q": "What is APM in the OpenSearch Observability Stack?",
+   "a": "Application performance monitoring (APM) in the stack is built on OpenTelemetry traces. It provides a service catalog with RED metrics (rate, errors, duration), a Topology Map of service dependencies including databases, queues, and external APIs, a trace timeline for every request, correlated logs, and SLOs with burn-rate alerts."},
+  {"q": "How do I instrument my services?",
+   "a": "Use any OpenTelemetry SDK or the OpenTelemetry Collector. Auto-instrumentation covers Python, Node.js, Java, .NET, and Ruby, Go uses middleware, and eBPF instrumentation traces services you can't modify. Data is sent over OTLP on ports 4317 and 4318."},
+  {"q": "Where are RED metrics stored?",
+   "a": "Data Prepper derives request, fault, and latency metrics from incoming traces and writes them to Prometheus. Spans and the service map are stored in OpenSearch. OpenSearch Dashboards reads both."},
+  {"q": "Can I see the logs for a trace?",
+   "a": "Yes. After you link a trace dataset to your log datasets with a correlation, every trace shows its Related logs, matched on trace ID and span ID, and each service shows its Correlated logs."}
+ ],
+ "logs": [
+  {"q": "What is log analytics in the OpenSearch Observability Stack?",
+   "a": "Log analytics stores logs in OpenSearch with full-text search and lets you query them with Piped Processing Language (PPL), in code or with a no-code query builder. It adds pattern detection, log-based visualizations and dashboards, log alert rules, and the logs for any trace."},
+  {"q": "What is Piped Processing Language (PPL)?",
+   "a": "PPL is a query language where each command filters, transforms, or aggregates the output of the previous one, separated by pipes. It includes commands for search, parsing (parse, grok, rex, spath), statistics (stats, timechart, eventstats), joins and lookups, and pattern detection."},
+  {"q": "Can I keep using Fluent Bit, Fluentd, or Logstash?",
+   "a": "Yes. The default path is the OpenTelemetry Collector through Data Prepper, and existing Fluent Bit, Fluentd, and Logstash pipelines can send to OpenSearch or Data Prepper directly."},
+  {"q": "Can I alert on logs?",
+   "a": "Yes. Any PPL query can become a scheduled log alert rule with a look-back window and a trigger condition, and it notifies Slack, email, or a webhook. Log alerts appear in the same Alerts view as Prometheus alerts and anomaly detectors."}
+ ],
+ "metrics": [
+  {"q": "Does OpenSearch store my metrics?",
+   "a": "No. Metrics stay in a Prometheus-compatible backend, such as Prometheus, Cortex, or Amazon Managed Service for Prometheus. OpenSearch Dashboards connects to it as a data source and runs PromQL there, next to the logs and traces stored in OpenSearch."},
+  {"q": "Do I need to migrate from Prometheus or Grafana?",
+   "a": "No. Your Prometheus, recording rules, and Alertmanager routing keep working, and existing Grafana dashboards keep working too, because the metrics backend doesn't change."},
+  {"q": "Can I send OpenTelemetry metrics?",
+   "a": "Yes. The OpenTelemetry Collector sends OTLP metrics straight to Prometheus, and resource attributes such as service.name become labels such as service_name."},
+  {"q": "Can I alert on metrics and set SLOs?",
+   "a": "Yes. PromQL alert rules appear in the unified Alerts view with OpenSearch monitors, and SLO templates compile to Prometheus recording rules with multi-window burn-rate alerts."}
+ ]
+}

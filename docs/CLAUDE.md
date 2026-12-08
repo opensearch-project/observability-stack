@@ -26,7 +26,7 @@ npm run test:coverage    # Run tests with v8 coverage
 
 The project produces two separate Astro builds merged into one output:
 
-1. **Main marketing site** (`src/`) — Astro + React + Tailwind. Single-page landing at `/`. Configured in root `astro.config.mjs`.
+1. **Main marketing site** (`src/`) — Astro + React + Tailwind. Landing page at `/` plus the platform pages (`/agent-monitoring/`, `/apm/`, `/log-analytics/`, `/metrics/`, generated from `marketing/`). Configured in root `astro.config.mjs`.
 2. **Documentation site** (`starlight-docs/`) — Astro Starlight. Served at `/docs/`. Has its own `package.json` and `astro.config.mjs`. The `build` script runs both and copies Starlight output into `dist/docs/`.
 
 Both sites use `base: '/'` (or `/docs`) for custom domain deployment at `observability.opensearch.org`. All internal links must respect this base path.
@@ -34,7 +34,7 @@ Both sites use `base: '/'` (or `/docs`) for custom domain deployment at `observa
 ### Component Patterns
 
 - **Astro components** (`.astro`) handle static markup and layout (Hero, Features, Navigation, Footer, etc.)
-- **React components** (`.tsx`) handle interactive/client-side behavior (CyclingTagline, IntegrationPathsTabs, DeveloperTestimonials)
+- **React components** (`.tsx`) handle interactive/client-side behavior (CyclingTagline, IntegrationPathsTabs)
 - Components and their tests live side-by-side in `src/components/`
 
 ### Testing

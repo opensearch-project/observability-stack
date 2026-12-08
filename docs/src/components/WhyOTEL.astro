@@ -23,35 +23,35 @@ const otelCards: OTELCard[] = [
     icon: '🔒',
     title: 'Your Data, Your Rules',
     description: 'Own your observability data completely. Export to any backend, store locally, or switch providers anytime without losing history.',
-    learnMoreLink: '#',
+    learnMoreLink: '/docs/get-started/core-concepts/',
   },
   {
     id: 'future-proof',
     icon: '🚀',
     title: 'Future-Proof Investment',
     description: 'Built on open standards that evolve with the industry. Your instrumentation code stays relevant as technology advances.',
-    learnMoreLink: '#',
+    learnMoreLink: 'https://opentelemetry.io/docs/specs/otel/',
   },
   {
     id: 'no-lock-in',
     icon: '🔓',
     title: 'No Vendor Lock-In',
-    description: 'Switch observability backends in minutes, not months. Your instrumentation is portable across any OTEL-compatible platform.',
-    learnMoreLink: '#',
+    description: 'Switch observability backends in minutes, not months. Your instrumentation is portable across any OTel-compatible platform.',
+    learnMoreLink: '/docs/send-data/opentelemetry/',
   },
   {
     id: 'language-agnostic',
     icon: '🌐',
     title: 'Language Agnostic',
     description: 'Consistent instrumentation across Python, JavaScript, Go, Java, and 10+ languages, or no code changes with OpenTelemetry eBPF Instrumentation. One standard for your entire stack.',
-    learnMoreLink: '#',
+    learnMoreLink: '/docs/send-data/applications/',
   },
   {
     id: 'community-driven',
     icon: '👥',
     title: 'Community Driven',
     description: 'Benefit from contributions by thousands of developers. Active community, extensive documentation, and continuous improvements.',
-    learnMoreLink: '#',
+    learnMoreLink: 'https://github.com/opensearch-project/observability-stack',
   },
 ];
 ---
@@ -72,7 +72,7 @@ const otelCards: OTELCard[] = [
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {otelCards.map((card) => (
         <div
-          class="otel-card group bg-slate-900 rounded-xl border border-slate-800 p-6 card-transition hover:border-cyan-500"
+          class="otel-card group flex flex-col bg-slate-900 rounded-xl border border-slate-800 p-6 card-transition hover:border-cyan-500"
           data-card-id={card.id}
         >
           <!-- Icon -->
@@ -93,7 +93,7 @@ const otelCards: OTELCard[] = [
           <!-- Learn More Link -->
           <a
             href={card.learnMoreLink}
-            class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold text-sm transition-colors duration-200"
+            class="mt-auto self-start inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold text-sm transition-colors duration-200"
             target={card.learnMoreLink.startsWith('http') ? '_blank' : undefined}
             rel={card.learnMoreLink.startsWith('http') ? 'noopener noreferrer' : undefined}
           >

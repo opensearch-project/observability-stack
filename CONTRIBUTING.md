@@ -418,6 +418,7 @@ Update it whenever you change something it reflects: adding, removing, or renami
 
 - Do not hand-edit `docs/public/llms.txt`. It is generated; regenerate it instead using the config in `docs/starlight-docs/llms-txt/`.
 - After regenerating, check that every link is a fully qualified `https://observability.opensearch.org/...` URL, not a relative `/docs/...` path, and that the title and tagline lines at the top are unchanged.
+- After regenerating, run `node docs/starlight-docs/llms-txt/add-platform-pages.mjs docs/public/llms.txt` to add the main-site platform pages (`/agent-monitoring/`, `/apm/`, `/log-analytics/`, `/metrics/`). The docs generator only sees `/docs/` pages. The step is idempotent.
 
 ### Code Comments
 

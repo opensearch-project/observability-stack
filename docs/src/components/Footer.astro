@@ -25,11 +25,51 @@ const socialLinks = [
   },
 ];
 
+// Platform and resource links, so every page of the site links to every platform page
+const footerColumns = [
+  {
+    title: 'Platform',
+    links: [
+      { label: 'Agent Monitoring', href: '/agent-monitoring/' },
+      { label: 'APM and Distributed Tracing', href: '/apm/' },
+      { label: 'Log Analytics', href: '/log-analytics/' },
+      { label: 'Metrics and Prometheus', href: '/metrics/' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Documentation', href: '/docs/' },
+      { label: 'Live playground', href: 'https://observability.playground.opensearch.org' },
+      { label: 'GitHub', href: 'https://github.com/opensearch-project/observability-stack' },
+      { label: 'APM usage calculator', href: '/apm-usage-calculator/' },
+    ],
+  },
+];
+
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="bg-slate-950 border-t border-slate-800 py-12">
   <div class="container mx-auto px-6">
+    <!-- Link columns -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 mb-10 border-b border-slate-800" id="footer-columns">
+      <div class="col-span-2">
+        <p class="text-white font-semibold text-lg mb-2">OpenSearch Observability Stack</p>
+        <p class="text-slate-400 text-sm max-w-sm">A complete, open-source observability platform for services and AI agents. OpenTelemetry-first, Apache 2.0, free to use, no vendor lock-in.</p>
+      </div>
+      {footerColumns.map((col) => (
+        <div>
+          <p class="text-white font-semibold mb-3">{col.title}</p>
+          <ul class="space-y-2">
+            {col.links.map((l) => (
+              <li><a href={l.href} class="text-slate-400 hover:text-white transition-colors text-sm">{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
     <!-- Bottom section with logo, copyright, and social links -->
     <div>
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">

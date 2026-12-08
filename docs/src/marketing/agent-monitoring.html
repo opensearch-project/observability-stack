@@ -1,0 +1,302 @@
+
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Every agent run, traced from prompt to tool call</h1>
+        <p class="lede">Instrument your LLM agents with <strong>OpenTelemetry GenAI conventions</strong>, then follow each run through its model calls, tool calls, and tokens. Score answers with evals stored next to the traces, and let your coding agent investigate the same data.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://observability.playground.opensearch.org">Explore agent traces live</a>
+          <a class="btn btn-ghost" href="https://observability.opensearch.org/docs/ai-observability/">Get started with agent monitoring</a>
+        </div>
+        <div class="install" aria-label="Quick start: install the Observability Stack">
+          <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+          <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+        </div>
+        <p class="install-note">Quick start. Runs on Docker Compose, with a <a href="https://observability.opensearch.org/docs/deploy/kubernetes/">Helm chart for Kubernetes</a>. Full stack in 8–15 minutes.</p>
+
+      </div>
+    </div>
+
+    <div class="screen-wrap"><div class="reel" id="reel-agent" data-frames="[{&quot;x&quot;: 379, &quot;y&quot;: 618, &quot;caption&quot;: &quot;Every agent run, with tokens, latency, and errors&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: 514, &quot;y&quot;: 137, &quot;caption&quot;: &quot;Plan a trip to Paris: 70 spans, and the weather branch failed&quot;, &quot;hold&quot;: 3000}, {&quot;x&quot;: 695, &quot;y&quot;: 710, &quot;caption&quot;: &quot;Trace Map: follow the run from planner to tool call&quot;, &quot;hold&quot;: 2700}, {&quot;x&quot;: 1050, &quot;y&quot;: 541, &quot;caption&quot;: &quot;Weather Assistant: the failing agent span&quot;, &quot;hold&quot;: 2700}, {&quot;x&quot;: 1489, &quot;y&quot;: 20, &quot;caption&quot;: &quot;GenAI attributes: provider, model, and token usage&quot;, &quot;hold&quot;: 2800}, {&quot;x&quot;: null, &quot;y&quot;: null, &quot;caption&quot;: &quot;Chart your agent traces: tokens by model with one PPL query, ready for a dashboard&quot;, &quot;hold&quot;: 3800}]"><div class="bar"><i></i><i></i><i></i><div class="url">observability.playground.opensearch.org/w/R8UrQL/app/agentTraces/traces</div></div><div class="stage"><img src="/images/marketing/agent-hero-1-agent-traces-list.jpg" alt="Every agent run, with tokens, latency, and errors" class="on"><img src="/images/marketing/agent-hero-2-trace-tree.jpg" alt="Plan a trip to Paris: 70 spans, and the weather branch failed" loading="lazy"><img src="/images/marketing/agent-hero-3-trace-map.jpg" alt="Trace Map: follow the run from planner to tool call" loading="lazy"><img src="/images/marketing/agent-hero-4-trace-map-node-details.jpg" alt="Weather Assistant: the failing agent span" loading="lazy"><img src="/images/marketing/agent-hero-5-node-genai-attributes.jpg" alt="GenAI attributes: provider, model, and token usage" loading="lazy"><img src="/images/marketing/agent-section-tokens-by-model.jpg" alt="Chart your agent traces: tokens by model with one PPL query, ready for a dashboard" loading="lazy"><svg class="rcur" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2 L3 18 L7.5 13.8 L10.6 20.4 L13.3 19.2 L10.3 12.7 L16.5 12.7 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="rcap" aria-live="polite"></div></div></div><div class="reel-controls" data-reel-for="reel-agent"><span><b>Agent monitoring › Traces</b> in the live playground</span><span class="reel-steps"><button aria-label="Show step 1"></button><button aria-label="Show step 2"></button><button aria-label="Show step 3"></button><button aria-label="Show step 4"></button><button aria-label="Show step 5"></button><button aria-label="Show step 6"></button></span></div></div>
+
+    <div class="ruler">
+      <ol>
+        <li><b>OpenTelemetry GenAI</b>Standard gen_ai.* attributes, no proprietary agent</li>
+        <li><b>Python and TypeScript</b>SDKs with one-call setup</li>
+        <li><b>Evals next to traces</b>Scores join spans on trace and span ID</li>
+        <li><b>Apache 2.0</b>Self-host it, or run on AWS managed services</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<nav class="secnav" aria-label="On this page"><div class="wrap"><a href="#detect">Detect</a><a href="#trace">Trace</a><a href="#tokens">Tokens</a><a href="#dashboards">Dashboards</a><a href="#instrument">Instrument</a><a href="#evals">Evals</a><a href="#mcp">MCP and skills</a><a href="#flow">Data flow</a><a href="#faq">FAQ</a></div></nav>
+<section class="section" id="detect">
+  <div class="wrap">
+    <div class="section-head"><h2>Agents don’t crash. They loop, burn tokens, and drift.</h2><p>Watch latency, tool errors, and token spend with alerts and anomaly detectors that learn what normal looks like for each agent.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Detect agent problems"><button role="tab" id="adt0" aria-controls="adp0" aria-selected="true"><span class="prog"></span><b>Agent alerts</b><span>Monitors for agent latency, tool-call errors, and token usage, all in the unified Alerts view.</span></button><button role="tab" id="adt1" aria-controls="adp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Anomalies in token spend</b><span>An anomaly detector learns normal token usage and flags the spike when an agent starts looping.</span></button><button role="tab" id="adt2" aria-controls="adp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>What drove the anomaly</b><span>Feature breakdowns show which signal moved: total tokens, LLM calls, or both.</span></button><button role="tab" id="adt3" aria-controls="adp3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Latency by agent</b><span>A heatmap of anomalies for each agent, so you see which one changed, and when.</span></button><button role="tab" id="adt4" aria-controls="adp4" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Token metrics in Prometheus</b><span>OpenTelemetry GenAI metrics land in Prometheus, so token rates by model and type are one PromQL query away.</span></button></div><div class="panels"><figure role="tabpanel" id="adp0" aria-labelledby="adt0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Alerts</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-alerts-agent-filtered.jpg" alt="Alerts" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Alerts matching “agent”: latency and tool-call errors across the travel planner’s agents.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/">Learn more about unified alerts</a></figure><figure role="tabpanel" id="adp1" aria-labelledby="adt1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Anomaly detection › agent-llm-token-usage</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-ad-token-detector-anomaly.jpg" alt="Anomaly detection › agent-llm-token-usage" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>A token-usage anomaly with grade 1.00 and confidence 1.00.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/anomaly-detection/">Learn more about anomaly detection</a></figure><figure role="tabpanel" id="adp2" aria-labelledby="adt2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Anomaly detection › Feature breakdown</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-ad-token-feature-breakdown.jpg" alt="Anomaly detection › Feature breakdown" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>total_tokens and llm_calls against their expected values around the spike.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/anomaly-detection/">Learn more about anomaly detection</a></figure><figure role="tabpanel" id="adp3" aria-labelledby="adt3" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Anomaly detection › agent-invocation-latency-errors</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-ad-agent-latency-heatmap.jpg" alt="Anomaly detection › agent-invocation-latency-errors" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Seven days of anomaly grades by gen_ai.agent.name.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/anomaly-detection/">Learn more about anomaly detection</a></figure><figure role="tabpanel" id="adp4" aria-labelledby="adt4" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Discover › Metrics › Query</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-genai-token-metrics-promql.jpg" alt="Discover › Metrics › Query" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>sum by (gen_ai_request_model, gen_ai_token_type) (rate(gen_ai_client_token_usage_sum[5m]))</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/send-data/infrastructure/prometheus/">Learn more about GenAI metrics</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="trace">
+  <div class="wrap">
+    <div class="section-head"><h2>Read every run as a tree, a map, or a timeline</h2><p>Open any trace to see each agent, LLM call, and tool call in order, with prompts, completions, and token usage on every span.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Trace agent runs"><button role="tab" id="att0" aria-controls="atp0" aria-selected="true"><span class="prog"></span><b>Trace Tree</b><span>Every step of the run, nested the way it happened. Failed spans are flagged, so a broken branch stands out.</span></button><button role="tab" id="att1" aria-controls="atp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Trace Map</b><span>A graph of which agent called which model and tool. Select a node to open its details.</span></button><button role="tab" id="att2" aria-controls="atp2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Timeline</b><span>A Gantt view of the same run, so slow model and tool calls are obvious.</span></button><button role="tab" id="att3" aria-controls="atp3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Span details and logs</b><span>Model, provider, token usage, and the logs written during the span, side by side.</span></button><button role="tab" id="att4" aria-controls="atp4" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Sessions</b><span>Group runs by conversation ID to see what each user asked and how the agent answered.</span></button></div><div class="panels"><figure role="tabpanel" id="atp0" aria-labelledby="att0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Trace Tree</span></div><div class="viewport" style="--ar:1134/982"><img src="/images/marketing/agent-hero-2-trace-tree.jpg" alt="Agent Traces › Trace Tree" loading="lazy" style="width:133.333%;transform:translate(-25.000%,-0.000%)"></div></figure><figcaption>“Plan a trip to Paris”: the planner called the weather and events agents, and the weather branch failed.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/">Learn more about Agent Traces</a></figure><figure role="tabpanel" id="atp1" aria-labelledby="att1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Trace Map</span></div><div class="viewport" style="--ar:1134/982"><img src="/images/marketing/agent-hero-4-trace-map-node-details.jpg" alt="Agent Traces › Trace Map" loading="lazy" style="width:133.333%;transform:translate(-25.000%,-0.000%)"></div></figure><figcaption>The Weather Assistant node, in error, with its input.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/graph/">Learn more about the Trace Map</a></figure><figure role="tabpanel" id="atp2" aria-labelledby="att2" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Timeline</span></div><div class="viewport" style="--ar:1134/982"><img src="/images/marketing/agent-section-trace-timeline.jpg" alt="Agent Traces › Timeline" loading="lazy" style="width:133.333%;transform:translate(-25.000%,-0.000%)"></div></figure><figcaption>Travel Planner took 2.10 s; the weather agent spent 1.02 s before failing.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/graph/">Learn more about trace views</a></figure><figure role="tabpanel" id="atp3" aria-labelledby="att3" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Span details</span></div><div class="viewport" style="--ar:1134/982"><img src="/images/marketing/agent-section-node-usage-and-error-logs.jpg" alt="Agent Traces › Span details" loading="lazy" style="width:133.333%;transform:translate(-25.000%,-0.000%)"></div></figure><figcaption>150 input and 25 output tokens, and the error log: External API returned 503.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/investigate/correlations/">Learn how to link traces and logs</a></figure><figure role="tabpanel" id="atp4" aria-labelledby="att4" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Sessions</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-sessions-list.jpg" alt="Agent Traces › Sessions" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Sessions with their first and last messages, duration, and tokens.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/">Learn more about sessions</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="tokens">
+  <div class="wrap">
+    <div class="section-head"><h2>Know which model is spending your tokens</h2><p>One PPL query sums input and output tokens by model across every agent run. Add it to a dashboard and watch it over time.</p></div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Agent Traces › Visualization</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-tokens-by-model.jpg" alt="Agent Traces › Visualization" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure>
+    <p class="shot-note">Input and output tokens across 20 models, from <code>stats sum(...) by `attributes.gen_ai.request.model`</code>. <a class="docs-link" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/">Learn more about querying agent traces</a></p>
+  </div>
+</section>
+<section class="section" id="dashboards">
+  <div class="wrap">
+    <div class="section-head"><h2>Build the agent dashboards your team needs</h2><p>Turn trace and log queries into dashboards for runs, success rate, tool usage, and cost, with variables to switch models or agents.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Agent dashboards"><button role="tab" id="abt0" aria-controls="abp0" aria-selected="true"><span class="prog"></span><b>Agent observability</b><span>LLM requests by model, tool usage, latency, and errors on one page.</span></button><button role="tab" id="abt1" aria-controls="abp1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Run details with variables</b><span>Pick a model and every panel follows: health over time, runs, success rate, and errors.</span></button></div><div class="panels"><figure role="tabpanel" id="abp0" aria-labelledby="abt0"><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Dashboards › Agent Observability</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-dashboard-agent-observability.jpg" alt="Dashboards › Agent Observability" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>Requests by model and tool usage across the travel planner’s agents.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/dashboards/">Learn more about dashboards</a></figure><figure role="tabpanel" id="abp1" aria-labelledby="abt1" hidden><figure class="shot"><div class="bar"><i></i><i></i><i></i><span>Dashboards › Acme Agent - Run Details</span></div><div class="viewport" style="--ar:1464/982"><img src="/images/marketing/agent-section-dashboard-acme-agent-run-details.jpg" alt="Dashboards › Acme Agent - Run Details" loading="lazy" style="width:103.279%;transform:translate(-3.175%,-0.000%)"></div></figure><figcaption>5,990 runs with a 91.6% success rate, filtered by the Model variable.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/dashboards/variables/">Learn how to use dashboard variables</a></figure></div></div>
+  </div>
+</section>
+<section class="section codeband" id="instrument">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-copy">
+        <h2>Instrument once, in a few lines</h2>
+        <p><code>register()</code> sets up the OTLP pipeline. <code>observe()</code> traces agents, tools, and LLM calls, and <code>enrich()</code> adds GenAI attributes to the active span. Everything is standard OpenTelemetry, so the same data works with any OTLP backend.</p>
+        <p>Python extras cover OpenAI, Anthropic, Amazon Bedrock, Google, LangChain, and LlamaIndex. Guides cover Strands Agents, LangGraph, CrewAI, and the OpenAI Agents SDK.</p>
+        <a class="docs-link" style="color:#9fd0ff" href="https://observability.opensearch.org/docs/send-data/ai-agents/">See how to instrument your agents</a>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Code examples">
+          <button role="tab" id="t-py" aria-controls="p-py" aria-selected="true">Trace an agent</button>
+          <button role="tab" id="t-ev" aria-controls="p-ev" aria-selected="false" tabindex="-1">Run an eval</button>
+          <button role="tab" id="t-ppl" aria-controls="p-ppl" aria-selected="false" tabindex="-1">Query agent runs</button>
+        </div>
+        <div class="code" id="code-agent">
+          <button class="copy" data-copy-from="#code-agent">Copy</button>
+<pre role="tabpanel" id="p-py" aria-labelledby="t-py"><span class="tk-k">from</span> opensearch_genai_observability_sdk_py <span class="tk-k">import</span> Op, enrich, mark_agent_root, observe, register
+
+register(service_name=<span class="tk-s">"my-agent"</span>, agent_name=<span class="tk-s">"assistant"</span>)  <span class="tk-c"># OTLP to http://localhost:4318</span>
+
+<span class="tk-f">@observe</span>(op=Op.EXECUTE_TOOL)
+<span class="tk-k">def</span> <span class="tk-f">get_weather</span>(city: str) -> dict:
+    <span class="tk-k">return</span> {<span class="tk-s">"city"</span>: city, <span class="tk-s">"temp"</span>: <span class="tk-n">22</span>, <span class="tk-s">"condition"</span>: <span class="tk-s">"sunny"</span>}
+
+<span class="tk-f">@observe</span>(name=<span class="tk-s">"assistant"</span>, op=Op.INVOKE_AGENT)
+<span class="tk-k">def</span> <span class="tk-f">assistant</span>(query: str) -> str:
+    mark_agent_root()
+    enrich(session_id=<span class="tk-s">"conversation-42"</span>, input_messages=_messages(<span class="tk-s">"user"</span>, query))
+    data = get_weather(<span class="tk-s">"Paris"</span>)
+    answer = <span class="tk-k">f</span><span class="tk-s">"{data['condition']}, {data['temp']}C"</span>
+    enrich(output_messages=_messages(<span class="tk-s">"assistant"</span>, answer))
+    <span class="tk-k">return</span> answer</pre>
+<pre role="tabpanel" id="p-ev" aria-labelledby="t-ev" hidden><span class="tk-k">from</span> opensearch_genai_observability_sdk_py <span class="tk-k">import</span> evaluate, scorer
+
+<span class="tk-f">@scorer</span>(name=<span class="tk-s">"contains_expected"</span>, evaluator_type=<span class="tk-s">"code"</span>)
+<span class="tk-k">def</span> <span class="tk-f">contains_expected</span>(input, output, expected) -> bool:
+    <span class="tk-k">return</span> expected.lower() <span class="tk-k">in</span> output.lower()   <span class="tk-c"># a bool is a pass / fail verdict</span>
+
+result = evaluate(
+    name=<span class="tk-s">"quickstart-suite"</span>,          <span class="tk-c"># stable across runs</span>
+    task=agent,
+    data=[
+        {<span class="tk-s">"case_id"</span>: <span class="tk-s">"otlp"</span>, <span class="tk-s">"input"</span>: <span class="tk-s">"What does OTLP stand for?"</span>, <span class="tk-s">"expected"</span>: <span class="tk-s">"OpenTelemetry"</span>},
+        {<span class="tk-s">"case_id"</span>: <span class="tk-s">"france"</span>, <span class="tk-s">"input"</span>: <span class="tk-s">"Capital of France?"</span>, <span class="tk-s">"expected"</span>: <span class="tk-s">"Paris"</span>},
+    ],
+    scores=[contains_expected],
+)
+<span class="tk-c"># Results land in otel-v1-genai-evaluation, joined to the agent spans</span></pre>
+<pre role="tabpanel" id="p-ppl" aria-labelledby="t-ppl" hidden><span class="tk-c">// Token usage by model, from agent spans</span>
+<span class="tk-k">source</span>=otel-v1-apm-span-*
+<span class="tk-p">|</span> <span class="tk-k">where</span> `attributes.gen_ai.usage.input_tokens` > <span class="tk-n">0</span>
+<span class="tk-p">|</span> <span class="tk-k">stats</span> <span class="tk-f">sum</span>(`attributes.gen_ai.usage.input_tokens`) <span class="tk-k">as</span> input_tokens,
+        <span class="tk-f">sum</span>(`attributes.gen_ai.usage.output_tokens`) <span class="tk-k">as</span> output_tokens
+  <span class="tk-k">by</span> `attributes.gen_ai.request.model`
+<span class="tk-p">|</span> <span class="tk-k">eval</span> total_tokens = input_tokens + output_tokens
+<span class="tk-p">|</span> <span class="tk-k">sort</span> - total_tokens</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="evals">
+  <div class="wrap">
+    <div class="section-head"><h2>Catch agent regressions before your users do</h2><p>Score runs online or offline, gate pull requests on the results, and alert when quality drops. Results are OpenTelemetry events in OpenSearch, so you query and chart them like any other data.</p></div>
+    <div class="showcase"><div role="tablist" aria-label="Agent evaluations"><button role="tab" id="aet0" aria-controls="aep0" aria-selected="true"><span class="prog"></span><b>Score live runs</b><span>Attach a score to any run. It’s stored with the trace and span it judged.</span></button><button role="tab" id="aet1" aria-controls="aep1" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Run a regression suite</b><span>Define cases and scorers, then run the suite against each agent version.</span></button><button role="tab" id="aet2" aria-controls="aep2" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Gate pull requests</b><span>A GitHub Action runs the suite on every pull request and fails the job when a score regresses.</span></button><button role="tab" id="aet3" aria-controls="aep3" aria-selected="false" tabindex="-1"><span class="prog"></span><b>Alert on quality</b><span>A PPL alert rule on the evaluation index catches a drop the moment it happens. Chart the same query on a dashboard.</span></button></div><div class="panels"><figure role="tabpanel" id="aep0" aria-labelledby="aet0"><div class="codecard"><pre><span class="tk-k">from</span> opensearch_genai_observability_sdk_py <span class="tk-k">import</span> score
+
+<span class="tk-c"># Span level: score a stored span by its ids, even after it ended</span>
+score(<span class="tk-s">"relevance"</span>, <span class="tk-n">0.92</span>, trace_id=<span class="tk-s">"6ebb9835f43af1552f2cebb9f5165e39"</span>,
+      span_id=<span class="tk-s">"89829115c2128845"</span>, evaluator_type=<span class="tk-s">"llm_judge"</span>)
+
+<span class="tk-c"># Session level: did the conversation reach its goal?</span>
+score(<span class="tk-s">"goal_completed"</span>, <span class="tk-n">1.0</span>, label=<span class="tk-s">"pass"</span>, conversation_id=<span class="tk-s">"session-456"</span>)</pre></div><figcaption>Online scoring with score().</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/agent-evals/evaluation/">Learn more about agent evals</a></figure><figure role="tabpanel" id="aep1" aria-labelledby="aet1" hidden><div class="codecard"><pre><span class="tk-k">from</span> opensearch_genai_observability_sdk_py <span class="tk-k">import</span> evaluate, scorer
+
+<span class="tk-f">@scorer</span>(name=<span class="tk-s">"contains_expected"</span>, evaluator_type=<span class="tk-s">"code"</span>)
+<span class="tk-k">def</span> <span class="tk-f">contains_expected</span>(input, output, expected) -> bool:
+    <span class="tk-k">return</span> expected.lower() <span class="tk-k">in</span> output.lower()
+
+result = evaluate(
+    name=<span class="tk-s">"trip-planning-regression"</span>, task=agent,
+    data=[{<span class="tk-s">"case_id"</span>: <span class="tk-s">"paris"</span>, <span class="tk-s">"input"</span>: <span class="tk-s">"Plan a trip to Paris"</span>, <span class="tk-s">"expected"</span>: <span class="tk-s">"weather"</span>}],
+    scores=[contains_expected],
+)</pre></div><figcaption>Offline evaluation with evaluate() and a code scorer.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/agent-evals/quickstart/">Run your first eval</a></figure><figure role="tabpanel" id="aep2" aria-labelledby="aet2" hidden><div class="codecard"><pre><span class="tk-c"># .github/workflows/evals.yml</span>
+- <span class="tk-k">name</span>: Run evals
+  <span class="tk-k">uses</span>: opensearch-project/genai-observability-sdk-py/examples/github-action@&lt;sha&gt;  <span class="tk-c"># 0.3.0</span>
+  <span class="tk-k">with</span>:
+    <span class="tk-k">suite</span>: evals/suite.py:suite
+    <span class="tk-k">endpoint</span>: ${{ vars.OTLP_ENDPOINT }}
+    <span class="tk-k">fail-on-regression</span>: |
+      contains_expected=0.75
+      response_length&lt;=500</pre></div><figcaption>Threshold gates in CI.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/agent-evals/ci/">Learn how to run evals in CI</a></figure><figure role="tabpanel" id="aep3" aria-labelledby="aet3" hidden><div class="codecard"><pre><span class="tk-c">// Alert rule: plan completeness below 85% in the last hour</span>
+<span class="tk-k">source</span>=otel-v1-genai-evaluation
+<span class="tk-p">|</span> <span class="tk-k">where</span> `gen_ai.evaluation.name` = <span class="tk-s">'plan_completeness'</span>
+<span class="tk-p">|</span> <span class="tk-k">stats</span> <span class="tk-f">avg</span>(`gen_ai.evaluation.score.value`) <span class="tk-k">as</span> score
+
+<span class="tk-c">// Trigger condition</span>
+<span class="tk-k">where</span> score &lt; <span class="tk-n">0.85</span></pre></div><figcaption>A log alert rule over otel-v1-genai-evaluation.</figcaption><a class="docs-link" href="https://observability.opensearch.org/docs/alerting/unified-alerts/create-rules/">Learn how to create alert rules</a></figure></div></div>
+  </div>
+</section>
+<section class="section" id="mcp-sec">
+  <div class="wrap">
+<div id="mcp" class="row flip">
+      <figure class="figure">
+        <div class="term" role="img" aria-label="Claude Code answers which model uses the most tokens by running a PPL query through the OpenSearch MCP server">
+          <div class="term-bar"><i></i><i></i><i></i><span>claude — ~/travel-planner</span></div>
+          <div class="term-body"><span class="t-user">&gt; Which LLM model is consuming the most tokens?</span>
+
+<span class="t-dim">● Traces skill · PPL through the OpenSearch MCP server</span>
+<span class="t-code">  source=otel-v1-apm-span-*
+  | where `attributes.gen_ai.usage.input_tokens` &gt; 0
+  | stats sum(`attributes.gen_ai.usage.input_tokens`) as input_tokens,
+          sum(`attributes.gen_ai.usage.output_tokens`) as output_tokens
+    by `attributes.gen_ai.request.model`
+  | eval total_tokens = input_tokens + output_tokens
+  | sort - total_tokens</span>
+
+<span class="t-user">&gt; Compare cost efficiency. Which model has the best output-to-input ratio?</span>
+          </div>
+        </div>
+        <figcaption><b>Claude Code with the observability plugin</b>: the queries come from the documented showcase.</figcaption>
+      </figure>
+      <div class="row-copy">
+        <h2>Investigate with your coding agent</h2>
+        <p>OpenSearch's built-in MCP server lets an AI assistant run PPL and SQL against your telemetry. The observability plugin adds agent skills that know how traces, logs, metrics, and SLOs are laid out in the stack, so questions in plain language turn into the right queries.</p>
+        <ul class="points">
+          <li><b>Eight skills.</b> Traces, Logs, Metrics, Stack Health, PPL Reference, Correlation, APM RED, and SLO/SLI.</li>
+          <li><b>An open format.</b> Skills follow the open Agent Skills spec and run in Claude Code, VS Code, and Claude Desktop.</li>
+          <li><b>Built into OpenSearch.</b> The MCP server ships with OpenSearch 2.19 and later.</li>
+        </ul>
+        <a class="docs-link" href="https://observability.opensearch.org/docs/claude-code/">Set up agent skills for Claude Code</a> &nbsp;
+        <a class="docs-link" href="https://observability.opensearch.org/docs/mcp/">Learn more about the MCP server</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="capabilities" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What you get</h2>
+      <p>Each capability links to its documentation.</p>
+    </div>
+    <dl class="caps">
+      <div><dt>Agent Traces</dt><dd>Traces, Spans, and Sessions tabs with totals for traces, tokens, and P50/P99 latency.</dd><a class="doc" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/" aria-label="Learn more about Agent Traces">Learn more</a></div>
+      <div><dt>Agent Graph, Trace Tree, and Timeline</dt><dd>Three linked views of the same run, with errors marked on each span.</dd><a class="doc" href="https://observability.opensearch.org/docs/ai-observability/agent-tracing/graph/" aria-label="Learn more about Agent Graph, Trace Tree, and Timeline">Learn more</a></div>
+      <div><dt>GenAI observability SDKs</dt><dd>Python and TypeScript. One call to set up OTLP, one decorator to trace.</dd><a class="doc" href="https://observability.opensearch.org/docs/send-data/ai-agents/" aria-label="Learn more about GenAI observability SDKs">Learn more</a></div>
+      <div><dt>Framework integrations</dt><dd>Strands Agents, LangGraph, CrewAI, OpenAI Agents SDK, Amazon Bedrock, Anthropic, LlamaIndex.</dd><a class="doc" href="https://observability.opensearch.org/docs/send-data/ai-agents/integrations/" aria-label="Learn more about Framework integrations">Learn more</a></div>
+      <div><dt>Agent evals</dt><dd>Online scoring and offline suites, stored as OpenTelemetry events next to the spans.</dd><a class="doc" href="https://observability.opensearch.org/docs/agent-evals/" aria-label="Learn more about Agent evals">Learn more</a></div>
+      <div><dt>Evals in CI</dt><dd>A GitHub Action with threshold gates and run comparison.</dd><a class="doc" href="https://observability.opensearch.org/docs/agent-evals/ci/" aria-label="Learn more about Evals in CI">Learn more</a></div>
+      <div><dt>MCP server</dt><dd>Built into OpenSearch 2.19+. Gives AI assistants PPL, SQL, and index tools.</dd><a class="doc" href="https://observability.opensearch.org/docs/mcp/" aria-label="Learn more about MCP server">Learn more</a></div>
+      <div><dt>Agent skills for coding agents</dt><dd>Eight skills for traces, logs, metrics, correlation, RED metrics, and SLOs.</dd><a class="doc" href="https://observability.opensearch.org/docs/claude-code/" aria-label="Learn more about Agent skills for coding agents">Learn more</a></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How agent data flows</h2>
+      <p>Open standards at every step, so nothing ties you to one vendor's agent.</p>
+    </div>
+    <div class="arch" data-focus="agent" data-wires="apps>col; agents>col; infra>col; ship>col; col>dp; col>prom~dp; dp>os; dp>prom; os>osd; prom>osd; os>ai; prom>ai" role="img" aria-label="Architecture: applications, AI agents, Kubernetes, and existing shippers send telemetry to the OpenTelemetry Collector. Data Prepper processes traces and logs into OpenSearch and writes RED metrics to Prometheus; the Collector also sends metrics to Prometheus. OpenSearch Dashboards and AI assistants query both stores.">
+  <svg class="wires" aria-hidden="true"></svg>
+  <div class="arch-grid">
+    <div class="arch-col"><h3>Your systems</h3><div class="stack">
+      <div class="node" data-n="apps" data-sig="traces logs metrics" tabindex="0" aria-describedby="tip-apps"><b>Applications</b><span class="tip" role="tooltip" id="tip-apps"><span class="tip-text">OpenTelemetry SDKs, auto-instrumentation, eBPF</span></span></div>
+      <div class="node" data-n="agents" data-sig="agent" tabindex="0" aria-describedby="tip-agents"><b>AI agents</b><span class="tip" role="tooltip" id="tip-agents"><span class="tip-text">GenAI SDKs for Python and TypeScript</span></span></div>
+      <div class="node" data-n="infra" data-sig="logs metrics" tabindex="0" aria-describedby="tip-infra"><b>Kubernetes and hosts</b><span class="tip" role="tooltip" id="tip-infra"><span class="tip-text">Container logs, node and pod metrics</span></span></div>
+      <div class="node" data-n="ship" data-sig="logs metrics" tabindex="0" aria-describedby="tip-ship"><b>Existing shippers</b><span class="tip" role="tooltip" id="tip-ship"><span class="tip-text">Fluent Bit, Fluentd, Logstash, Prometheus exporters</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Collect</h3><div class="stack">
+      <div class="node hub" data-n="col" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-col"><b>OpenTelemetry Collector</b><span class="tip" role="tooltip" id="tip-col"><span class="tip-text">OTLP over gRPC 4317 and HTTP 4318</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Process</h3><div class="stack">
+      <div class="node hub" data-n="dp" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-dp"><b>Data Prepper</b><span class="tip" role="tooltip" id="tip-dp"><span class="tip-text">Parses, enriches, and routes</span><div class="tags"><span>Service map</span><span>RED metrics</span><span>Eval results</span></span></div></div>
+    </div></div>
+    <div class="arch-col"><h3>Store</h3><div class="stack">
+      <div class="node store-os" data-n="os" data-sig="agent traces logs" tabindex="0" aria-describedby="tip-os"><b>OpenSearch</b><span class="tip" role="tooltip" id="tip-os"><span class="tip-text">Logs, traces, service map, evaluations</span></span></div>
+      <div class="node store-prom" data-n="prom" data-sig="agent traces metrics" tabindex="0" aria-describedby="tip-prom"><b>Prometheus</b><span class="tip" role="tooltip" id="tip-prom"><span class="tip-text">Metrics and RED metrics, or Cortex and Amazon Managed Service for Prometheus</span></span></div>
+    </div></div>
+    <div class="arch-col"><h3>Explore and act</h3><div class="stack">
+      <div class="node ui" data-n="osd" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-osd"><b>OpenSearch Dashboards</b><span class="tip" role="tooltip" id="tip-osd"><span class="tip-text">One workspace for every signal</span><div class="tags"><span>Discover</span><span>Agent Traces</span><span>Services</span><span>Topology Map</span><span>Alerts</span><span>SLOs</span><span>Dashboards</span></span></div></div>
+      <div class="node" data-n="ai" data-sig="agent traces logs metrics" tabindex="0" aria-describedby="tip-ai"><b>AI assistants</b><span class="tip" role="tooltip" id="tip-ai"><span class="tip-text">OpenSearch MCP server and agent skills for Claude Code</span></span></div>
+    </div></div>
+  </div>
+  <div class="arch-legend"><span><i style="background:#3d9bff"></i>Agent traces and evaluations</span><span><i style="background:rgba(234,242,248,.3)"></i>Other telemetry paths</span><span><i style="background:#54b399"></i>OpenSearch</span><span><i style="background:#d6bf57"></i>Prometheus</span></div>
+</div>
+
+  </div>
+</section>
+
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div><div class="faq"><details class="faq-item"><summary>What is agent monitoring in the OpenSearch Observability Stack?</summary><p>Agent monitoring traces AI agents and LLM applications with OpenTelemetry GenAI semantic conventions. Agent Traces shows every run as a trace tree, a Trace Map, and a timeline, with each LLM call, tool call, prompt, completion, and token count. Alerts, anomaly detectors, dashboards, and evaluations work on the same data.</p></details><details class="faq-item"><summary>Which agent frameworks and model providers are supported?</summary><p>The Python GenAI observability SDK has extras for OpenAI, Anthropic, Amazon Bedrock, Google, LangChain, and LlamaIndex, and guides cover Strands Agents, LangGraph, CrewAI, and the OpenAI Agents SDK. A TypeScript SDK is also available. Any instrumentation that emits OpenTelemetry GenAI spans works.</p></details><details class="faq-item"><summary>Can I track token usage and cost by model?</summary><p>Yes. Token counts are recorded on every LLM span, so one PPL query sums input and output tokens by model across all agent runs. OpenTelemetry GenAI metrics also land in Prometheus for PromQL queries, alerts, and anomaly detection on token spend.</p></details><details class="faq-item"><summary>Can I evaluate agent quality?</summary><p>Yes. The SDK scores live runs with score() and runs offline regression suites with evaluate(). Results are stored as OpenTelemetry events in OpenSearch, joined to the spans they judged, so you can chart them on dashboards, gate pull requests in CI, and alert when a score drops.</p></details><details class="faq-item"><summary>Can a coding agent like Claude Code investigate my telemetry?</summary><p>Yes. OpenSearch includes an MCP server (OpenSearch 2.19 and later), and the observability plugin adds eight agent skills for traces, logs, metrics, correlation, RED metrics, SLOs, PPL, and stack health, so an assistant can answer questions in plain language with PPL and PromQL queries.</p></details><details class="faq-item"><summary>Is the OpenSearch Observability Stack free?</summary><p>Yes. It is a complete, open-source observability platform with no license fees, no per-host pricing, and no per-GB charges. Every component is licensed under Apache 2.0: OpenSearch, OpenSearch Dashboards, Data Prepper, the OpenTelemetry Collector, and Prometheus. You pay only for the infrastructure you run it on.</p></details><details class="faq-item"><summary>Does it lock me into a vendor?</summary><p>No. The stack is OpenTelemetry-first: you instrument with standard OpenTelemetry SDKs and the OpenTelemetry Collector, and send data over OTLP, so the same telemetry works with any OTLP-compatible backend. Your data stays in OpenSearch indices and a Prometheus-compatible store that you run and control.</p></details><details class="faq-item"><summary>How do I try it?</summary><p>Open the live playground at observability.playground.opensearch.org with no install, or run the install script to start the full stack on Docker Compose in 8 to 15 minutes. A Helm chart is available for Kubernetes, and a guide covers AWS managed services.</p></details></div></div></section>
+
+<section class="section" aria-labelledby="signals-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="signals-h">One stack for every signal</h2>
+      <p>Agents, services, logs, and metrics share one interface, one time range, and the same trace IDs. Start anywhere and follow the request.</p>
+    </div>
+    <nav class="signals" aria-label="Observability capabilities">
+      <a href="/agent-monitoring/" data-page="agent" aria-current="page">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="28" y="1" width="16" height="8" rx="2" fill="#54B399"/><rect x="4" y="19" width="16" height="8" rx="2" fill="#D36086"/><rect x="28" y="19" width="16" height="8" rx="2" fill="#B9A888"/><rect x="52" y="19" width="16" height="8" rx="2" fill="#54B399"/><path d="M36 9v5M12 14h48M12 14v5M36 14v5M60 14v5" stroke="#9aa7b4" fill="none"/></svg>
+        <b>Agent Monitoring</b><span>Trace LLM calls, tools, and tokens, then evaluate agent quality.</span>
+      </a>
+      <a href="/apm/" data-page="apm">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="2" width="66" height="5" rx="1.5" fill="#9170B8"/><rect x="10" y="11" width="44" height="5" rx="1.5" fill="#D36086"/><rect x="18" y="20" width="22" height="5" rx="1.5" fill="#6092C0"/><rect x="44" y="20" width="10" height="5" rx="1.5" fill="#54B399"/></svg>
+        <b>APM and Distributed Tracing</b><span>Services, the application map, and every span behind a slow request.</span>
+      </a>
+      <a href="/log-analytics/" data-page="logs">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="3" width="10" height="4" rx="1" fill="#BD271E"/><rect x="16" y="3" width="54" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="12" width="10" height="4" rx="1" fill="#D6BF57"/><rect x="16" y="12" width="40" height="4" rx="1" fill="#c3ccd6"/><rect x="2" y="21" width="10" height="4" rx="1" fill="#6092C0"/><rect x="16" y="21" width="48" height="4" rx="1" fill="#c3ccd6"/></svg>
+        <b>Log Analytics</b><span>Search and shape logs with PPL, find patterns, build dashboards.</span>
+      </a>
+      <a href="/metrics/" data-page="metrics">
+        <svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 22 L12 18 L20 20 L30 9 L38 13 L48 5 L58 11 L70 7" stroke="#54B399" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M2 26 L14 24 L24 25 L34 21 L46 23 L58 19 L70 21" stroke="#6092C0" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>
+        <b>Metrics and Prometheus</b><span>Query your Prometheus with PromQL, next to logs and traces.</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+
+<section class="closing">
+  <div class="wrap">
+    <div>
+      <h2>Run the stack with sample agents in about 15 minutes</h2>
+      <p>The install script starts OpenSearch, Dashboards, Data Prepper, and the Collector with a multi-agent travel planner already sending traces. Built for development and evaluation; see the deploy guides for production setups.</p>
+      <div class="install" style="margin-top:24px">
+        <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash</code>
+        <button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/opensearch-project/observability-stack/main/install.sh | bash">Copy</button>
+      </div>
+    </div>
+    <ul class="links">
+      <li><a href="https://observability.playground.opensearch.org">Open the live playground <span>No install</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/ai-observability/getting-started/">Trace your first agent <span>Getting started</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/agent-evals/quickstart/">Run your first eval <span>Quickstart</span></a></li>
+      <li><a href="https://observability.opensearch.org/docs/deploy/">Deploy on Kubernetes or AWS <span>Deploy guides</span></a></li>
+    </ul>
+  </div>
+</section>
+
