@@ -5,7 +5,7 @@ import * as path from 'path';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { Runtime } from 'aws-cdk-lib/aws-lambda';
 import { Construct } from 'constructs';
-import { denyCreateLogGroup, functionLogGroup } from './function-log-group';
+import { functionLogGroup, lambdaRole } from './function-log-group';
 
 // https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-prometheus-creating.html#direct-query-prometheus-manual-role-permissions
 export const DQS_APS_ACTIONS = [
@@ -85,6 +85,7 @@ export class PrometheusConstruct extends Construct {
       handler: 'cfnHandler',
       entry: path.join(__dirname, '..', 'custom-resources', 'dqs-datasource', 'index.ts'),
       timeout: cdk.Duration.minutes(5),
+      role: lambdaRole(this, 'DqsFnRole'),
       bundling: { externalModules: ['@aws-sdk/*'], minify: true },
     });
     dqsFn.addToRolePolicy(new iam.PolicyStatement({
@@ -94,7 +95,6 @@ export class PrometheusConstruct extends Construct {
       ],
       resources: ['*'],
     }));
-    dqsFn.addToRolePolicy(denyCreateLogGroup());
     dqsFn.addToRolePolicy(new iam.PolicyStatement({
       actions: ['iam:PassRole'],
       resources: [this.dqsRole.roleArn],

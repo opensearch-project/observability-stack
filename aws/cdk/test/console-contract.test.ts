@@ -100,7 +100,7 @@ for (const [opensearchType, backend, storageType, outputs] of [
 }
 
 describe('teardown', () => {
-  for (const type of ['managed', 'serverless'] as const) {
+  for (const type of ['managed', 'optimized', 'serverless'] as const) {
     it(`writes every function's logs to a log group the ${type} stack deletes`, () => {
       const { template } = synth(type);
       for (const [id, r] of Object.entries<any>(template.Resources)) {
@@ -110,11 +110,25 @@ describe('teardown', () => {
         assert.equal(template.Resources[ref].Type, 'AWS::Logs::LogGroup');
         assert.equal(template.Resources[ref].DeletionPolicy, 'Delete');
         const roleRef = r.Properties.Role['Fn::GetAtt']?.[0];
-        const policies = Object.values<any>(template.Resources).filter((p) => p.Type === 'AWS::IAM::Policy'
+        const role = template.Resources[roleRef];
+        assert.equal(role?.Type, 'AWS::IAM::Role', `${id}'s role is not in the stack`);
+        // A managed policy such as AWSLambdaBasicExecutionRole allows logs:CreateLogGroup.
+        assert.equal(role.Properties.ManagedPolicyArns, undefined, `${id}'s role has a managed policy`);
+        const attached = Object.values<any>(template.Resources).filter((p) => p.Type === 'AWS::IAM::Policy'
           && p.Properties.Roles.some((x: any) => x.Ref === roleRef || JSON.stringify(x).includes(roleRef)));
-        const denied = policies.some((p) => p.Properties.PolicyDocument.Statement.some(
-          (st: any) => st.Effect === 'Deny' && ([] as string[]).concat(st.Action).includes('logs:CreateLogGroup')));
-        assert.ok(denied, `${id}'s role can recreate its log group after a delete`);
+        const statements = [
+          ...(role.Properties.Policies ?? []).flatMap((p: any) => p.PolicyDocument.Statement),
+          ...attached.flatMap((p) => p.Properties.PolicyDocument.Statement),
+        ];
+        const createsGroup = statements.some((st: any) => st.Effect === 'Allow'
+          && ([] as string[]).concat(st.Action).some((a) => a === 'logs:CreateLogGroup' || a === 'logs:*' || a === '*'));
+        assert.ok(!createsGroup, `${id}'s role can recreate its log group after a delete`);
+        const writes = (role.Properties.Policies ?? []).flatMap((p: any) => p.PolicyDocument.Statement)
+          .filter((st: any) => ([] as string[]).concat(st.Action).includes('logs:PutLogEvents'));
+        assert.equal(writes.length, 1, `${id}'s role can't write logs, or the permission isn't inline in the role`);
+        // Only the stack's own groups, which CloudFormation names <stack name>-<id>-<suffix>.
+        assert.match(JSON.stringify(writes[0].Resource),
+          /"AWS::Region"\},":",\{"Ref":"AWS::AccountId"\},":log-group:",\{"Ref":"AWS::StackName"\},"-\*"/);
       }
     });
   }

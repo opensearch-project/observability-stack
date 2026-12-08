@@ -228,7 +228,9 @@ async function teardown(bucket: string, key: string) {
   aws('cloudformation', 'delete-stack', '--stack-name', stackName);
   const status = await waitForStack('delete', 45 * 60_000);
   check('stack deleted', status === 'DELETE_COMPLETE', status);
-  const groups = aws('logs', 'describe-log-groups', '--log-group-name-prefix', `/aws/lambda/${stackName}`).logGroups as any[];
+  // The stack's own groups are named <stack>-<id>; Lambda's default ones /aws/lambda/<stack>-<function>.
+  const groups = [`${stackName}-`, `/aws/lambda/${stackName}`].flatMap(
+    (prefix) => aws('logs', 'describe-log-groups', '--log-group-name-prefix', prefix).logGroups as any[]);
   check('no log groups left', groups.length === 0, groups.map((g) => g.logGroupName).join(', ') || 'none');
   aws('s3', 'rm', `s3://${bucket}/${key}`, '--only-show-errors');
 }
