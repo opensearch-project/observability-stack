@@ -95,10 +95,6 @@ The group's indexing and search capacity defaults to 0 to 16 OCU. The demo workl
 cdk deploy -c stackName=mystack -c opensearchType=serverless -c aossMinOcu=1 -c aossMaxOcu=8
 ```
 
-### Upgrading from the two-stack layout
-
-Earlier versions deployed two stacks, `ObsInfra` and `ObservabilityStack`. They can't be updated in place to `ObsStack-<name>`. Destroy them with the version that created them (`cdk destroy --all`), then deploy with `-c stackName=<name>`.
-
 ### OpenSearch Optimized engine
 
 To store data in a domain on the OpenSearch Optimized engine (`EngineMode: OPTIMIZED`, `UseCase: OBSERVABILITY`):
@@ -174,7 +170,7 @@ aws cloudformation describe-stacks --stack-name ObsStack-mystack \
 | `PipelineRoleArn` | The OSIS pipeline's role |
 | `TemplateVersion` | The `observabilityStackVersion` the template was built from |
 
-The stack also keeps the output names from the two-stack layout: `DashboardUrl`, `OsisIngestEndpoint`, `OpenSearchAppEndpoint`, `OpenSearchEndpoint` and `PrometheusWorkspaceId`.
+These outputs carry the same values under other names: `OsisIngestEndpoint` (`OSISEndpoint`), `OpenSearchAppEndpoint` (`AppEndpoint`), `OpenSearchEndpoint` (`DomainEndpoint` / `AOSSEndpoint`) and `PrometheusWorkspaceId` (the workspace in `AmpWorkspaceArn`). `DashboardUrl` links to the workspace's observability overview dashboard.
 
 ## Sending Telemetry
 
