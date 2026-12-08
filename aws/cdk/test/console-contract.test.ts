@@ -124,8 +124,11 @@ describe('teardown', () => {
           && ([] as string[]).concat(st.Action).some((a) => a === 'logs:CreateLogGroup' || a === 'logs:*' || a === '*'));
         assert.ok(!createsGroup, `${id}'s role can recreate its log group after a delete`);
         const writes = (role.Properties.Policies ?? []).flatMap((p: any) => p.PolicyDocument.Statement)
-          .some((st: any) => ([] as string[]).concat(st.Action).includes('logs:PutLogEvents'));
-        assert.ok(writes, `${id}'s role can't write logs, or the permission isn't inline in the role`);
+          .filter((st: any) => ([] as string[]).concat(st.Action).includes('logs:PutLogEvents'));
+        assert.equal(writes.length, 1, `${id}'s role can't write logs, or the permission isn't inline in the role`);
+        // Only the stack's own groups, which CloudFormation names <stack name>-<id>-<suffix>.
+        assert.match(JSON.stringify(writes[0].Resource),
+          /"AWS::Region"\},":",\{"Ref":"AWS::AccountId"\},":log-group:",\{"Ref":"AWS::StackName"\},"-\*"/);
       }
     });
   }
