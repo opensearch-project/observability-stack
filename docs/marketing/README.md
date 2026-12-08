@@ -13,7 +13,7 @@ Shared pieces live in `src/partials/` (cross-page links, architecture diagram, q
 
 ## Regenerate
 
-Requires Python 3.
+Requires Python 3.9 or later (the macOS system `python3` works).
 
 ```bash
 cd docs/marketing

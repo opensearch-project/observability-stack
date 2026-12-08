@@ -36,11 +36,16 @@ for page in sorted((SRC / "pages").glob("*.html")):
             area, name = f["file"].split("/")
             nc = {"x": f.get("x"), "y": f.get("y")}
             frames.append({"x": nc.get("x"), "y": nc.get("y"), "caption": f.get("caption"), "hold": f.get("hold", 2600)})
-            imgs.append(f'<img src="img/{area}-{name}.jpg" alt="{html_escape(f.get("caption",""))}"{" class=\"on\"" if k == 0 else ""}{"" if k == 0 else " loading=\"lazy\""}>')
+            on = ' class="on"' if k == 0 else ''
+            lazy = '' if k == 0 else ' loading="lazy"'
+            alt = html_escape(f.get("caption", ""))
+            imgs.append(f'<img src="img/{area}-{name}.jpg" alt="{alt}"{on}{lazy}>')
         steps = "".join(f'<button aria-label="Show step {k+1}"></button>' for k in range(len(frames)))
-        return (f'<div class="reel" id="reel-{key}" data-frames="{html_escape(json.dumps(frames), quote=True)}">'
+        rcur = CURSOR.replace('class="cursor"', 'class="rcur"')
+        frames_attr = html_escape(json.dumps(frames), quote=True)
+        return (f'<div class="reel" id="reel-{key}" data-frames="{frames_attr}">'
                 f'<div class="bar"><i></i><i></i><i></i><div class="url">{r["url"]}</div></div>'
-                f'<div class="stage">{"".join(imgs)}{CURSOR.replace("class=\"cursor\"", "class=\"rcur\"")}<div class="rcap" aria-live="polite"></div></div></div>'
+                f'<div class="stage">{"".join(imgs)}{rcur}<div class="rcap" aria-live="polite"></div></div></div>'
                 f'<div class="reel-controls" data-reel-for="reel-{key}"><span><b>{r["label"]}</b> in the live playground</span><span class="reel-steps">{steps}</span></div>')
     html = re.sub(r"\{\{reel:(\w+)\}\}", reel, html)
     def shot(m):
