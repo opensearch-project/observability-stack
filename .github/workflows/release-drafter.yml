@@ -11,9 +11,11 @@ jobs:
     uses: ./.github/workflows/cdk-e2e.yml
     with:
       version: ${{ github.ref_name }}
+    # cdk-e2e's report-failure job needs issues: write; without it the run fails at startup.
     permissions:
       contents: read
       id-token: write
+      issues: write
 
   release-to-npm:
     needs: e2e
