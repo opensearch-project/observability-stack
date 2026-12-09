@@ -71,7 +71,13 @@ jobs:
       - id: check
         env:
           ROLE_ARN: ${{ secrets.E2E_ROLE_ARN }}
-        run: echo "configured=$([ -n "$ROLE_ARN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        # A release must not pass the gate without running it.
+        run: |
+          if [ -z "$ROLE_ARN" ] && [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "::error::E2E_ROLE_ARN is not set in the cdk-e2e environment; a release can't skip the end-to-end test."
+            exit 1
+          fi
+          echo "configured=$([ -n "$ROLE_ARN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   sweep:
     needs: configured
