@@ -11,6 +11,8 @@ jobs:
     uses: ./.github/workflows/cdk-e2e.yml
     with:
       version: ${{ github.ref_name }}
+    # Without this the called jobs read the cdk-e2e environment secrets as empty and skip the e2e.
+    secrets: inherit
     # cdk-e2e's report-failure job needs issues: write; without it the run fails at startup.
     permissions:
       contents: read
