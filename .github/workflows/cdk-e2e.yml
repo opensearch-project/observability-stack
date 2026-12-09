@@ -137,7 +137,8 @@ jobs:
 
   report-failure:
     needs: [templates, sweep, e2e]
-    if: failure() && (github.event_name == 'schedule' || github.event_name == 'push')
+    # Under workflow_call, event_name is the caller's (a release tag push), so check the ref too.
+    if: failure() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       issues: write
