@@ -25,6 +25,17 @@ import { ClientRouter } from 'astro:transitions';
     <link rel="canonical" href={canonicalURL} />
     
     <ClientRouter />
+
+    <!-- Deep links (/page/#section) jump straight to the section instead of animating
+         down the page. Smooth scrolling for in-page clicks is restored after load. -->
+    <script is:inline>
+      if (location.hash) {
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.addEventListener('load', function () {
+          setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 300);
+        });
+      }
+    </script>
     
     <!-- Primary Meta Tags -->
     <title>{title}</title>

@@ -134,16 +134,30 @@
   document.querySelectorAll(".secnav").forEach((nav) => {
     const links = [...nav.querySelectorAll("a[href^='#']")];
     const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    const setOn = (id) => links.forEach((a) => {
-      const on = a.getAttribute("href") === "#" + id;
-      a.classList.toggle("on", on);
-      if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
-      else a.removeAttribute("aria-current");
-    });
+    const row = nav.querySelector(".wrap");
+    let current;
+    const setOn = (id) => {
+      if (id === current) return;
+      current = id;
+      links.forEach((a) => {
+        const on = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("on", on);
+        if (!on) { a.removeAttribute("aria-current"); return; }
+        a.setAttribute("aria-current", "true");
+        // Keep the active button visible by scrolling the button row sideways only.
+        // scrollIntoView would also scroll the page and can interrupt the reader's scroll.
+        if (row && row.scrollWidth > row.clientWidth) {
+          const l = a.offsetLeft - row.offsetLeft, r = l + a.offsetWidth;
+          if (l < row.scrollLeft) row.scrollTo({ left: l - 16 });
+          else if (r > row.scrollLeft + row.clientWidth) row.scrollTo({ left: r - row.clientWidth + 16 });
+        }
+      });
+    };
     const onScroll = () => {
       let cur = null;
       targets.forEach((t) => { if (t.getBoundingClientRect().top < 180) cur = t.id; });
-      cur ? setOn(cur) : links.forEach((a) => { a.classList.remove("on"); a.removeAttribute("aria-current"); });
+      if (cur) setOn(cur);
+      else if (current !== null) { current = null; links.forEach((a) => { a.classList.remove("on"); a.removeAttribute("aria-current"); }); }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -227,7 +241,7 @@
       });
       clearTimeout(t);
       if (user) { paused = true; sc.classList.add("paused"); }
-      if (!paused && !reduce) t = setTimeout(() => select(idx + 1), dur);
+      if (!paused && !reduce) t = setTimeout(() => { if (visible) select(idx + 1); }, dur);
     };
     tabs.forEach((tb, j) => {
       tb.addEventListener("click", () => select(j, true));
@@ -239,7 +253,29 @@
     sc.addEventListener("mouseenter", () => { paused = true; sc.classList.add("paused"); clearTimeout(t); });
     sc.addEventListener("mouseleave", () => { if (!sc._userPicked) { paused = false; sc.classList.remove("paused"); select(idx); } });
     tabs.forEach((tb) => tb.addEventListener("click", () => (sc._userPicked = true)));
-    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !sc._started) { sc._started = true; select(0); } }), { threshold: 0.3 }).observe(sc);
+    // Reserve the height of the tallest tab so switching tabs never moves the rest of the page.
+    const tablist = sc.querySelector("[role=tablist]");
+    const reserve = () => {
+      if (!tablist) return;
+      tablist.style.minHeight = "";
+      const keep = idx; let max = 0;
+      tabs.forEach((tb, j) => {
+        tabs.forEach((x, i) => x.setAttribute("aria-selected", i === j));
+        max = Math.max(max, tablist.offsetHeight);
+      });
+      tabs.forEach((x, i) => x.setAttribute("aria-selected", i === keep));
+      tablist.style.minHeight = max + "px";
+    };
+    reserve();
+    window.addEventListener("resize", reserve);
+    // Auto-advance only while the section is on screen.
+    let visible = false;
+    new IntersectionObserver((es) => es.forEach((e) => {
+      visible = e.isIntersecting;
+      if (!visible) { clearTimeout(t); return; }
+      if (!sc._started) { sc._started = true; select(0); }
+      else if (!paused) select(idx);
+    }), { threshold: 0.3 }).observe(sc);
   });
 
   // ---------- architecture diagram wires ----------
