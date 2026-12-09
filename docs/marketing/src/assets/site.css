@@ -655,3 +655,9 @@ p code, li code, dd code, figcaption code { font: 500 0.84em/1 var(--f-code); ba
 .arch-grid { min-height: 340px; }
 .arch-legend::after { content: "Hover or focus a box for details."; margin-left: auto; color: var(--on-sea-2); }
 @media (max-width: 1080px) { .node .tip { position: static; opacity: 1; visibility: visible; transform: none; width: auto; margin-top: 8px; border: 0; padding: 0; background: none; box-shadow: none; } .node .tip::before { display: none; } .arch-legend::after { content: none; } }
+
+/* tab panels share one grid cell, so the panel area is always as tall as the tallest panel */
+.showcase .panels { display: grid; }
+.showcase [role=tabpanel] { grid-area: 1 / 1; }
+.showcase [role=tabpanel][hidden] { display: block; visibility: hidden; }
+.showcase [role=tablist] { align-content: start; }
