@@ -162,7 +162,7 @@ This release swaps vanilla Prometheus for Cortex (kept under the same `prometheu
   ```
   The `docker compose down -v` path is the safest if you're on an older build. The automatic migration reconciles the `ObservabilityStack_Prometheus` datasource to add the new `prometheus.ruler.uri` / `alertmanager.uri` properties, cleans up the old saved-object wrapper, and removes stale vanilla-Prometheus directories from the data volume on first Cortex boot.
 
-See [Alerting](docs/starlight-docs/src/content/docs/alerting/index.md) for a tour of the new Cortex rules, Alertmanager routing, and the Alert Manager UI in OpenSearch Dashboards.
+See [Alerting](https://observability.opensearch.org/docs/alerting/) for a tour of the new Cortex rules, Alertmanager routing, and the Alert Manager UI in OpenSearch Dashboards.
 
 ## Instrumenting Your Agent
 
@@ -501,8 +501,6 @@ Or stop all containers using the network first:
 docker network inspect observability-stack-network --format '{{range .Containers}}{{.Name}} {{end}}' | xargs -r docker stop
 docker compose down
 ```
-
-For more troubleshooting guidance, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ___
 

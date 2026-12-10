@@ -117,5 +117,4 @@ docker compose up -d example-weather-agent
 ## Learn More
 
 - [OpenTelemetry Gen-AI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai)
-- [Fault Injection Design](../../../docs/fault-injection-design.md)
 - [Observability Stack Documentation](../../../README.md)
