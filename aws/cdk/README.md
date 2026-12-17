@@ -241,7 +241,9 @@ aws/cdk/
 │   └── demo-workload.ts               # EC2 instance with OTel Demo
 ├── custom-resources/
 │   ├── fgac-mapping/index.ts           # FGAC Security API role mapping
-│   ├── dqs-datasource/index.ts         # DQS Prometheus data source
+│   ├── dqs-datasource/                 # DQS Prometheus data source
+│   │   ├── index.ts                    # Handler
+│   │   └── ensure.ts                   # Create, refusing a name that another workspace's data source holds
 │   └── ui-init/                        # Workspace, index patterns, Agent Evaluations config, dashboards
 │       ├── index.ts
 │       └── arch-image.mjs              # Architecture diagram (base64 PNG)
