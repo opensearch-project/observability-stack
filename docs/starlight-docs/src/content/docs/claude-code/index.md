@@ -3,7 +3,7 @@ title: Claude Code
 description: Give Claude observability skills for querying traces, logs, and metrics from your OpenSearch stack
 ---
 
-The Claude Code Observability Plugin teaches Claude how to query and investigate traces, logs, and metrics from your OpenSearch-based observability stack. It provides eight skill files containing PPL query templates for OpenSearch, PromQL query templates for Prometheus, and ready-to-execute curl commands.
+The Claude Code Observability Plugin teaches Claude how to query and investigate traces, logs, and metrics from your OpenSearch-based observability stack. It provides nine skill files containing PPL query templates for OpenSearch, PromQL query templates for Prometheus, and ready-to-execute curl commands.
 
 The plugin follows the open [Agent Skills](https://agentskills.io/) specification, so the same skill files work across Claude Code (CLI), Claude for VS Code, and Claude Desktop.
 
@@ -38,10 +38,10 @@ First, add the repository as a plugin marketplace:
 Then install the plugin:
 
 ```
-/plugin install observability@observability
+/plugin install observability@observability-stack
 ```
 
-All eight skills are registered and Claude automatically routes to the right one based on your question.
+All nine skills are registered and Claude automatically routes to the right one based on your question.
 
 Verify the skills loaded:
 
@@ -103,7 +103,7 @@ Check if the observability stack is healthy
 Calculate the error budget for a 99.9% availability SLO
 ```
 
-See the [Usage Guide](/docs/claude-code/usage/) for 50+ sample questions across all eight skills.
+See the [Usage Guide](/docs/claude-code/usage/) for 50+ sample questions across the skills.
 
 ## Configuration
 
