@@ -3,123 +3,89 @@ title: "Node.js"
 description: "Instrument Node.js applications with OpenTelemetry to send traces, metrics, and logs to the observability stack"
 ---
 
-This guide covers adding OpenTelemetry instrumentation to Node.js applications. The Node.js OTel SDK supports auto-instrumentation for Express, Fastify, HTTP, gRPC, database clients, and many other libraries.
+Send traces, metrics, and logs from a Node.js application to the stack's OpenTelemetry Collector. The example uses the Node.js SDK with automatic instrumentation for HTTP, Express, gRPC, and database clients.
 
 ## Prerequisites
 
-- Node.js 16+
-- OTel Collector running at `localhost:4317` (gRPC) or `localhost:4318` (HTTP)
-- npm, yarn, or pnpm for package management
-
-:::tip[Upstream documentation]
-For comprehensive API reference and advanced usage, see the [official OpenTelemetry JavaScript documentation](https://opentelemetry.io/docs/languages/js/).
-:::
+- Node.js 22.15 or later for the SDK versions below.
+- A running stack with the Collector's OTLP ports published to the host.
 
 ## Install dependencies
 
-Install the core SDK and OTLP exporter:
+From your application's directory, install the Node SDK, its APIs, and the auto-instrumentation bundle:
 
 ```bash
-npm install @opentelemetry/sdk-node \
-  @opentelemetry/api \
-  @opentelemetry/exporter-trace-otlp-grpc \
-  @opentelemetry/exporter-metrics-otlp-grpc \
-  @opentelemetry/exporter-logs-otlp-grpc \
-  @opentelemetry/resources \
-  @opentelemetry/semantic-conventions
-```
-
-For auto-instrumentation of common libraries:
-
-```bash
-npm install @opentelemetry/auto-instrumentations-node
+npm install @opentelemetry/sdk-node@0.303 @opentelemetry/api@1.10 \
+  @opentelemetry/auto-instrumentations-node@0.85
 ```
 
 ## SDK setup
 
-Create a `tracing.js` (or `tracing.ts`) file that initializes the SDK:
+For a CommonJS application running on the same host as the stack, set the service name and select the Collector's gRPC listener in your shell.
+
+```bash
+export OTEL_SERVICE_NAME=my-node-service
+export OTEL_EXPORTER_OTLP_PROTOCOL=grpc
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+export OTEL_TRACES_EXPORTER=otlp
+export OTEL_METRICS_EXPORTER=otlp
+export OTEL_LOGS_EXPORTER=otlp
+```
+
+To use HTTP instead, change both the protocol and the base URL. The SDK appends the path for each signal.
+
+```bash
+export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+```
+
+Create `tracing.cjs`. Load it before your application imports its HTTP server or database clients so the instrumentation can attach to those libraries.
 
 ```javascript
-const { NodeSDK } = require("@opentelemetry/sdk-node");
-const {
-  OTLPTraceExporter,
-} = require("@opentelemetry/exporter-trace-otlp-grpc");
-const {
-  OTLPMetricExporter,
-} = require("@opentelemetry/exporter-metrics-otlp-grpc");
-const {
-  OTLPLogExporter,
-} = require("@opentelemetry/exporter-logs-otlp-grpc");
-const {
-  PeriodicExportingMetricReader,
-} = require("@opentelemetry/sdk-metrics");
-const { Resource } = require("@opentelemetry/resources");
-const {
-  ATTR_SERVICE_NAME,
-  ATTR_SERVICE_VERSION,
-} = require("@opentelemetry/semantic-conventions");
+const { startNodeSdk } = require("@opentelemetry/sdk-node");
 const {
   getNodeAutoInstrumentations,
 } = require("@opentelemetry/auto-instrumentations-node");
 
-const resource = new Resource({
-  [ATTR_SERVICE_NAME]: "my-node-service",
-  [ATTR_SERVICE_VERSION]: "1.0.0",
-  "deployment.environment": "development",
+const sdk = startNodeSdk({
+  instrumentations: getNodeAutoInstrumentations(),
 });
 
-const sdk = new NodeSDK({
-  resource,
-  traceExporter: new OTLPTraceExporter({
-    url: "grpc://localhost:4317",
-  }),
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: new OTLPMetricExporter({
-      url: "grpc://localhost:4317",
-    }),
-    exportIntervalMillis: 2000,
-  }),
-  logRecordExporter: new OTLPLogExporter({
-    url: "grpc://localhost:4317",
-  }),
-  instrumentations: [getNodeAutoInstrumentations()],
-});
+let pendingShutdown;
+function shutdown() {
+  pendingShutdown ??= sdk.shutdown();
+  return pendingShutdown;
+}
 
-sdk.start();
+process.once("beforeExit", () => shutdown().catch(console.error));
+module.exports = { shutdown };
+```
 
-process.on("SIGTERM", () => {
-  sdk.shutdown().then(() => process.exit(0));
+The `beforeExit` handler flushes telemetry when the event loop drains. For a long-running server, call `await require("./tracing.cjs").shutdown()` in your graceful shutdown handler after in-flight requests finish.
+
+### Check all three signals
+
+Save this as `check.cjs` and run `node --require ./tracing.cjs check.cjs` from the same shell. The process exports a span, a counter, and a log record under `my-node-service`. The log uses the OpenTelemetry Logs API because plain `console.log` output does not automatically become an OTLP log record.
+
+```javascript
+const { trace, metrics, logs } = require("@opentelemetry/api");
+
+trace.getTracer("check").startActiveSpan("check-request", (span) => {
+  metrics.getMeter("check").createCounter("check.requests").add(1);
+  logs.getLogger("check").emit({ body: "check complete" });
+  span.end();
 });
 ```
 
 ## Auto-instrumentation
 
-The simplest approach uses `--require` to load the tracing setup before your application:
+Preload the same file when starting your application:
 
 ```bash
-node --require ./tracing.js app.js
+node --require ./tracing.cjs app.js
 ```
 
-The `@opentelemetry/auto-instrumentations-node` package automatically instruments:
-
-- HTTP/HTTPS clients and servers
-- Express, Fastify, Koa, Hapi
-- gRPC clients and servers
-- MySQL, PostgreSQL, MongoDB, Redis
-- AWS SDK, GraphQL, and more
-
-To disable specific instrumentations:
-
-```javascript
-const { getNodeAutoInstrumentations } = require(
-  "@opentelemetry/auto-instrumentations-node"
-);
-
-const instrumentations = getNodeAutoInstrumentations({
-  "@opentelemetry/instrumentation-fs": { enabled: false },
-  "@opentelemetry/instrumentation-dns": { enabled: false },
-});
-```
+For example, to enable only HTTP and Express instrumentation, set `OTEL_NODE_ENABLED_INSTRUMENTATIONS=http,express` before starting Node.js. See the [OpenTelemetry Node.js guide](https://opentelemetry.io/docs/languages/js/getting-started/nodejs/) for framework setup and module loading.
 
 ## Manual instrumentation
 
@@ -183,44 +149,7 @@ function handleRequest(req, res) {
 
 ## Framework integration
 
-### Express
-
-```javascript
-const express = require("express");
-const {
-  ExpressInstrumentation,
-} = require("@opentelemetry/instrumentation-express");
-const {
-  HttpInstrumentation,
-} = require("@opentelemetry/instrumentation-http");
-
-// If using NodeSDK, add these to the instrumentations array:
-const sdk = new NodeSDK({
-  instrumentations: [new HttpInstrumentation(), new ExpressInstrumentation()],
-  // ... other config
-});
-
-const app = express();
-
-app.get("/orders/:id", (req, res) => {
-  res.json({ orderId: req.params.id });
-});
-
-app.listen(3000);
-```
-
-### Fastify
-
-```javascript
-const {
-  FastifyInstrumentation,
-} = require("@opentelemetry/instrumentation-fastify");
-
-const sdk = new NodeSDK({
-  instrumentations: [new FastifyInstrumentation()],
-  // ... other config
-});
-```
+The preload above instruments supported HTTP and Express modules. Start the SDK once per process and load your framework after it. For Fastify-specific spans, follow the [Fastify OpenTelemetry plugin guide](https://github.com/fastify/otel).
 
 ### Next.js
 
@@ -230,7 +159,7 @@ For Next.js applications, initialize the SDK in an `instrumentation.ts` file:
 // instrumentation.ts
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    await import("./tracing");
+    await import("./tracing.cjs");
   }
 }
 ```
@@ -246,7 +175,7 @@ export async function register() {
 | `OTEL_TRACES_SAMPLER_ARG` | Sampler argument | `0.1` |
 | `OTEL_NODE_ENABLED_INSTRUMENTATIONS` | Comma-separated list of instrumentations to enable | `http,express` |
 | `OTEL_NODE_DISABLED_INSTRUMENTATIONS` | Comma-separated list of instrumentations to disable | `fs,dns` |
-| `NODE_OPTIONS` | Load tracing at startup | `--require ./tracing.js` |
+| `NODE_OPTIONS` | Load tracing at startup | `--require ./tracing.cjs` |
 
 ## Related links
 
