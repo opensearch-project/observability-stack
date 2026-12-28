@@ -1760,3 +1760,151 @@ describe('agentPanelQuery roles for other chart types', () => {
     assert.deepEqual(q.axesMapping, { x: 'value', y: 'f' });
   });
 });
+
+// ── APM Infrastructure tab: platform detection and host metrics ──────────────
+// The tab joins a service to its host on host.id (or its pods on cluster + namespace + workload). That
+// needs the platform keys on the service map (Data Prepper platform_detection) and host metrics whose
+// resource attributes carry the same host.id as the spans.
+
+describe('renderPipeline — platform detection for the Infrastructure tab', () => {
+  const base = {
+    pipelineName: 'test-stack',
+    region: 'us-east-1',
+    iamRoleArn: 'arn:aws:iam::123456789012:role/test-osi-role',
+    prometheusUrl: 'https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-123/api/v1/remote_write',
+    serviceMapWindow: '30s',
+  };
+  const variants = {
+    managed: { ...base, opensearchType: 'managed', opensearchEndpoint: 'https://search-test-abc.us-east-1.es.amazonaws.com' },
+    serverless: { ...base, opensearchType: 'serverless', opensearchEndpoint: 'https://abc123.aoss.us-east-1.on.aws' },
+  };
+  // The otel_apm_service_map processor block: from its key to the next sibling key of the pipeline.
+  const processorBlock = (yaml) => {
+    const start = yaml.indexOf('    - otel_apm_service_map:\n');
+    const end = yaml.indexOf('\n  route:', start);
+    assert.ok(start > 0 && end > start, 'otel_apm_service_map processor not found');
+    return yaml.slice(start, end);
+  };
+
+  for (const [type, cfg] of Object.entries(variants)) {
+    describe(type, () => {
+      const yaml = renderPipeline(cfg);
+
+      it('enables platform_detection on the otel_apm_service_map processor, as one of its options', () => {
+        const block = processorBlock(yaml);
+        assert.match(block, /^        platform_detection:\n          enabled: true$/m);
+      });
+
+      it('enables it exactly once, and only in the service map pipeline', () => {
+        assert.equal(yaml.match(/platform_detection:/g)?.length, 1);
+      });
+
+      it('keeps the identity options unchanged, so nodeConnectionHash does not move', () => {
+        const block = processorBlock(yaml);
+        assert.ok(block.includes('db_path: /tmp/otel-apm-service-map'));
+        assert.match(block, /group_by_attributes:\n {10}- telemetry\.sdk\.language/);
+        assert.ok(block.includes('window_duration: 30s'));
+        assert.ok(!block.includes('environment_source'), 'environment_source changes service identity and stays off');
+      });
+
+      it('does not touch the routes or sinks around it', () => {
+        assert.ok(yaml.includes("- otel_apm_service_map_route: 'getEventType() == \"SERVICE_MAP\"'"));
+        assert.ok(yaml.includes("- service_processed_metrics: 'getEventType() == \"METRIC\"'"));
+      });
+    });
+  }
+
+  it('maps *.keyAttributes.* strings as keyword (with a keyword subfield) in the serverless service-map template', () => {
+    const yaml = renderPipeline(variants.serverless);
+    const m = yaml.match(/index: 'otel-v2-apm-service-map'[\s\S]*?template_content: '(.*)'/);
+    assert.ok(m, 'service-map template_content not found');
+    const template = JSON.parse(m[1]);
+    const dynamic = template.template.mappings.dynamic_templates.find((d) => d.string_key_attributes);
+    assert.deepEqual(dynamic.string_key_attributes, {
+      path_match: '*.keyAttributes.*',
+      match_mapping_type: 'string',
+      mapping: { type: 'keyword', fields: { keyword: { type: 'keyword' } } },
+    });
+  });
+
+  it('bumps the serverless service-map template version, since the sink only updates a lower version', () => {
+    const yaml = renderPipeline(variants.serverless);
+    const m = yaml.match(/index: 'otel-v2-apm-service-map'[\s\S]*?template_content: '(.*)'/);
+    assert.ok(JSON.parse(m[1]).version >= 1);
+  });
+
+  it('leaves the explicit name and environment key mappings in the serverless service-map template', () => {
+    const yaml = renderPipeline(variants.serverless);
+    const m = yaml.match(/index: 'otel-v2-apm-service-map'[\s\S]*?template_content: '(.*)'/);
+    const props = JSON.parse(m[1]).template.mappings.properties;
+    for (const side of ['sourceNode', 'targetNode']) {
+      assert.deepEqual(props[side].properties.keyAttributes.properties, { environment: { type: 'keyword' }, name: { type: 'keyword' } });
+    }
+  });
+
+  it('keeps the managed service map on the built-in index type, whose template Data Prepper owns', () => {
+    const yaml = renderPipeline(variants.managed);
+    assert.ok(yaml.includes('index_type: otel-v2-apm-service-map'));
+    assert.ok(!yaml.includes("index: 'otel-v2-apm-service-map'"));
+  });
+});
+
+describe('_buildUserData — host metrics for the Infrastructure tab', () => {
+  const cfg = {
+    pipelineName: 'test-pipeline',
+    region: 'us-west-2',
+    ingestEndpoints: ['test-pipeline-abc123.us-west-2.osis.amazonaws.com'],
+  };
+  const decoded = Buffer.from(_buildUserData(cfg), 'base64').toString();
+  const overlay = decoded.match(/managed\.yaml << 'COLLECTOREOF'\n([\s\S]*?)\nCOLLECTOREOF/)[1];
+  const compose = decoded.match(/docker-compose\.managed\.yml << 'MANAGEDEOF'\n([\s\S]*?)\nMANAGEDEOF/)[1];
+
+  it('adds a hostmetrics receiver that reads the host through /hostfs', () => {
+    assert.match(overlay, /^receivers:\n {2}hostmetrics:\n {4}collection_interval: 30s\n {4}root_path: \/hostfs$/m);
+  });
+
+  it('scrapes the host metrics the tab charts: cpu, memory, load, filesystem, network and disk', () => {
+    for (const scraper of ['cpu', 'memory', 'load', 'filesystem', 'network', 'disk']) {
+      assert.match(overlay, new RegExp(`^ {6}${scraper}:`, 'm'), `missing ${scraper} scraper`);
+    }
+    assert.ok(overlay.includes('system.cpu.utilization'));
+    assert.ok(overlay.includes('system.memory.utilization'));
+  });
+
+  it('excludes the pseudo and docker filesystems so the filesystem chart is not noise', () => {
+    assert.ok(overlay.includes('/hostfs/var/lib/docker/*'));
+    assert.ok(overlay.includes('overlay'));
+  });
+
+  it('gives host metrics a pipeline of their own, so the otlp metrics pipeline is untouched', () => {
+    const lines = overlay.split('\n');
+    const own = lines.find((l) => l.includes('metrics/hostmetrics:'));
+    assert.ok(own, 'metrics/hostmetrics pipeline missing');
+    assert.ok(own.includes('receivers: [hostmetrics]'));
+    assert.ok(own.includes('exporters: [otlphttp/osis-metrics]'));
+    assert.ok(own.includes('resourcedetection'), 'host.id comes from the same detector as the spans');
+    assert.ok(lines.includes('    metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }'));
+  });
+
+  it('indents the new pipeline like its siblings, under service.pipelines', () => {
+    const own = overlay.split('\n').find((l) => l.includes('metrics/hostmetrics:'));
+    assert.match(own, /^ {4}metrics\/hostmetrics: \{/);
+  });
+
+  it('still detects host.id with the ec2 detector, for spans and metrics alike', () => {
+    assert.ok(overlay.includes('resourcedetection: { detectors: [env, ec2, system] }'));
+  });
+
+  it('mounts the host filesystem into the collector read-only', () => {
+    assert.ok(compose.includes('      - /:/hostfs:ro,rslave'));
+    const collector = compose.slice(compose.indexOf('  otel-collector:'));
+    assert.ok(collector.indexOf('/hostfs') < collector.indexOf('ports:'), 'mount belongs to the otel-collector volumes');
+  });
+
+  it('mounts no other host path, and publishes no new port', () => {
+    const mounts = compose.split('\n').filter((l) => /^\s+- \/[^:\s]*:/.test(l));
+    assert.deepEqual(mounts.map((l) => l.trim()), ['- /:/hostfs:ro,rslave']);
+    assert.deepEqual(compose.match(/^\s+- "[^"]*:\d+"$/gm).map((l) => l.trim()),
+      ['- "${OTEL_COLLECTOR_PORT_GRPC:-4317}:4317"', '- "${OTEL_COLLECTOR_PORT_HTTP:-4318}:4318"', '- "8888:8888"']);
+  });
+});
