@@ -237,9 +237,12 @@ services:
       # AWS backends: aoss or es signs the reads with SigV4 (instance credentials)
       - OPENSEARCH_AWS_SERVICE=${OPENSEARCH_AWS_SERVICE:-}
       - AWS_REGION=${AWS_REGION:-}
+      - OPENSEARCH_SPAN_INDEX=${OPENSEARCH_SPAN_INDEX:-otel-v1-apm-span*}
       - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_GRPC}
       - EVAL_CANARY_INTERVAL=${EVAL_CANARY_INTERVAL}
       - EVAL_CANARY_LOOKBACK_MINUTES=${EVAL_CANARY_LOOKBACK_MINUTES}
+      # A conversation is graded once its newest turn is this old
+      - EVAL_CANARY_SESSION_IDLE_SECONDS=${EVAL_CANARY_SESSION_IDLE_SECONDS:-90}
       # false: offline suite only, no reads (for backends without the _search API)
       - EVAL_CANARY_ONLINE=${EVAL_CANARY_ONLINE:-true}
       # Offline test suite (evaluate()) against the travel planner; 0 turns it off
