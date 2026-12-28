@@ -174,6 +174,33 @@ extensions:
     region: "${region}"
     service: osis
 
+# Host metrics for the APM Infrastructure tab. The ec2 detector below sets host.id, the same key the
+# spans carry, so the tab joins a service to this host. root_path reads the host (not the container)
+# through the read-only /hostfs mount in the compose file.
+receivers:
+  hostmetrics:
+    collection_interval: 30s
+    root_path: /hostfs
+    scrapers:
+      cpu:
+        metrics:
+          system.cpu.utilization:
+            enabled: true
+      memory:
+        metrics:
+          system.memory.utilization:
+            enabled: true
+      load:
+      filesystem:
+        exclude_mount_points:
+          mount_points: [/dev/*, /proc/*, /sys/*, /run/*, /var/lib/docker/*, /hostfs/var/lib/docker/*]
+          match_type: regexp
+        exclude_fs_types:
+          fs_types: [autofs, binfmt_misc, cgroup, cgroup2, configfs, debugfs, devpts, devtmpfs, fusectl, hugetlbfs, mqueue, overlay, proc, procfs, pstore, rpc_pipefs, securityfs, sysfs, tracefs]
+          match_type: strict
+      network:
+      disk:
+
 processors:
   resourcedetection: { detectors: [env, ec2, system] }
 
@@ -212,6 +239,8 @@ service:
     logs:    { receivers: [otlp], processors: [resourcedetection, memory_limiter, transform, batch], exporters: [otlphttp/osis-logs] }
     traces:  { receivers: [otlp], processors: [resourcedetection, memory_limiter, gen_ai_normalizer, transform, batch], exporters: [otlphttp/osis-traces] }
     metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }
+    # A pipeline of its own: the collector replaces lists on merge, so the otlp metrics pipeline above is untouched.
+    metrics/hostmetrics: { receivers: [hostmetrics], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }
 `.trim();
 
   return Buffer.from(`#!/bin/bash
@@ -280,6 +309,8 @@ services:
     volumes:
       - ./docker-compose/otel-collector/config.yaml:/etc/otelcol-config.yml
       - ./docker-compose/otel-collector/managed.yaml:/etc/otelcol-managed.yml
+      # Read-only view of the host for the hostmetrics receiver (root_path: /hostfs).
+      - /:/hostfs:ro,rslave
     ports:
       - "\${OTEL_COLLECTOR_PORT_GRPC:-4317}:4317"
       - "\${OTEL_COLLECTOR_PORT_HTTP:-4318}:4318"
