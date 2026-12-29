@@ -214,7 +214,7 @@ The pipeline enables Data Prepper's `platform_detection` on the service map, so 
 - The tab needs the `observability.apmInfrastructure.enabled` flag in OpenSearch Dashboards, which is off by default.
 - `platform_detection` needs an OSIS Data Prepper version with [data-prepper#7249](https://github.com/opensearch-project/data-prepper/pull/7249). A version without it rejects the pipeline configuration.
 - Service identity is unchanged: `name`, `environment` and `nodeConnectionHash` stay as they were. Service map documents written before the change have no platform keys.
-- The collector mounts the instance's root filesystem read-only at `/hostfs` for the host metrics. The collector change applies to new demo instances. An existing instance keeps its collector configuration, because user-data runs only on first boot.
+- Host metrics come from a second collector, `otel-hostmetrics`, on the host network with the instance's root filesystem mounted read-only at `/hostfs`. It has no OTLP receiver and publishes no port. It is separate because the `network` scraper reads the network namespace of the process it runs in, so on the compose bridge it would report only the collector's own interfaces; the scraper is limited to `eth*` and `ens*` so the demo's per-container `veth*` interfaces don't create new series on every restart. The OTLP collector mounts nothing from the host. The change applies to new demo instances. An existing instance keeps its collector configuration, because user-data runs only on first boot.
 - Kubernetes workloads need the collector's `k8sattributes` processor and the `kubeletstats` and `k8s_cluster` receivers; this stack's demo instance covers hosts only.
 
 ## Useful Commands

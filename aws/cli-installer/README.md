@@ -167,7 +167,17 @@ Deletes: EC2 instance, OpenSearch Application, Connected Data Source, OSIS pipel
 - **Index pattern fields need manual refresh** — After data starts flowing, go to Management → Index Patterns → select pattern → click 🔄 to pick up new fields.
 - **Demo data takes 10-15 minutes** — The EC2 instance needs time to bootstrap Docker, pull images, and start sending telemetry.
 - **Idempotent but not updateable** — Running twice safely no-ops, but won't update existing resources with new config.
-- **Infrastructure tab on existing deployments** — The installer does not update existing resources, so a deployment created before this change keeps its old pipeline and collector configuration. To enable the APM Infrastructure tab on one, update the OSIS pipeline with the rendered configuration (it adds `platform_detection: {enabled: true}` to `otel_apm_service_map`), and add the `hostmetrics` receiver, the `metrics/hostmetrics` pipeline and the read-only `/:/hostfs:ro,rslave` mount to the demo instance's collector. New deployments get both. The tab also needs `observability.apmInfrastructure.enabled` in OpenSearch Dashboards, and an OSIS Data Prepper version with [data-prepper#7249](https://github.com/opensearch-project/data-prepper/pull/7249).
+- **Infrastructure tab on existing deployments** — The installer does not update existing resources, so a deployment created before this change keeps its old pipeline and collector configuration. New deployments get both changes. To enable the APM Infrastructure tab on an existing one:
+  1. Render the pipeline with `--dry-run`, passing your existing resources so it prints real values rather than placeholders, then apply it. It differs from your current pipeline only by `platform_detection: {enabled: true}` on `otel_apm_service_map`:
+     ```bash
+     node bin/cli-installer.mjs --managed --pipeline-name <name> --region <region> \
+       --opensearch-endpoint <domain endpoint> --iam-role-arn <pipeline role ARN> \
+       --prometheus-url <AMP remote-write URL> --dry-run -o pipeline.yaml
+     aws osis update-pipeline --pipeline-name <name> --pipeline-configuration-body file://pipeline.yaml
+     ```
+  2. On the demo instance, add the `otel-hostmetrics` service and its `hostmetrics.yaml` (see `src/ec2-demo.mjs`) and start it with `docker compose -f docker-compose.managed.yml up -d otel-hostmetrics`. The OTLP collector is not changed.
+
+  The tab also needs `observability.apmInfrastructure.enabled` in OpenSearch Dashboards, and an OSIS Data Prepper version with [data-prepper#7249](https://github.com/opensearch-project/data-prepper/pull/7249).
 - **VPC mode maps FGAC through the OpenSearch UI** — for VPC-private domains your IAM principal is the domain's master user and role mapping runs through the managed OpenSearch UI (Application) endpoint, so the CLI does not need to be inside the VPC. VPC options apply only to newly created domains, not reused endpoints.
 
 ## Development

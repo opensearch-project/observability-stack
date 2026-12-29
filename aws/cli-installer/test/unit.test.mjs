@@ -1856,55 +1856,73 @@ describe('_buildUserData — host metrics for the Infrastructure tab', () => {
     ingestEndpoints: ['test-pipeline-abc123.us-west-2.osis.amazonaws.com'],
   };
   const decoded = Buffer.from(_buildUserData(cfg), 'base64').toString();
-  const overlay = decoded.match(/managed\.yaml << 'COLLECTOREOF'\n([\s\S]*?)\nCOLLECTOREOF/)[1];
-  const compose = decoded.match(/docker-compose\.managed\.yml << 'MANAGEDEOF'\n([\s\S]*?)\nMANAGEDEOF/)[1];
+  const heredoc = (marker) => decoded.match(new RegExp(`<< '${marker}'\\n([\\s\\S]*?)\\n${marker}`))[1];
+  const overlay = heredoc('COLLECTOREOF');
+  const hm = heredoc('HOSTMETRICSEOF');
+  const compose = heredoc('MANAGEDEOF');
+  // A compose service block: from its key to the next two-space-indented key.
+  const service = (name) => compose.match(new RegExp(`^  ${name}:\\n((?:    .*\\n|\\n)*)`, 'm'))[1];
 
-  it('adds a hostmetrics receiver that reads the host through /hostfs', () => {
-    assert.match(overlay, /^receivers:\n {2}hostmetrics:\n {4}collection_interval: 30s\n {4}root_path: \/hostfs$/m);
+  it('collects host metrics in a collector of its own, reading the host through /hostfs', () => {
+    assert.match(hm, /^receivers:\n {2}hostmetrics:\n {4}collection_interval: 30s\n {4}root_path: \/hostfs$/m);
   });
 
   it('scrapes the host metrics the tab charts: cpu, memory, load, filesystem, network and disk', () => {
     for (const scraper of ['cpu', 'memory', 'load', 'filesystem', 'network', 'disk']) {
-      assert.match(overlay, new RegExp(`^ {6}${scraper}:`, 'm'), `missing ${scraper} scraper`);
+      assert.match(hm, new RegExp(`^ {6}${scraper}:`, 'm'), `missing ${scraper} scraper`);
     }
-    assert.ok(overlay.includes('system.cpu.utilization'));
-    assert.ok(overlay.includes('system.memory.utilization'));
+    assert.ok(hm.includes('system.cpu.utilization'));
+    assert.ok(hm.includes('system.memory.utilization'));
   });
 
   it('excludes the pseudo and docker filesystems so the filesystem chart is not noise', () => {
-    assert.ok(overlay.includes('/hostfs/var/lib/docker/*'));
-    assert.ok(overlay.includes('overlay'));
+    assert.ok(hm.includes('/hostfs/var/lib/docker/*'));
+    assert.ok(hm.includes('overlay'));
   });
 
-  it('gives host metrics a pipeline of their own, so the otlp metrics pipeline is untouched', () => {
-    const lines = overlay.split('\n');
-    const own = lines.find((l) => l.includes('metrics/hostmetrics:'));
-    assert.ok(own, 'metrics/hostmetrics pipeline missing');
-    assert.ok(own.includes('receivers: [hostmetrics]'));
-    assert.ok(own.includes('exporters: [otlphttp/osis-metrics]'));
-    assert.ok(own.includes('resourcedetection'), 'host.id comes from the same detector as the spans');
-    assert.ok(lines.includes('    metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }'));
+  it("limits the network scraper to the host's physical interfaces, not the per-container veth ones", () => {
+    assert.match(hm, /network:\n {8}include:\n {10}interfaces: \['\^\(eth\|ens\)\[0-9\]\+\$'\]\n {10}match_type: regexp/);
   });
 
-  it('indents the new pipeline like its siblings, under service.pipelines', () => {
-    const own = overlay.split('\n').find((l) => l.includes('metrics/hostmetrics:'));
-    assert.match(own, /^ {4}metrics\/hostmetrics: \{/);
+  it("turns off the host collector's own telemetry endpoint, since the OTLP collector owns :8888", () => {
+    assert.match(hm, /telemetry:\n {4}metrics:\n {6}level: none/);
   });
 
-  it('still detects host.id with the ec2 detector, for spans and metrics alike', () => {
-    assert.ok(overlay.includes('resourcedetection: { detectors: [env, ec2, system] }'));
+  it('exports host metrics to the pipeline metrics endpoint, signed for osis, with host.id from the ec2 detector', () => {
+    assert.ok(hm.includes('metrics_endpoint: https://test-pipeline-abc123.us-west-2.osis.amazonaws.com/test-pipeline/v1/metrics'));
+    assert.ok(hm.includes('service: osis'));
+    assert.ok(hm.includes('region: "us-west-2"'));
+    assert.ok(hm.includes('resourcedetection: { detectors: [env, ec2, system] }'));
+    assert.ok(hm.includes('metrics: { receivers: [hostmetrics], processors: [resourcedetection, batch], exporters: [otlphttp/osis-metrics] }'));
   });
 
-  it('mounts the host filesystem into the collector read-only', () => {
-    assert.ok(compose.includes('      - /:/hostfs:ro,rslave'));
-    const collector = compose.slice(compose.indexOf('  otel-collector:'));
-    assert.ok(collector.indexOf('/hostfs') < collector.indexOf('ports:'), 'mount belongs to the otel-collector volumes');
+  it("runs the host collector on the host network, so the network scraper sees the host's interfaces", () => {
+    const svc = service('otel-hostmetrics');
+    assert.ok(svc.includes('    network_mode: host'));
+    assert.ok(svc.includes('      - /:/hostfs:ro,rslave'));
+    assert.ok(svc.includes('command: ["--config=/etc/otelcol-hostmetrics.yml"]'));
   });
 
-  it('mounts no other host path, and publishes no new port', () => {
+  it('publishes no port from the host collector, and gives it no receiver', () => {
+    assert.ok(!/^    ports:/m.test(service('otel-hostmetrics')));
+    assert.ok(!hm.includes('otlp:'));
+  });
+
+  it('leaves the OTLP-facing collector untouched: no host mount, same pipelines, same published ports', () => {
+    const collector = service('otel-collector');
+    assert.ok(!collector.includes('/hostfs'), 'the collector that accepts OTLP must not see the host');
+    assert.ok(!overlay.includes('hostmetrics'));
+    assert.ok(overlay.includes('    metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }'));
+    assert.deepEqual(collector.match(/^\s+- "[^"]*:\d+"$/gm).map((l) => l.trim()),
+      ['- "${OTEL_COLLECTOR_PORT_GRPC:-4317}:4317"', '- "${OTEL_COLLECTOR_PORT_HTTP:-4318}:4318"', '- "8888:8888"']);
+  });
+
+  it('mounts the host filesystem exactly once, read-only', () => {
     const mounts = compose.split('\n').filter((l) => /^\s+- \/[^:\s]*:/.test(l));
     assert.deepEqual(mounts.map((l) => l.trim()), ['- /:/hostfs:ro,rslave']);
-    assert.deepEqual(compose.match(/^\s+- "[^"]*:\d+"$/gm).map((l) => l.trim()),
-      ['- "${OTEL_COLLECTOR_PORT_GRPC:-4317}:4317"', '- "${OTEL_COLLECTOR_PORT_HTTP:-4318}:4318"', '- "8888:8888"']);
+  });
+
+  it('keeps the collector version pinned to the stack .env, like the OTLP collector', () => {
+    assert.equal(compose.match(/image: otel\/opentelemetry-collector-contrib:\$\{OTEL_COLLECTOR_VERSION\}/g)?.length, 2);
   });
 });

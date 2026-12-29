@@ -41,26 +41,57 @@ for (const opensearchType of ['managed', 'optimized', 'serverless'] as const) {
       assert.ok(!body.includes('environment_source'), 'environment_source changes service identity and stays off');
     });
 
-    it('adds a hostmetrics receiver that reads the host through /hostfs, with a pipeline of its own', () => {
-      const ud = text(instance);
-      assert.ok(ud.includes('hostmetrics:'));
-      assert.ok(ud.includes('root_path: /hostfs'));
-      assert.ok(ud.includes('metrics/hostmetrics: { receivers: [hostmetrics]'));
-      assert.ok(ud.includes('exporters: [otlphttp/osis-metrics] }'));
+    const sub = () => (instance.Properties.UserData['Fn::Base64']['Fn::Sub'] as [string, Record<string, unknown>])[0];
+    const heredoc = (marker: string) => sub().match(new RegExp(`<< '${marker}'\\n([\\s\\S]*?)\\n${marker}`))![1];
+    // A compose service block: from its key to the next two-space-indented key.
+    const service = (compose: string, name: string) => compose.match(new RegExp(`^  ${name}:\\n((?:    .*\\n|\\n)*)`, 'm'))![1];
+
+    it('collects host metrics in a collector of its own, reading the host through /hostfs', () => {
+      const hm = heredoc('HOSTMETRICSEOF');
+      assert.match(hm, /^receivers:\n {2}hostmetrics:\n {4}collection_interval: 30s\n {4}root_path: \/hostfs$/m);
+      for (const scraper of ['cpu', 'memory', 'load', 'filesystem', 'network', 'disk']) {
+        assert.match(hm, new RegExp(`^ {6}${scraper}:`, 'm'), `missing ${scraper} scraper`);
+      }
+      assert.ok(hm.includes('metrics: { receivers: [hostmetrics], processors: [resourcedetection, batch], exporters: [otlphttp/osis-metrics] }'));
+      assert.ok(hm.includes('resourcedetection: { detectors: [env, ec2, system] }'), 'host.id comes from the same detector as the spans');
     });
 
-    it('leaves the otlp metrics pipeline as it was', () => {
-      assert.ok(text(instance).includes('metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }'));
+    it('limits the network scraper to the host\'s physical interfaces, not the per-container veth ones', () => {
+      assert.match(heredoc('HOSTMETRICSEOF'), /network:\n {8}include:\n {10}interfaces: \['\^\(eth\|ens\)\[0-9\]\+\$'\]\n {10}match_type: regexp/);
     });
 
-    it('detects host.id with the ec2 detector, so spans and host metrics carry the same key', () => {
-      assert.ok(text(instance).includes('resourcedetection: { detectors: [env, ec2, system] }'));
+    it('turns off the host collector\'s own telemetry endpoint, since the OTLP collector owns :8888', () => {
+      assert.match(heredoc('HOSTMETRICSEOF'), /telemetry:\n {4}metrics:\n {6}level: none/);
     });
 
-    it('mounts the host filesystem into the collector read-only, and nothing else from the host', () => {
-      const ud = text(instance);
-      assert.ok(ud.includes('- /:/hostfs:ro,rslave'));
-      assert.equal(ud.match(/- \/[^:\s"\\]*:/g)?.length, 1, 'only the /hostfs mount reaches into the host');
+    it('sends host metrics to the pipeline\'s metrics endpoint, signed for osis', () => {
+      const hm = heredoc('HOSTMETRICSEOF');
+      assert.ok(hm.includes('metrics_endpoint: ${OsiEndpoint}/${PipelineName}/v1/metrics'));
+      assert.ok(hm.includes('service: osis'));
+    });
+
+    it('runs the host collector on the host network, so the network scraper sees the host\'s interfaces', () => {
+      const svc = service(heredoc('MANAGEDEOF'), 'otel-hostmetrics');
+      assert.ok(svc.includes('    network_mode: host'));
+      assert.ok(svc.includes('      - /:/hostfs:ro,rslave'));
+    });
+
+    it('publishes no port from the host collector, and gives it no receiver', () => {
+      const svc = service(heredoc('MANAGEDEOF'), 'otel-hostmetrics');
+      assert.ok(!/^    ports:/m.test(svc));
+      assert.ok(!heredoc('HOSTMETRICSEOF').includes('otlp:'));
+    });
+
+    it('leaves the OTLP-facing collector untouched: no host mount, same pipelines', () => {
+      const collector = service(heredoc('MANAGEDEOF'), 'otel-collector');
+      assert.ok(!collector.includes('/hostfs'), 'the collector that accepts OTLP must not see the host');
+      assert.ok(!heredoc('COLLECTOREOF').includes('hostmetrics'));
+      assert.ok(heredoc('COLLECTOREOF').includes('    metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }'));
+    });
+
+    it('mounts the host filesystem exactly once, read-only', () => {
+      const mounts = sub().match(/^\s+- \/[^:\s]*:\S+$/gm) ?? [];
+      assert.deepEqual(mounts.map((m) => m.trim()), ['- /:/hostfs:ro,rslave']);
     });
 
     it('keeps the demo user-data Fn::Sub free of unescaped shell variables', () => {
