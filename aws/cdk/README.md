@@ -207,6 +207,16 @@ The instance also runs the example agents and the [agent eval canary](../../dock
 
 The instance is a `t3.xlarge` in the default VPC, in the Availability Zone EC2 picks for the default subnet. In an Availability Zone that doesn't offer `t3.xlarge`, the instance fails to launch and the stack rolls back; deploy with `-c enableDemo=false` there. The stack grants the instance role read access: read-only, and only on the span and evaluation indices (`otel-v1-apm-span*`, `otel-v1-genai-evaluation*`): `aoss:APIAccessAll` plus a data access policy with `aoss:DescribeIndex` and `aoss:ReadDocument` on serverless, or `es:ESHttpGet`/`es:ESHttpPost` on those index paths plus the `readall` FGAC role on a managed domain.
 
+### APM Infrastructure tab
+
+The pipeline enables Data Prepper's `platform_detection` on the service map, so each service node carries the platform keys that its spans already have (`host.id`, `cloud.*`, and `k8s.cluster.name`, `k8s.namespace.name` and the workload name on Kubernetes). The demo collector also scrapes host metrics (CPU, memory, load, filesystem, network, disk) from the instance, with the same `host.id` that the EC2 resource detector puts on the spans. Together they let the **Infrastructure** tab of a service in APM join the service to its host and chart those metrics.
+
+- The tab needs the `observability.apmInfrastructure.enabled` flag in OpenSearch Dashboards, which is off by default.
+- `platform_detection` needs an OSIS Data Prepper version with [data-prepper#7249](https://github.com/opensearch-project/data-prepper/pull/7249). A version without it rejects the pipeline configuration.
+- Service identity is unchanged: `name`, `environment` and `nodeConnectionHash` stay as they were. Service map documents written before the change have no platform keys.
+- Host metrics come from a second collector, `otel-hostmetrics`, on the host network with the instance's root filesystem mounted read-only at `/hostfs`. It has no OTLP receiver and publishes no port. It is separate because the `network` scraper reads the network namespace of the process it runs in, so on the compose bridge it would report only the collector's own interfaces; the scraper is limited to `eth*` and `ens*` so the demo's per-container `veth*` interfaces don't create new series on every restart. The OTLP collector mounts nothing from the host. The change applies to new demo instances. An existing instance keeps its collector configuration, because user-data runs only on first boot.
+- Kubernetes workloads need the collector's `k8sattributes` processor and the `kubeletstats` and `k8s_cluster` receivers; this stack's demo instance covers hosts only.
+
 ## Useful Commands
 
 ```bash

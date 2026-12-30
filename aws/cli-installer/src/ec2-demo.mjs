@@ -214,6 +214,73 @@ service:
     metrics: { receivers: [otlp], processors: [resourcedetection, memory_limiter, batch], exporters: [otlphttp/osis-metrics] }
 `.trim();
 
+  // Host metrics for the APM Infrastructure tab, from a collector of its own on the host network.
+  // The network scraper reads <root_path>/proc/net/dev, and /proc/net follows the reading process's
+  // network namespace, so a collector on the compose bridge would report only its own lo and eth0.
+  // On the host network it sees the host's interfaces; the include filter keeps the demo's per-container
+  // veth* interfaces (new names on every restart) out of Prometheus. host.id comes from the same ec2
+  // detector as the spans', so the tab can join a service to this host. Nothing listens here: no OTLP
+  // receiver, no published ports, and its own telemetry endpoint is off (the other collector owns :8888).
+  const hostmetricsConfig = `
+extensions:
+  sigv4auth:
+    region: "${region}"
+    service: osis
+
+receivers:
+  hostmetrics:
+    collection_interval: 30s
+    root_path: /hostfs
+    scrapers:
+      cpu:
+        metrics:
+          system.cpu.utilization:
+            enabled: true
+      memory:
+        metrics:
+          system.memory.utilization:
+            enabled: true
+      load:
+      filesystem:
+        exclude_mount_points:
+          mount_points: [/dev/*, /proc/*, /sys/*, /run/*, /var/lib/docker/*, /hostfs/var/lib/docker/*]
+          match_type: regexp
+        exclude_fs_types:
+          fs_types: [autofs, binfmt_misc, cgroup, cgroup2, configfs, debugfs, devpts, devtmpfs, fusectl, hugetlbfs, mqueue, overlay, proc, procfs, pstore, rpc_pipefs, securityfs, sysfs, tracefs]
+          match_type: strict
+      network:
+        include:
+          interfaces: ['^(eth|ens)[0-9]+$']
+          match_type: regexp
+      disk:
+
+processors:
+  # Refuses scrapes when memory gets close to the container limit (200M), so a long OSIS outage
+  # can't grow the exporter queue until the container is killed.
+  memory_limiter: { check_interval: 1s, limit_mib: 160, spike_limit_mib: 40 }
+  resourcedetection: { detectors: [env, ec2, system] }
+  batch:
+
+exporters:
+  otlphttp/osis-metrics:
+    metrics_endpoint: ${osiEndpoint}/${cfg.pipelineName}/v1/metrics
+    auth: { authenticator: sigv4auth }
+    compression: none
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 60s
+      max_elapsed_time: 1800s
+
+service:
+  extensions: [sigv4auth]
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    metrics: { receivers: [hostmetrics], processors: [memory_limiter, resourcedetection, batch], exporters: [otlphttp/osis-metrics] }
+`.trim();
+
   return Buffer.from(`#!/bin/bash
 set -euo pipefail
 exec > /var/log/obs-stack-init.log 2>&1
@@ -243,6 +310,10 @@ cd /opt/obs-stack
 cat > docker-compose/otel-collector/managed.yaml << 'COLLECTOREOF'
 ${collectorConfig}
 COLLECTOREOF
+
+cat > docker-compose/otel-collector/hostmetrics.yaml << 'HOSTMETRICSEOF'
+${hostmetricsConfig}
+HOSTMETRICSEOF
 
 # Patch otel-demo frontend-proxy: the upstream envoy template references
 # \${TELEMETRY_DOCS_HOST}/\${TELEMETRY_DOCS_PORT} but those aren't wired through
@@ -293,6 +364,24 @@ services:
       resources:
         limits:
           memory: 500M
+    logging: *logging
+  # Host metrics for the APM Infrastructure tab. Host network so the network scraper sees the host's
+  # interfaces (see hostmetrics.yaml); read-only host mount; publishes no port and has no receiver.
+  otel-hostmetrics:
+    image: otel/opentelemetry-collector-contrib:\${OTEL_COLLECTOR_VERSION}
+    container_name: otel-hostmetrics
+    command: ["--config=/etc/otelcol-hostmetrics.yml"]
+    network_mode: host
+    volumes:
+      - ./docker-compose/otel-collector/hostmetrics.yaml:/etc/otelcol-hostmetrics.yml:ro
+      - /:/hostfs:ro,rslave
+    environment:
+      - GOMEMLIMIT=150MiB
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 200M
     logging: *logging
 MANAGEDEOF
 
