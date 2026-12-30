@@ -255,6 +255,9 @@ receivers:
       disk:
 
 processors:
+  # Refuses scrapes when memory gets close to the container limit (200M), so a long OSIS outage
+  # can't grow the exporter queue until the container is killed.
+  memory_limiter: { check_interval: 1s, limit_mib: 160, spike_limit_mib: 40 }
   resourcedetection: { detectors: [env, ec2, system] }
   batch:
 
@@ -275,7 +278,7 @@ service:
     metrics:
       level: none
   pipelines:
-    metrics: { receivers: [hostmetrics], processors: [resourcedetection, batch], exporters: [otlphttp/osis-metrics] }
+    metrics: { receivers: [hostmetrics], processors: [memory_limiter, resourcedetection, batch], exporters: [otlphttp/osis-metrics] }
 `.trim();
 
   return Buffer.from(`#!/bin/bash

@@ -52,7 +52,7 @@ for (const opensearchType of ['managed', 'optimized', 'serverless'] as const) {
       for (const scraper of ['cpu', 'memory', 'load', 'filesystem', 'network', 'disk']) {
         assert.match(hm, new RegExp(`^ {6}${scraper}:`, 'm'), `missing ${scraper} scraper`);
       }
-      assert.ok(hm.includes('metrics: { receivers: [hostmetrics], processors: [resourcedetection, batch], exporters: [otlphttp/osis-metrics] }'));
+      assert.ok(hm.includes('metrics: { receivers: [hostmetrics], processors: [memory_limiter, resourcedetection, batch], exporters: [otlphttp/osis-metrics] }'));
       assert.ok(hm.includes('resourcedetection: { detectors: [env, ec2, system] }'), 'host.id comes from the same detector as the spans');
     });
 
@@ -68,6 +68,14 @@ for (const opensearchType of ['managed', 'optimized', 'serverless'] as const) {
       const hm = heredoc('HOSTMETRICSEOF');
       assert.ok(hm.includes('metrics_endpoint: ${OsiEndpoint}/${PipelineName}/v1/metrics'));
       assert.ok(hm.includes('service: osis'));
+    });
+
+    it('limits the memory of the host collector, first in its pipeline and below the container limit', () => {
+      const hm = heredoc('HOSTMETRICSEOF');
+      assert.match(hm, /memory_limiter: \{ check_interval: 1s, limit_mib: 160, spike_limit_mib: 40 \}/);
+      assert.ok(hm.includes('processors: [memory_limiter,'), 'memory_limiter must come first in the pipeline');
+      const limit = Number(service(heredoc('MANAGEDEOF'), 'otel-hostmetrics').match(/memory: (\d+)M/)![1]);
+      assert.ok(160 < limit, 'limit_mib must stay below the container memory limit');
     });
 
     it('runs the host collector on the host network, so the network scraper sees the host\'s interfaces', () => {
